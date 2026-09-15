@@ -1,5 +1,13 @@
 class Api::V1::SessionsController < Devise::SessionsController
+  wrap_parameters format: []
+  skip_before_action :verify_authenticity_token
   respond_to :json
+
+  protected
+
+  def resource_name
+    :user
+  end
 
   private
 

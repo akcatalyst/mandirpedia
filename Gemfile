@@ -70,3 +70,5 @@ gem "json", "~> 2.6.3"
 gem "dartsass-rails", "~> 0.5.1"
 
 gem "devise-jwt", "~> 0.13.0"
+
+gem "rack-cors", "~> 3.0"
