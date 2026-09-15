@@ -61,3 +61,10 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
 end
+
+gem "devise", "~> 5.0"
+gem "activeadmin", "~> 3.5"
+
+gem "json", "~> 2.6.3"
+
+gem "dartsass-rails", "~> 0.5.1"
