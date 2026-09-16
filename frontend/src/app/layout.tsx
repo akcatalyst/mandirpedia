@@ -11,6 +11,8 @@ export const metadata: Metadata = {
   keywords: "panchang, chogadhiya, rashifal, rahukaal, chalisa, aarti, mandirpedia, hindu calendar",
 };
 
+import { LanguageProvider } from "@/components/LanguageContext";
+
 export default function RootLayout({
   children,
 }: {
@@ -25,7 +27,9 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen bg-[#0a0704] text-white antialiased">
-        {children}
+        <LanguageProvider>
+          {children}
+        </LanguageProvider>
       </body>
     </html>
   );

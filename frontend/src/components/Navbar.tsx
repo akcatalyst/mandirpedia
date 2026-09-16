@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
+import { useLanguage } from "@/components/LanguageContext";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -14,7 +15,7 @@ const navLinks = [
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [lang, setLang] = useState<"en" | "hi">("hi");
+  const { lang, setLang } = useLanguage();
 
   return (
     <nav className="sticky top-0 z-50 bg-[#0a0704]/95 backdrop-blur-xl border-b border-yellow-900/40">

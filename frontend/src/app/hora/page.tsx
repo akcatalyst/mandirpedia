@@ -4,19 +4,19 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CitySelectorModal from "@/components/CitySelectorModal";
 import { fetchAllPanchangData, HoraSlot } from "@/lib/panchangApi";
+import { useLanguage } from "@/components/LanguageContext";
 
-function fmtDate() {
-  return new Date().toLocaleDateString("en-IN", {
+function fmtDate(lang: "en" | "hi") {
+  return new Date().toLocaleDateString(lang === "hi" ? "hi-IN" : "en-IN", {
     weekday: "long", year: "numeric", month: "long", day: "numeric",
   });
 }
 
-function SectionHead({ title, hi }: { title: string; hi: string }) {
+function SectionHead({ title, lang }: { title: string; lang: "en" | "hi" }) {
   return (
     <div className="flex items-center gap-3 mb-5">
       <span className="w-8 h-px bg-yellow-700/50" />
-      <h2 className="font-heading text-yellow-400 text-xs uppercase tracking-[0.2em]">{title}</h2>
-      <span className="font-hindi text-yellow-600/60 text-sm">{hi}</span>
+      <h2 className={`font-heading text-yellow-400 text-xs uppercase tracking-[0.2em] ${lang === "hi" ? "font-hindi text-sm" : ""}`}>{title}</h2>
     </div>
   );
 }
@@ -26,6 +26,7 @@ export default function HoraPage() {
   const [cityModal, setCityModal] = useState(false);
   const [loading, setLoading] = useState(true);
   const [hora, setHora] = useState<HoraSlot[] | null>(null);
+  const { lang } = useLanguage();
 
   useEffect(() => {
     setLoading(true);
@@ -60,11 +61,10 @@ export default function HoraPage() {
       {/* Hero heading */}
       <section className="pt-10 pb-6 text-center max-w-5xl mx-auto px-4">
         <div className="text-4xl mb-3">⏳</div>
-        <h1 className="font-heading text-3xl md:text-4xl font-bold text-yellow-400 mb-2">
-          Aaj Ka Hora
+        <h1 className={`font-heading text-3xl md:text-4xl font-bold text-yellow-400 mb-2 ${lang === "hi" ? "font-hindi" : ""}`}>
+          {lang === "hi" ? "आज का होरा" : "Aaj Ka Hora"}
         </h1>
-        <p className="font-hindi text-yellow-200/60 text-base">आज का होरा मुहूर्त</p>
-        <p className="text-yellow-600/60 text-sm mt-2">{fmtDate()}</p>
+        <p className="text-yellow-600/60 text-sm mt-2">{fmtDate(lang)}</p>
       </section>
 
       {/* Loading spinner */}
@@ -81,7 +81,7 @@ export default function HoraPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
               {/* Day */}
               <div>
-                <SectionHead title="Day Hora" hi="दिन की होरा" />
+                <SectionHead title={lang === "hi" ? "दिन की होरा" : "Day Hora"} lang={lang} />
                 <div className="space-y-3">
                   {dayHora.map((slot, i) => (
                     <div key={i} className="flex items-center justify-between p-4 rounded-xl bg-indigo-900/10 border border-indigo-900/30">
@@ -90,15 +90,14 @@ export default function HoraPage() {
                           {i + 1}
                         </span>
                         <div>
-                          <div className="font-heading text-base font-bold text-indigo-300">{slot.name}</div>
-                          {slot.nameHi && slot.nameHi !== slot.name && (
-                            <div className="font-hindi text-yellow-600/70 text-xs mt-0.5">{slot.nameHi}</div>
-                          )}
+                          <div className={`font-heading text-base font-bold text-indigo-300 ${lang === "hi" ? "font-hindi" : ""}`}>
+                            {lang === "hi" && slot.nameHi ? slot.nameHi : slot.name}
+                          </div>
                         </div>
                       </div>
                       <div className="text-right">
                         <div className="text-yellow-200/90 font-mono text-sm">{slot.startTime}</div>
-                        <div className="text-yellow-600/50 text-[10px] my-0.5">to</div>
+                        <div className={`text-yellow-600/50 text-[10px] my-0.5 ${lang === "hi" ? "font-hindi" : ""}`}>{lang === "hi" ? "से" : "to"}</div>
                         <div className="text-yellow-200/90 font-mono text-sm">{slot.endTime}</div>
                       </div>
                     </div>
@@ -108,7 +107,7 @@ export default function HoraPage() {
 
               {/* Night */}
               <div>
-                <SectionHead title="Night Hora" hi="रात की होरा" />
+                <SectionHead title={lang === "hi" ? "रात की होरा" : "Night Hora"} lang={lang} />
                 <div className="space-y-3">
                   {nightHora.map((slot, i) => (
                     <div key={i} className="flex items-center justify-between p-4 rounded-xl bg-purple-900/10 border border-purple-900/30">
@@ -117,15 +116,14 @@ export default function HoraPage() {
                           {i + 1}
                         </span>
                         <div>
-                          <div className="font-heading text-base font-bold text-purple-300">{slot.name}</div>
-                          {slot.nameHi && slot.nameHi !== slot.name && (
-                            <div className="font-hindi text-yellow-600/70 text-xs mt-0.5">{slot.nameHi}</div>
-                          )}
+                          <div className={`font-heading text-base font-bold text-purple-300 ${lang === "hi" ? "font-hindi" : ""}`}>
+                            {lang === "hi" && slot.nameHi ? slot.nameHi : slot.name}
+                          </div>
                         </div>
                       </div>
                       <div className="text-right">
                         <div className="text-yellow-200/90 font-mono text-sm">{slot.startTime}</div>
-                        <div className="text-yellow-600/50 text-[10px] my-0.5">to</div>
+                        <div className={`text-yellow-600/50 text-[10px] my-0.5 ${lang === "hi" ? "font-hindi" : ""}`}>{lang === "hi" ? "से" : "to"}</div>
                         <div className="text-yellow-200/90 font-mono text-sm">{slot.endTime}</div>
                       </div>
                     </div>

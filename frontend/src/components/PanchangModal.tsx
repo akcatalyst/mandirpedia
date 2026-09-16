@@ -1,5 +1,6 @@
 "use client";
 import { PanchangData } from "@/lib/panchangApi";
+import { useLanguage } from "@/components/LanguageContext";
 
 interface PanchangModalProps {
   data: PanchangData;
@@ -18,6 +19,8 @@ const rows = [
 ];
 
 export default function PanchangModal({ data, onClose }: PanchangModalProps) {
+  const { lang } = useLanguage();
+
   const values: Record<string, { value: string; extra?: string }> = {
     Tithi: { value: `${data.tithi.paksha} ${data.tithi.name}`, extra: `Ends at ${data.tithi.endTime}` },
     Nakshatra: { value: data.nakshatra.name, extra: `Lord: ${data.nakshatra.lord} | Ends at ${data.nakshatra.endTime}` },
@@ -41,10 +44,10 @@ export default function PanchangModal({ data, onClose }: PanchangModalProps) {
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-5 border-b border-yellow-900/40">
           <div>
-            <h3 className="font-heading text-yellow-400 text-lg font-bold tracking-wide">
-              Complete Panchang
-            </h3>
-            <p className="font-hindi text-yellow-600/70 text-sm mt-0.5">आज का संपूर्ण पंचांग</p>
+            <div className={`font-heading text-yellow-400 text-lg font-bold tracking-wider ${lang === "hi" ? "font-hindi" : ""}`}>
+              {lang === "hi" ? "पूरा पंचांग" : "Complete Panchang"}
+            </div>
+            <div className="text-yellow-600/70 text-xs">Indore (Madhya Pradesh)</div>
           </div>
           <button
             onClick={onClose}
@@ -66,8 +69,9 @@ export default function PanchangModal({ data, onClose }: PanchangModalProps) {
                 <span className="text-xl mt-0.5">{row.icon}</span>
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-0.5">
-                    <span className="font-heading text-yellow-400 text-sm font-semibold">{row.label}</span>
-                    <span className="font-hindi text-yellow-700/60 text-xs">({row.labelHi})</span>
+                    <span className={`font-heading text-yellow-400 text-sm font-semibold ${lang === "hi" ? "font-hindi" : ""}`}>
+                      {lang === "hi" ? row.labelHi : row.label}
+                    </span>
                   </div>
                   <div className="text-yellow-100 text-sm font-medium">{val?.value}</div>
                   {val?.extra && (

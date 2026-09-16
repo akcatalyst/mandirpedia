@@ -4,31 +4,30 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CitySelectorModal from "@/components/CitySelectorModal";
 import { fetchAllPanchangData, PanchangData, SunTimings, ChogadhiyaSlot, RahuKaal, Muhurta } from "@/lib/panchangApi";
+import { useLanguage } from "@/components/LanguageContext";
 
-function fmtDate() {
-  return new Date().toLocaleDateString("en-IN", {
+function fmtDate(lang: "en" | "hi") {
+  return new Date().toLocaleDateString(lang === "hi" ? "hi-IN" : "en-IN", {
     weekday: "long", year: "numeric", month: "long", day: "numeric",
   });
 }
 
-// ---- Bilingual label row ----
-function Row({ icon, label, hi, en, hiVal, time }: {
-  icon: string; label: string; hi: string; en: string; hiVal?: string; time?: string;
+function Row({ icon, label, val, subVal, time, lang }: {
+  icon: string; label: string; val: string; subVal?: string; time?: string; lang: "en" | "hi";
 }) {
   return (
     <div className="flex items-start justify-between py-3.5 border-b border-yellow-900/25 last:border-0 group hover:bg-yellow-900/10 -mx-2 px-2 rounded-lg transition-colors">
       <div className="flex items-center gap-3">
         <span className="text-xl shrink-0">{icon}</span>
         <div>
-          <div className="font-heading text-yellow-600/70 text-[10px] uppercase tracking-widest">{label}</div>
-          <div className="font-hindi text-yellow-700/50 text-[9px]">{hi}</div>
+          <div className={`font-heading text-yellow-600/70 text-[10px] uppercase tracking-widest ${lang === "hi" ? "font-hindi" : ""}`}>{label}</div>
         </div>
       </div>
       <div className="text-right">
-        <div className="font-heading text-yellow-200 text-sm font-semibold">{en}</div>
-        {hiVal && hiVal !== en && <div className="font-hindi text-yellow-500/60 text-[11px]">{hiVal}</div>}
+        <div className={`font-heading text-yellow-200 text-sm font-semibold ${lang === "hi" ? "font-hindi text-base" : ""}`}>{val}</div>
+        {subVal && <div className={`font-hindi text-yellow-500/60 text-[11px] ${lang === "hi" ? "font-hindi" : ""}`}>{subVal}</div>}
         {time && time !== "N/A" && (
-          <div className="text-yellow-700/50 text-[10px] mt-0.5">ends {time}</div>
+          <div className={`text-yellow-700/50 text-[10px] mt-0.5 ${lang === "hi" ? "font-hindi" : ""}`}>{lang === "hi" ? `समाप्ति ${time}` : `ends ${time}`}</div>
         )}
       </div>
     </div>
@@ -36,12 +35,11 @@ function Row({ icon, label, hi, en, hiVal, time }: {
 }
 
 // ---- Section header ----
-function SectionHead({ title, hi }: { title: string; hi: string }) {
+function SectionHead({ title, lang }: { title: string; lang: "en" | "hi" }) {
   return (
     <div className="flex items-center gap-3 mb-5">
       <span className="w-8 h-px bg-yellow-700/50" />
-      <h2 className="font-heading text-yellow-400 text-xs uppercase tracking-[0.2em]">{title}</h2>
-      <span className="font-hindi text-yellow-600/60 text-sm">{hi}</span>
+      <h2 className={`font-heading text-yellow-400 text-xs uppercase tracking-[0.2em] ${lang === "hi" ? "font-hindi text-sm" : ""}`}>{title}</h2>
     </div>
   );
 }
@@ -55,6 +53,7 @@ export default function PanchangPage() {
   const [chog, setChog] = useState<{ day: ChogadhiyaSlot[]; night: ChogadhiyaSlot[] } | null>(null);
   const [rahu, setRahu] = useState<RahuKaal | null>(null);
   const [muhurta, setMuhurta] = useState<Muhurta | null>(null);
+  const { lang } = useLanguage();
 
   useEffect(() => {
     setLoading(true);
@@ -98,11 +97,10 @@ export default function PanchangPage() {
       {/* Hero heading */}
       <section className="pt-10 pb-6 text-center max-w-5xl mx-auto px-4">
         <div className="text-4xl mb-3">🕉️</div>
-        <h1 className="font-heading text-3xl md:text-4xl font-bold text-yellow-400 mb-2">
-          Complete Panchang
+        <h1 className={`font-heading text-3xl md:text-4xl font-bold text-yellow-400 mb-2 ${lang === "hi" ? "font-hindi" : ""}`}>
+          {lang === "hi" ? "सम्पूर्ण पंचांग" : "Complete Panchang"}
         </h1>
-        <p className="font-hindi text-yellow-200/60 text-base">आज का सम्पूर्ण पंचांग</p>
-        <p className="text-yellow-600/60 text-sm mt-2">{fmtDate()}</p>
+        <p className="text-yellow-600/60 text-sm mt-2">{fmtDate(lang)}</p>
       </section>
 
       {/* Loading spinner */}
@@ -118,18 +116,17 @@ export default function PanchangPage() {
 
           {/* ===== SUN TIMINGS ===== */}
           <div className="bg-gradient-to-r from-yellow-900/20 to-orange-900/10 border border-yellow-800/30 rounded-2xl p-5 mb-6">
-            <SectionHead title="Sun & Solar Timings" hi="सूर्योदय · सूर्यास्त" />
+            <SectionHead title={lang === "hi" ? "सूर्य और सौर समय" : "Sun & Solar Timings"} lang={lang} />
             <div className="grid grid-cols-3 gap-3">
               {[
-                { icon: "🌅", label: "Sunrise", hi: "सूर्योदय", val: sun.sunrise },
-                { icon: "☀️", label: "Solar Noon", hi: "मध्याह्न", val: sun.solarNoon },
-                { icon: "🌇", label: "Sunset", hi: "सूर्यास्त", val: sun.sunset },
+                { icon: "🌅", label: lang === "hi" ? "सूर्योदय" : "Sunrise", val: sun.sunrise },
+                { icon: "☀️", label: lang === "hi" ? "मध्याह्न" : "Solar Noon", val: sun.solarNoon },
+                { icon: "🌇", label: lang === "hi" ? "सूर्यास्त" : "Sunset", val: sun.sunset },
               ].map((s) => (
                 <div key={s.label} className="bg-[#0f0b06]/60 border border-yellow-900/30 rounded-xl p-4 text-center">
                   <div className="text-2xl mb-2">{s.icon}</div>
                   <div className="font-heading text-yellow-300 text-lg font-bold">{s.val}</div>
-                  <div className="font-heading text-yellow-600/70 text-[10px] uppercase tracking-wider mt-1">{s.label}</div>
-                  <div className="font-hindi text-yellow-700/50 text-[10px]">{s.hi}</div>
+                  <div className={`font-heading text-yellow-600/70 text-[10px] uppercase tracking-wider mt-1 ${lang === "hi" ? "font-hindi" : ""}`}>{s.label}</div>
                 </div>
               ))}
             </div>
@@ -137,37 +134,36 @@ export default function PanchangPage() {
 
           {/* ===== PANCHANG 5 LIMBS ===== */}
           <div className="bg-[#0f0b06] border border-yellow-800/30 rounded-2xl p-5 mb-6">
-            <SectionHead title="Pancha Anga — Five Limbs" hi="पंचांग के पाँच अंग" />
-            <Row icon="🌙" label="Tithi"    hi="तिथि"    en={`${panchang.tithi.paksha} ${panchang.tithi.name}`}    hiVal={panchang.tithi.nameHi}          time={panchang.tithi.endTime} />
-            <Row icon="⭐" label="Nakshatra" hi="नक्षत्र" en={panchang.nakshatra.name}     hiVal={panchang.nakshatra.nameHi}      time={panchang.nakshatra.endTime} />
-            <Row icon="🔱" label="Yoga"     hi="योग"     en={panchang.yoga.name}           hiVal={panchang.yoga.nameHi}           time={panchang.yoga.endTime} />
-            <Row icon="🌀" label="Karana"   hi="करण"     en={panchang.karana.name}         hiVal={panchang.karana.nameHi}         time={panchang.karana.endTime} />
-            <Row icon="📆" label="Vara"     hi="वार"     en={panchang.vara.name}           hiVal={panchang.vara.nameHi} />
+            <SectionHead title={lang === "hi" ? "पंचांग के पाँच अंग" : "Pancha Anga — Five Limbs"} lang={lang} />
+            <Row icon="🌙" label={lang === "hi" ? "तिथि" : "Tithi"} val={lang === "hi" ? `${panchang.tithi.paksha.replace("Paksha", "पक्ष")} ${panchang.tithi.nameHi}` : `${panchang.tithi.paksha} ${panchang.tithi.name}`} time={panchang.tithi.endTime} lang={lang} />
+            <Row icon="⭐" label={lang === "hi" ? "नक्षत्र" : "Nakshatra"} val={lang === "hi" ? panchang.nakshatra.nameHi : panchang.nakshatra.name} time={panchang.nakshatra.endTime} lang={lang} />
+            <Row icon="🔱" label={lang === "hi" ? "योग" : "Yoga"} val={lang === "hi" ? panchang.yoga.nameHi : panchang.yoga.name} time={panchang.yoga.endTime} lang={lang} />
+            <Row icon="🌀" label={lang === "hi" ? "करण" : "Karana"} val={lang === "hi" ? panchang.karana.nameHi : panchang.karana.name} time={panchang.karana.endTime} lang={lang} />
+            <Row icon="📆" label={lang === "hi" ? "वार" : "Vara"} val={lang === "hi" ? panchang.vara.nameHi : panchang.vara.name} lang={lang} />
           </div>
 
           {/* ===== MOON + RASHIS ===== */}
           <div className="bg-[#0f0b06] border border-yellow-800/30 rounded-2xl p-5 mb-6">
-            <SectionHead title="Rashi & Paksha" hi="राशि एवं पक्ष" />
-            <Row icon="🌓" label="Paksha"     hi="पक्ष"      en={panchang.paksha.name}     hiVal={panchang.paksha.nameHi} />
-            <Row icon="☀️" label="Sun Rashi"  hi="सूर्य राशि" en={panchang.sunRashi.name}  hiVal={panchang.sunRashi.nameHi} />
-            <Row icon="🌕" label="Moon Rashi" hi="चंद्र राशि" en={panchang.moonRashi.name} hiVal={panchang.moonRashi.nameHi} />
+            <SectionHead title={lang === "hi" ? "राशि एवं पक्ष" : "Rashi & Paksha"} lang={lang} />
+            <Row icon="🌓" label={lang === "hi" ? "पक्ष" : "Paksha"} val={lang === "hi" ? panchang.paksha.nameHi : panchang.paksha.name} lang={lang} />
+            <Row icon="☀️" label={lang === "hi" ? "सूर्य राशि" : "Sun Rashi"} val={lang === "hi" ? panchang.sunRashi.nameHi : panchang.sunRashi.name} lang={lang} />
+            <Row icon="🌕" label={lang === "hi" ? "चंद्र राशि" : "Moon Rashi"} val={lang === "hi" ? panchang.moonRashi.nameHi : panchang.moonRashi.name} lang={lang} />
           </div>
 
           {/* ===== INAUSPICIOUS TIMINGS ===== */}
           <div className="bg-[#0f0b06] border border-red-900/30 rounded-2xl p-5 mb-6">
-            <SectionHead title="Inauspicious Timings" hi="अशुभ मुहूर्त" />
+            <SectionHead title={lang === "hi" ? "अशुभ मुहूर्त" : "Inauspicious Timings"} lang={lang} />
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {[
-                { icon: "🚫", label: "Rahu Kaal", hi: "राहुकाल",   start: rahu.rahuKaal.startTime,  end: rahu.rahuKaal.endTime,  color: "border-red-800/40 bg-red-900/10" },
-                { icon: "⚠️", label: "Yamaganda", hi: "यमगण्ड",   start: rahu.yamaganda.startTime, end: rahu.yamaganda.endTime, color: "border-orange-800/40 bg-orange-900/10" },
-                { icon: "🌑", label: "Gulika",    hi: "गुलिक काल", start: rahu.gulika.startTime,    end: rahu.gulika.endTime,    color: "border-yellow-800/40 bg-yellow-900/10" },
+                { icon: "🚫", label: lang === "hi" ? "राहुकाल" : "Rahu Kaal", start: rahu.rahuKaal.startTime, end: rahu.rahuKaal.endTime, color: "border-red-800/40 bg-red-900/10" },
+                { icon: "⚠️", label: lang === "hi" ? "यमगण्ड" : "Yamaganda", start: rahu.yamaganda.startTime, end: rahu.yamaganda.endTime, color: "border-orange-800/40 bg-orange-900/10" },
+                { icon: "🌑", label: lang === "hi" ? "गुलिक काल" : "Gulika", start: rahu.gulika.startTime, end: rahu.gulika.endTime, color: "border-yellow-800/40 bg-yellow-900/10" },
               ].map((r) => (
                 <div key={r.label} className={`border ${r.color} rounded-xl p-4 text-center`}>
                   <div className="text-2xl mb-1">{r.icon}</div>
-                  <div className="font-heading text-yellow-300 font-semibold text-sm">{r.label}</div>
-                  <div className="font-hindi text-yellow-600/60 text-[10px] mb-2">{r.hi}</div>
-                  <div className="text-yellow-200/90 text-sm font-medium">{r.start}</div>
-                  <div className="text-yellow-600/50 text-[10px]">to</div>
+                  <div className={`font-heading text-yellow-300 font-semibold text-sm ${lang === "hi" ? "font-hindi text-base" : ""}`}>{r.label}</div>
+                  <div className="text-yellow-200/90 text-sm font-medium mt-2">{r.start}</div>
+                  <div className="text-yellow-600/50 text-[10px]">{lang === "hi" ? "से" : "to"}</div>
                   <div className="text-yellow-200/90 text-sm font-medium">{r.end}</div>
                 </div>
               ))}
@@ -176,18 +172,17 @@ export default function PanchangPage() {
 
           {/* ===== AUSPICIOUS MUHURTA ===== */}
           <div className="bg-[#0f0b06] border border-green-900/30 rounded-2xl p-5 mb-6">
-            <SectionHead title="Auspicious Muhurta" hi="शुभ मुहूर्त" />
+            <SectionHead title={lang === "hi" ? "शुभ मुहूर्त" : "Auspicious Muhurta"} lang={lang} />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {[
-                { icon: "🌄", label: "Brahma Muhurta", hi: "ब्रह्म मुहूर्त",    start: muhurta.brahmaMuhurta.startTime,  end: muhurta.brahmaMuhurta.endTime,  note: "Ideal for meditation & study" },
-                { icon: "🏆", label: "Abhijit Muhurta", hi: "अभिजित मुहूर्त",  start: muhurta.abhijitMuhurta.startTime, end: muhurta.abhijitMuhurta.endTime, note: "Best for new beginnings" },
+                { icon: "🌄", label: lang === "hi" ? "ब्रह्म मुहूर्त" : "Brahma Muhurta", start: muhurta.brahmaMuhurta.startTime, end: muhurta.brahmaMuhurta.endTime, note: lang === "hi" ? "ध्यान और अध्ययन के लिए आदर्श" : "Ideal for meditation & study" },
+                { icon: "🏆", label: lang === "hi" ? "अभिजित मुहूर्त" : "Abhijit Muhurta", start: muhurta.abhijitMuhurta.startTime, end: muhurta.abhijitMuhurta.endTime, note: lang === "hi" ? "नई शुरुआत के लिए सर्वोत्तम" : "Best for new beginnings" },
               ].map((m) => (
                 <div key={m.label} className="border border-green-900/30 bg-green-900/10 rounded-xl p-4">
                   <div className="flex items-center gap-3 mb-3">
                     <span className="text-2xl">{m.icon}</span>
                     <div>
-                      <div className="font-heading text-green-300 text-sm font-semibold">{m.label}</div>
-                      <div className="font-hindi text-green-600/60 text-[10px]">{m.hi}</div>
+                      <div className={`font-heading text-green-300 text-sm font-semibold ${lang === "hi" ? "font-hindi text-base" : ""}`}>{m.label}</div>
                     </div>
                   </div>
                   <div className="flex items-center gap-2 text-sm">
@@ -195,7 +190,7 @@ export default function PanchangPage() {
                     <span className="text-yellow-600/50 text-xs">→</span>
                     <span className="text-yellow-200/80 font-medium">{m.end}</span>
                   </div>
-                  <div className="text-green-500/50 text-[10px] mt-2 italic">{m.note}</div>
+                  <div className={`text-green-500/50 text-[10px] mt-2 italic ${lang === "hi" ? "font-hindi" : ""}`}>{m.note}</div>
                 </div>
               ))}
             </div>
@@ -203,12 +198,12 @@ export default function PanchangPage() {
 
           {/* ===== CHOGADHIYA ===== */}
           <div className="bg-[#0f0b06] border border-yellow-800/30 rounded-2xl p-5">
-            <SectionHead title="Chogadhiya" hi="चौघड़िया" />
+            <SectionHead title={lang === "hi" ? "चौघड़िया" : "Chogadhiya"} lang={lang} />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Day */}
               <div>
-                <div className="font-heading text-yellow-600/70 text-[10px] uppercase tracking-widest mb-3 flex items-center gap-2">
-                  <span className="text-sm">🌞</span> Day Chogadhiya
+                <div className={`font-heading text-yellow-600/70 text-[10px] uppercase tracking-widest mb-3 flex items-center gap-2 ${lang === "hi" ? "font-hindi text-xs" : ""}`}>
+                  <span className="text-sm">🌞</span> {lang === "hi" ? "दिन का चौघड़िया" : "Day Chogadhiya"}
                 </div>
                 <div className="space-y-1.5">
                   {chog.day.map((slot, i) => {
@@ -217,10 +212,9 @@ export default function PanchangPage() {
                       <div key={i} className={`flex items-center justify-between px-3 py-2 rounded-lg ${s.bg} border border-transparent`}>
                         <div className="flex items-center gap-2">
                           <span className={`w-2 h-2 rounded-full ${s.dot}`} />
-                          <span className={`font-heading text-sm font-medium ${s.text}`}>{slot.name}</span>
-                          {slot.nameHi && slot.nameHi !== slot.name && (
-                            <span className="font-hindi text-yellow-600/50 text-[10px]">({slot.nameHi})</span>
-                          )}
+                          <span className={`font-heading text-sm font-medium ${s.text} ${lang === "hi" ? "font-hindi text-base" : ""}`}>
+                            {lang === "hi" && slot.nameHi ? slot.nameHi : slot.name}
+                          </span>
                         </div>
                         <div className="text-yellow-600/60 text-[10px] font-mono">
                           {slot.startTime} – {slot.endTime}
@@ -233,8 +227,8 @@ export default function PanchangPage() {
 
               {/* Night */}
               <div>
-                <div className="font-heading text-yellow-600/70 text-[10px] uppercase tracking-widest mb-3 flex items-center gap-2">
-                  <span className="text-sm">🌙</span> Night Chogadhiya
+                <div className={`font-heading text-yellow-600/70 text-[10px] uppercase tracking-widest mb-3 flex items-center gap-2 ${lang === "hi" ? "font-hindi text-xs" : ""}`}>
+                  <span className="text-sm">🌙</span> {lang === "hi" ? "रात का चौघड़िया" : "Night Chogadhiya"}
                 </div>
                 <div className="space-y-1.5">
                   {chog.night.map((slot, i) => {
@@ -243,10 +237,9 @@ export default function PanchangPage() {
                       <div key={i} className={`flex items-center justify-between px-3 py-2 rounded-lg ${s.bg} border border-transparent`}>
                         <div className="flex items-center gap-2">
                           <span className={`w-2 h-2 rounded-full ${s.dot}`} />
-                          <span className={`font-heading text-sm font-medium ${s.text}`}>{slot.name}</span>
-                          {slot.nameHi && slot.nameHi !== slot.name && (
-                            <span className="font-hindi text-yellow-600/50 text-[10px]">({slot.nameHi})</span>
-                          )}
+                          <span className={`font-heading text-sm font-medium ${s.text} ${lang === "hi" ? "font-hindi text-base" : ""}`}>
+                            {lang === "hi" && slot.nameHi ? slot.nameHi : slot.name}
+                          </span>
                         </div>
                         <div className="text-yellow-600/60 text-[10px] font-mono">
                           {slot.startTime} – {slot.endTime}

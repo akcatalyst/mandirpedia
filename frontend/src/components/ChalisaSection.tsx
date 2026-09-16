@@ -5,6 +5,7 @@
 
 "use client";
 import { useState } from "react";
+import { useLanguage } from "@/components/LanguageContext";
 
 interface Chalisa {
   id: number;
@@ -96,9 +97,10 @@ const CHALISA_LIST: Chalisa[] = [
 interface ChalisaDetailModalProps {
   chalisa: Chalisa;
   onClose: () => void;
+  lang: "en" | "hi";
 }
 
-function ChalisaDetailModal({ chalisa, onClose }: ChalisaDetailModalProps) {
+function ChalisaDetailModal({ chalisa, onClose, lang }: ChalisaDetailModalProps) {
   return (
     <div
       className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"
@@ -112,8 +114,9 @@ function ChalisaDetailModal({ chalisa, onClose }: ChalisaDetailModalProps) {
           <div className="flex items-center gap-3">
             <span className="text-4xl">{chalisa.icon}</span>
             <div>
-              <div className="font-heading text-yellow-400 text-lg font-bold">{chalisa.name}</div>
-              <div className="font-hindi text-yellow-600/70 text-sm">{chalisa.nameHi}</div>
+              <div className={`font-heading text-yellow-400 font-bold ${lang === "hi" ? "font-hindi text-xl" : "text-lg"}`}>
+                {lang === "hi" ? chalisa.nameHi : chalisa.name}
+              </div>
             </div>
           </div>
           <button
@@ -128,24 +131,27 @@ function ChalisaDetailModal({ chalisa, onClose }: ChalisaDetailModalProps) {
           <div className="grid grid-cols-2 gap-3">
             <div className="bg-[#1a1208] border border-yellow-900/30 rounded-xl p-3 text-center">
               <div className="text-yellow-400 font-bold text-lg font-heading">{chalisa.verses}</div>
-              <div className="text-yellow-600/60 text-xs mt-0.5">Verses (Chaupai)</div>
+              <div className={`text-yellow-600/60 text-xs mt-0.5 ${lang === "hi" ? "font-hindi" : ""}`}>{lang === "hi" ? "चौपाइयां" : "Verses (Chaupai)"}</div>
             </div>
             <div className="bg-[#1a1208] border border-yellow-900/30 rounded-xl p-3 text-center">
-              <div className="text-yellow-400 font-bold text-sm font-heading">{chalisa.deity}</div>
-              <div className="text-yellow-600/60 text-xs mt-0.5">Deity</div>
+              <div className={`text-yellow-400 font-bold text-sm font-heading ${lang === "hi" ? "font-hindi text-base" : ""}`}>
+                {lang === "hi" ? "देवता" : chalisa.deity}
+              </div>
+              <div className={`text-yellow-600/60 text-xs mt-0.5 ${lang === "hi" ? "font-hindi" : ""}`}>{lang === "hi" ? "देवता" : "Deity"}</div>
             </div>
           </div>
 
           <div className="bg-gradient-to-br from-yellow-950/40 to-yellow-900/20 border border-yellow-700/30 rounded-xl p-4">
-            <div className="font-heading text-yellow-400 text-xs uppercase tracking-wider mb-2">About</div>
-            <p className="font-hindi text-yellow-100/70 text-sm leading-relaxed">
-              {chalisa.nameHi} भगवान {chalisa.deity} की स्तुति में रचित एक भक्ति रचना है। इसमें {chalisa.verses} चौपाइयां हैं।
-              इसका नियमित पाठ करने से मनोकामनाएं पूर्ण होती हैं और जीवन में सुख-समृद्धि आती है।
+            <div className={`font-heading text-yellow-400 text-xs uppercase tracking-wider mb-2 ${lang === "hi" ? "font-hindi text-sm" : ""}`}>{lang === "hi" ? "विवरण" : "About"}</div>
+            <p className={`text-yellow-100/70 text-sm leading-relaxed ${lang === "hi" ? "font-hindi" : ""}`}>
+              {lang === "hi" 
+                ? `${chalisa.nameHi} भगवान ${chalisa.deity} की स्तुति में रचित एक भक्ति रचना है। इसमें ${chalisa.verses} चौपाइयां हैं। इसका नियमित पाठ करने से मनोकामनाएं पूर्ण होती हैं और जीवन में सुख-समृद्धि आती है।`
+                : `${chalisa.name} is a devotional hymn dedicated to ${chalisa.deity}. It contains ${chalisa.verses} verses (chaupais). Regular recitation of this chalisa is believed to bring peace, prosperity, and fulfill desires.`}
             </p>
           </div>
 
-          <button className="w-full py-3 rounded-xl bg-gradient-to-r from-yellow-700 to-yellow-600 hover:from-yellow-600 hover:to-yellow-500 text-black font-bold font-heading text-sm tracking-wider transition-all duration-200 hover:shadow-lg hover:shadow-yellow-500/20">
-            📿 Read Complete Chalisa
+          <button className={`w-full py-3 rounded-xl bg-gradient-to-r from-yellow-700 to-yellow-600 hover:from-yellow-600 hover:to-yellow-500 text-black font-bold font-heading text-sm tracking-wider transition-all duration-200 hover:shadow-lg hover:shadow-yellow-500/20 ${lang === "hi" ? "font-hindi text-base" : ""}`}>
+            📿 {lang === "hi" ? "संपूर्ण चालीसा पढ़ें" : "Read Complete Chalisa"}
           </button>
         </div>
       </div>
@@ -156,6 +162,7 @@ function ChalisaDetailModal({ chalisa, onClose }: ChalisaDetailModalProps) {
 export default function ChalisaSection() {
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState<Chalisa | null>(null);
+  const { lang } = useLanguage();
 
   const filtered = CHALISA_LIST.filter(
     (c) =>
@@ -171,13 +178,12 @@ export default function ChalisaSection() {
         <div className="text-center mb-8">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-yellow-900/20 border border-yellow-700/30 mb-4">
             <span>📿</span>
-            <span className="font-heading text-yellow-500 text-xs uppercase tracking-widest">Static Section</span>
+            <span className={`font-heading text-yellow-500 text-xs uppercase tracking-widest ${lang === "hi" ? "font-hindi text-sm" : ""}`}>{lang === "hi" ? "स्थिर संग्रह" : "Static Section"}</span>
           </div>
-          <h2 className="font-heading text-yellow-400 text-xl md:text-2xl font-bold mb-2">
-            Chalisa Sangrah
+          <h2 className={`font-heading text-yellow-400 text-xl md:text-2xl font-bold mb-2 ${lang === "hi" ? "font-hindi" : ""}`}>
+            {lang === "hi" ? "चालीसा संग्रह" : "Chalisa Sangrah"}
           </h2>
-          <p className="font-hindi text-yellow-600/70 text-lg mb-1">चालीसा संग्रह</p>
-          <p className="text-yellow-600/50 text-sm">{CHALISA_LIST.length}+ Chalisas — Click to read details</p>
+          <p className={`text-yellow-600/50 text-sm ${lang === "hi" ? "font-hindi" : ""}`}>{CHALISA_LIST.length}+ {lang === "hi" ? "चालीसाएं — विवरण पढ़ने के लिए क्लिक करें" : "Chalisas — Click to read details"}</p>
         </div>
 
         {/* Search */}
@@ -188,8 +194,8 @@ export default function ChalisaSection() {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search chalisa by name or deity..."
-              className="w-full bg-[#1a1208] border border-yellow-900/40 focus:border-yellow-600/60 rounded-xl pl-9 pr-4 py-3 text-yellow-100 placeholder-yellow-700/50 text-sm outline-none transition-all"
+              placeholder={lang === "hi" ? "चालीसा का नाम या देवता खोजें..." : "Search chalisa by name or deity..."}
+              className={`w-full bg-[#1a1208] border border-yellow-900/40 focus:border-yellow-600/60 rounded-xl pl-9 pr-4 py-3 text-yellow-100 placeholder-yellow-700/50 text-sm outline-none transition-all ${lang === "hi" ? "font-hindi" : ""}`}
             />
           </div>
         </div>
@@ -206,13 +212,10 @@ export default function ChalisaSection() {
                 <span className="text-xl group-hover:scale-110 transition-transform">{chalisa.icon}</span>
                 <span className="text-yellow-600/50 text-[10px] ml-auto">#{chalisa.id}</span>
               </div>
-              <div className="font-heading text-yellow-200 text-xs font-semibold group-hover:text-yellow-400 transition-colors leading-tight">
-                {chalisa.name}
+              <div className={`font-heading text-yellow-200 text-xs font-semibold group-hover:text-yellow-400 transition-colors leading-tight ${lang === "hi" ? "font-hindi text-base" : ""}`}>
+                {lang === "hi" ? chalisa.nameHi : chalisa.name}
               </div>
-              <div className="font-hindi text-yellow-700/60 text-[10px] mt-0.5 line-clamp-1">
-                {chalisa.nameHi}
-              </div>
-              <div className="text-yellow-800/50 text-[9px] mt-1">{chalisa.deity}</div>
+              <div className={`text-yellow-800/50 text-[9px] mt-1 ${lang === "hi" ? "font-hindi text-[11px]" : ""}`}>{lang === "hi" ? "देवता: " + chalisa.deity : chalisa.deity}</div>
             </button>
           ))}
         </div>
@@ -220,20 +223,21 @@ export default function ChalisaSection() {
         {filtered.length === 0 && (
           <div className="text-center py-12 text-yellow-600/50">
             <div className="text-4xl mb-3">🙏</div>
-            <p className="font-hindi text-sm">कोई चालीसा नहीं मिली</p>
-            <p className="text-xs mt-1">No chalisa found for "{search}"</p>
+            <p className={`text-sm ${lang === "hi" ? "font-hindi text-base" : ""}`}>{lang === "hi" ? "कोई चालीसा नहीं मिली" : `No chalisa found for "${search}"`}</p>
           </div>
         )}
 
         {/* Bottom count */}
         <div className="mt-6 text-center">
-          <span className="text-yellow-700/50 text-xs">
-            Showing {filtered.length} of {CHALISA_LIST.length} Chalisas
+          <span className={`text-yellow-700/50 text-xs ${lang === "hi" ? "font-hindi" : ""}`}>
+            {lang === "hi" 
+              ? `${CHALISA_LIST.length} में से ${filtered.length} चालीसाएं दिखा रहे हैं` 
+              : `Showing ${filtered.length} of ${CHALISA_LIST.length} Chalisas`}
           </span>
         </div>
       </section>
 
-      {selected && <ChalisaDetailModal chalisa={selected} onClose={() => setSelected(null)} />}
+      {selected && <ChalisaDetailModal chalisa={selected} onClose={() => setSelected(null)} lang={lang} />}
     </>
   );
 }

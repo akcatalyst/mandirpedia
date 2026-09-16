@@ -1,77 +1,71 @@
 "use client";
 import Link from "next/link";
 import { PanchangData } from "@/lib/panchangApi";
+import { useLanguage } from "@/components/LanguageContext";
 
 interface PanchangSectionProps {
   data: PanchangData;
 }
 
 export default function PanchangSection({ data }: PanchangSectionProps) {
+  const { lang } = useLanguage();
 
   const cards = [
     {
       key: "tithi",
       icon: "🌙",
-      label: "Tithi",
-      labelHi: "तिथि",
-      value: `${data.tithi.paksha} ${data.tithi.name}`,
-      sub: `Ends: ${data.tithi.endTime}`,
+      label: lang === "hi" ? "तिथि" : "Tithi",
+      value: lang === "hi" ? `${data.tithi.paksha.replace("Paksha", "पक्ष")} ${data.tithi.nameHi}` : `${data.tithi.paksha} ${data.tithi.name}`,
+      sub: lang === "hi" ? `समाप्ति: ${data.tithi.endTime}` : `Ends: ${data.tithi.endTime}`,
     },
     {
       key: "nakshatra",
       icon: "⭐",
-      label: "Nakshatra",
-      labelHi: "नक्षत्र",
-      value: data.nakshatra.name,
-      sub: `Lord: ${data.nakshatra.lord} | Ends: ${data.nakshatra.endTime}`,
+      label: lang === "hi" ? "नक्षत्र" : "Nakshatra",
+      value: lang === "hi" ? data.nakshatra.nameHi : data.nakshatra.name,
+      sub: lang === "hi" ? `स्वामी: ${data.nakshatra.lordHi} | समाप्ति: ${data.nakshatra.endTime}` : `Lord: ${data.nakshatra.lord} | Ends: ${data.nakshatra.endTime}`,
     },
     {
       key: "yoga",
       icon: "🔱",
-      label: "Yoga",
-      labelHi: "योग",
-      value: data.yoga.name,
-      sub: `Ends: ${data.yoga.endTime}`,
+      label: lang === "hi" ? "योग" : "Yoga",
+      value: lang === "hi" ? data.yoga.nameHi : data.yoga.name,
+      sub: lang === "hi" ? `समाप्ति: ${data.yoga.endTime}` : `Ends: ${data.yoga.endTime}`,
     },
     {
       key: "karana",
       icon: "🌀",
-      label: "Karana",
-      labelHi: "करण",
-      value: data.karana.name,
-      sub: `Ends: ${data.karana.endTime}`,
+      label: lang === "hi" ? "करण" : "Karana",
+      value: lang === "hi" ? data.karana.nameHi : data.karana.name,
+      sub: lang === "hi" ? `समाप्ति: ${data.karana.endTime}` : `Ends: ${data.karana.endTime}`,
     },
     {
       key: "vara",
       icon: "📆",
-      label: "Vara (Day)",
-      labelHi: "वार",
-      value: data.vara.name,
-      sub: "Weekday",
+      label: lang === "hi" ? "वार" : "Vara (Day)",
+      value: lang === "hi" ? data.vara.nameHi : data.vara.name,
+      sub: lang === "hi" ? "सप्ताह का दिन" : "Weekday",
     },
     {
       key: "paksha",
       icon: "🌓",
-      label: "Paksha",
-      labelHi: "पक्ष",
-      value: data.paksha.name,
-      sub: "Fortnight",
+      label: lang === "hi" ? "पक्ष" : "Paksha",
+      value: lang === "hi" ? data.paksha.nameHi : data.paksha.name,
+      sub: lang === "hi" ? "पखवाड़ा" : "Fortnight",
     },
     {
       key: "sunRashi",
       icon: "☀️",
-      label: "Sun Rashi",
-      labelHi: "सूर्य राशि",
-      value: data.sunRashi.name,
-      sub: "Solar Position",
+      label: lang === "hi" ? "सूर्य राशि" : "Sun Rashi",
+      value: lang === "hi" ? data.sunRashi.nameHi : data.sunRashi.name,
+      sub: lang === "hi" ? "सूर्य की स्थिति" : "Solar Position",
     },
     {
       key: "moonRashi",
       icon: "🌕",
-      label: "Moon Rashi",
-      labelHi: "चंद्र राशि",
-      value: data.moonRashi.name,
-      sub: "Lunar Position",
+      label: lang === "hi" ? "चंद्र राशि" : "Moon Rashi",
+      value: lang === "hi" ? data.moonRashi.nameHi : data.moonRashi.name,
+      sub: lang === "hi" ? "चंद्रमा की स्थिति" : "Lunar Position",
     },
   ];
 
@@ -81,14 +75,13 @@ export default function PanchangSection({ data }: PanchangSectionProps) {
         <div className="flex items-center justify-between mb-6">
           <h2 className="font-heading text-yellow-400 text-sm uppercase tracking-[0.2em] flex items-center gap-3">
             <span className="w-8 h-px bg-yellow-700/60" />
-            Aaj Ka Panchang
-            <span className="font-hindi text-yellow-600 text-base font-normal">आज का पंचांग</span>
+            {lang === "hi" ? "आज का पंचांग" : "Aaj Ka Panchang"}
           </h2>
           <Link
             href="/panchang"
             className="text-xs font-heading uppercase tracking-wider text-yellow-500 border border-yellow-700/40 px-3 py-1.5 rounded-lg hover:bg-yellow-400/10 transition-all"
           >
-            Full Panchang →
+            {lang === "hi" ? "पूरा पंचांग →" : "Full Panchang →"}
           </Link>
         </div>
 
@@ -101,17 +94,14 @@ export default function PanchangSection({ data }: PanchangSectionProps) {
             >
               <div className="flex items-center gap-2 mb-2">
                 <span className="text-xl">{card.icon}</span>
-                <div>
-                  <div className="font-heading text-yellow-600/80 text-[10px] uppercase tracking-wider">
-                    {card.label}
-                  </div>
-                  <div className="font-hindi text-yellow-700/60 text-[9px]">{card.labelHi}</div>
+                <div className="font-heading text-yellow-600/80 text-[10px] uppercase tracking-wider">
+                  {card.label}
                 </div>
               </div>
-              <div className="font-heading text-yellow-200 text-sm font-semibold group-hover:text-yellow-400 transition-colors">
+              <div className={`font-heading text-yellow-200 text-sm font-semibold group-hover:text-yellow-400 transition-colors ${lang === "hi" ? "font-hindi" : ""}`}>
                 {card.value}
               </div>
-              <div className="text-yellow-600/50 text-[10px] mt-1 truncate">{card.sub}</div>
+              <div className={`text-yellow-600/50 text-[10px] mt-1 truncate ${lang === "hi" ? "font-hindi" : ""}`}>{card.sub}</div>
             </Link>
           ))}
         </div>

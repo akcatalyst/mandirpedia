@@ -4,19 +4,19 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CitySelectorModal from "@/components/CitySelectorModal";
 import { fetchAllPanchangData, ChogadhiyaSlot } from "@/lib/panchangApi";
+import { useLanguage } from "@/components/LanguageContext";
 
-function fmtDate() {
-  return new Date().toLocaleDateString("en-IN", {
+function fmtDate(lang: "en" | "hi") {
+  return new Date().toLocaleDateString(lang === "hi" ? "hi-IN" : "en-IN", {
     weekday: "long", year: "numeric", month: "long", day: "numeric",
   });
 }
 
-function SectionHead({ title, hi }: { title: string; hi: string }) {
+function SectionHead({ title, lang }: { title: string; lang: "en" | "hi" }) {
   return (
     <div className="flex items-center gap-3 mb-5">
       <span className="w-8 h-px bg-yellow-700/50" />
-      <h2 className="font-heading text-yellow-400 text-xs uppercase tracking-[0.2em]">{title}</h2>
-      <span className="font-hindi text-yellow-600/60 text-sm">{hi}</span>
+      <h2 className={`font-heading text-yellow-400 text-xs uppercase tracking-[0.2em] ${lang === "hi" ? "font-hindi text-sm" : ""}`}>{title}</h2>
     </div>
   );
 }
@@ -26,6 +26,7 @@ export default function ChogadhiyaPage() {
   const [cityModal, setCityModal] = useState(false);
   const [loading, setLoading] = useState(true);
   const [chog, setChog] = useState<{ day: ChogadhiyaSlot[]; night: ChogadhiyaSlot[] } | null>(null);
+  const { lang } = useLanguage();
 
   useEffect(() => {
     setLoading(true);
@@ -63,11 +64,10 @@ export default function ChogadhiyaPage() {
       {/* Hero heading */}
       <section className="pt-10 pb-6 text-center max-w-5xl mx-auto px-4">
         <div className="text-4xl mb-3">🕒</div>
-        <h1 className="font-heading text-3xl md:text-4xl font-bold text-yellow-400 mb-2">
-          Aaj Ka Chogadhiya
+        <h1 className={`font-heading text-3xl md:text-4xl font-bold text-yellow-400 mb-2 ${lang === "hi" ? "font-hindi" : ""}`}>
+          {lang === "hi" ? "आज का चौघड़िया" : "Aaj Ka Chogadhiya"}
         </h1>
-        <p className="font-hindi text-yellow-200/60 text-base">आज का चौघड़िया मुहूर्त</p>
-        <p className="text-yellow-600/60 text-sm mt-2">{fmtDate()}</p>
+        <p className="text-yellow-600/60 text-sm mt-2">{fmtDate(lang)}</p>
       </section>
 
       {/* Loading spinner */}
@@ -84,7 +84,7 @@ export default function ChogadhiyaPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
               {/* Day */}
               <div>
-                <SectionHead title="Day Chogadhiya" hi="दिन का चौघड़िया (सूर्योदय से सूर्यास्त)" />
+                <SectionHead title={lang === "hi" ? "दिन का चौघड़िया" : "Day Chogadhiya"} lang={lang} />
                 <div className="space-y-3">
                   {chog.day.map((slot, i) => {
                     const s = chogType[slot.type] ?? chogType.neutral;
@@ -93,15 +93,14 @@ export default function ChogadhiyaPage() {
                         <div className="flex items-center gap-3">
                           <span className="text-xl">{s.icon}</span>
                           <div>
-                            <div className={`font-heading text-base font-bold ${s.text}`}>{slot.name}</div>
-                            {slot.nameHi && slot.nameHi !== slot.name && (
-                              <div className="font-hindi text-yellow-600/70 text-xs mt-0.5">{slot.nameHi}</div>
-                            )}
+                            <div className={`font-heading text-base font-bold ${s.text} ${lang === "hi" ? "font-hindi" : ""}`}>
+                              {lang === "hi" && slot.nameHi ? slot.nameHi : slot.name}
+                            </div>
                           </div>
                         </div>
                         <div className="text-right">
                           <div className="text-yellow-200/90 font-mono text-sm">{slot.startTime}</div>
-                          <div className="text-yellow-600/50 text-[10px] my-0.5">to</div>
+                          <div className={`text-yellow-600/50 text-[10px] my-0.5 ${lang === "hi" ? "font-hindi" : ""}`}>{lang === "hi" ? "से" : "to"}</div>
                           <div className="text-yellow-200/90 font-mono text-sm">{slot.endTime}</div>
                         </div>
                       </div>
@@ -112,7 +111,7 @@ export default function ChogadhiyaPage() {
 
               {/* Night */}
               <div>
-                <SectionHead title="Night Chogadhiya" hi="रात का चौघड़िया (सूर्यास्त से सूर्योदय)" />
+                <SectionHead title={lang === "hi" ? "रात का चौघड़िया" : "Night Chogadhiya"} lang={lang} />
                 <div className="space-y-3">
                   {chog.night.map((slot, i) => {
                     const s = chogType[slot.type] ?? chogType.neutral;
@@ -121,15 +120,14 @@ export default function ChogadhiyaPage() {
                         <div className="flex items-center gap-3">
                           <span className="text-xl">{s.icon}</span>
                           <div>
-                            <div className={`font-heading text-base font-bold ${s.text}`}>{slot.name}</div>
-                            {slot.nameHi && slot.nameHi !== slot.name && (
-                              <div className="font-hindi text-yellow-600/70 text-xs mt-0.5">{slot.nameHi}</div>
-                            )}
+                            <div className={`font-heading text-base font-bold ${s.text} ${lang === "hi" ? "font-hindi" : ""}`}>
+                              {lang === "hi" && slot.nameHi ? slot.nameHi : slot.name}
+                            </div>
                           </div>
                         </div>
                         <div className="text-right">
                           <div className="text-yellow-200/90 font-mono text-sm">{slot.startTime}</div>
-                          <div className="text-yellow-600/50 text-[10px] my-0.5">to</div>
+                          <div className={`text-yellow-600/50 text-[10px] my-0.5 ${lang === "hi" ? "font-hindi" : ""}`}>{lang === "hi" ? "से" : "to"}</div>
                           <div className="text-yellow-200/90 font-mono text-sm">{slot.endTime}</div>
                         </div>
                       </div>
