@@ -1,12 +1,24 @@
 "use client";
+import { useState } from "react";
+import CitySelectorModal from "./CitySelectorModal";
 
 interface HeroSectionProps {
   city: string;
   date: string;
   tithi: string;
+  onCityChange?: (city: string) => void;
 }
 
-export default function HeroSection({ city, date, tithi }: HeroSectionProps) {
+export default function HeroSection({ city: initialCity, date, tithi, onCityChange }: HeroSectionProps) {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleCitySelect = (newCity: string) => {
+    setIsModalOpen(false);
+    if (onCityChange) {
+      onCityChange(newCity);
+    }
+  };
+
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-[#120e09] via-[#0a0704] to-[#0a0704] py-10 md:py-14">
       {/* Radial glow */}
@@ -19,8 +31,11 @@ export default function HeroSection({ city, date, tithi }: HeroSectionProps) {
         {/* Location bar */}
         <div className="flex items-center justify-center gap-2 mb-6">
           <span className="text-yellow-500/70 text-sm">📍</span>
-          <span className="text-yellow-200/60 text-sm font-medium">{city}</span>
-          <button className="text-yellow-400 text-xs underline underline-offset-2 hover:text-yellow-300 transition-colors ml-1">
+          <span className="text-yellow-200/60 text-sm font-medium">{initialCity}</span>
+          <button 
+            onClick={() => setIsModalOpen(true)}
+            className="text-yellow-400 text-xs underline underline-offset-2 hover:text-yellow-300 transition-colors ml-1"
+          >
             [Change City]
           </button>
         </div>
@@ -52,6 +67,14 @@ export default function HeroSection({ city, date, tithi }: HeroSectionProps) {
 
       {/* Bottom decorative line */}
       <div className="mt-10 h-px bg-gradient-to-r from-transparent via-yellow-700/50 to-transparent" />
+
+      {isModalOpen && (
+        <CitySelectorModal 
+          currentCity={initialCity} 
+          onClose={() => setIsModalOpen(false)} 
+          onSelect={handleCitySelect} 
+        />
+      )}
     </section>
   );
 }

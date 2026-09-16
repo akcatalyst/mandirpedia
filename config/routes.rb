@@ -15,6 +15,11 @@ Rails.application.routes.draw do
                    sign_out: 'logout',
                    registration: 'signup'
                  }
+
+      # Panchang API proxy — GET /api/v1/panchang?city=Mumbai
+      get 'panchang', to: 'panchang#index'
+      # City list  — GET /api/v1/cities (cached 24h)
+      get 'cities',   to: 'panchang#cities'
     end
   end
 
