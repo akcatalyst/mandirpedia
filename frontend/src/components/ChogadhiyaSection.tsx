@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { ChogadhiyaSlot } from "@/lib/panchangApi";
+
 
 interface ChogadhiyaProps {
   day: ChogadhiyaSlot[];
@@ -87,9 +89,9 @@ export default function ChogadhiyaSection({ day, night }: ChogadhiyaProps) {
       </div>
 
       <div className="mt-4 text-center">
-        <a href="#chogadhiya" className="text-xs text-yellow-500/60 hover:text-yellow-400 transition-colors underline underline-offset-2">
-          Chogadhiya details →
-        </a>
+        <Link href="/chogadhiya" className="text-xs text-yellow-500/60 hover:text-yellow-400 transition-colors underline underline-offset-2">
+          View full Chogadhiya details →
+        </Link>
       </div>
     </section>
   );

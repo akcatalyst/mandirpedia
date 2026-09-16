@@ -37,6 +37,14 @@ export interface ChogadhiyaSlot {
   endTime: string;
 }
 
+export interface HoraSlot {
+  name: string;
+  nameHi: string;
+  meta: "Day" | "Night";
+  startTime: string;
+  endTime: string;
+}
+
 export interface RahuKaal {
   rahuKaal: { startTime: string; endTime: string };
   yamaganda: { startTime: string; endTime: string };
@@ -168,7 +176,16 @@ export async function fetchAllPanchangData(cityName: string = "Indore") {
     abhijitMuhurta: { startTime: fmtISO(aus.abhijit_muhurta?.start), endTime: fmtISO(aus.abhijit_muhurta?.end) },
   };
 
-  return { panchang, sunTimings, chogadhiya, rahuKaal, muhurta };
+  const mapHora = (s: Record<string, string>): HoraSlot => ({
+    name:      s.name_en ?? s.name,
+    nameHi:    s.name_hi ?? s.name,
+    meta:      (s.meta as "Day" | "Night") || "Day",
+    startTime: fmtISO(s.start),
+    endTime:   fmtISO(s.end),
+  });
+  const hora: HoraSlot[] = (d.hora ?? []).map(mapHora);
+
+  return { panchang, sunTimings, chogadhiya, rahuKaal, muhurta, hora };
 }
 
 // ===== CITIES LIST from Rails (cached 24h upstream) =====

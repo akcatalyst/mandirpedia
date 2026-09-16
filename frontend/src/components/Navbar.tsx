@@ -6,6 +6,7 @@ const navLinks = [
   { label: "Home", href: "/" },
   { label: "Panchang", href: "#panchang" },
   { label: "Chogadhiya", href: "#chogadhiya" },
+  { label: "Hora", href: "/hora" },
   { label: "Rahukaal", href: "#rahukaal" },
   { label: "Rashifal", href: "#rashifal" },
   { label: "Chalisa", href: "#chalisa" },

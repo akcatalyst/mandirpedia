@@ -18,7 +18,8 @@ import {
   SunTimings,
   ChogadhiyaSlot,
   RahuKaal,
-  Muhurta
+  Muhurta,
+  HoraSlot
 } from "@/lib/panchangApi";
 
 function getTodayDate() {
@@ -38,6 +39,7 @@ export default function Dashboard() {
   const [panchang, setPanchang] = useState<PanchangData | null>(null);
   const [sunTimings, setSunTimings] = useState<SunTimings | null>(null);
   const [chogadhiya, setChogadhiya] = useState<{ day: ChogadhiyaSlot[]; night: ChogadhiyaSlot[] } | null>(null);
+  const [hora, setHora] = useState<HoraSlot[] | null>(null);
   const [rahuKaal, setRahuKaal] = useState<RahuKaal | null>(null);
   const [muhurta, setMuhurta] = useState<Muhurta | null>(null);
 
@@ -52,6 +54,7 @@ export default function Dashboard() {
         setPanchang(all.panchang);
         setSunTimings(all.sunTimings);
         setChogadhiya(all.chogadhiya);
+        setHora(all.hora);
         setRahuKaal(all.rahuKaal);
         setMuhurta(all.muhurta);
       } catch (e) {
@@ -63,7 +66,7 @@ export default function Dashboard() {
     loadData();
   }, [city]);
 
-  if (!panchang || !sunTimings || !chogadhiya || !rahuKaal || !muhurta) {
+  if (!panchang || !sunTimings || !chogadhiya || !hora || !rahuKaal || !muhurta) {
     return (
       <div className="min-h-screen bg-[#0a0704] flex flex-col items-center justify-center gap-4">
         <Navbar />

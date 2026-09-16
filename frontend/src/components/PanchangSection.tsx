@@ -1,14 +1,12 @@
 "use client";
-import { useState } from "react";
+import Link from "next/link";
 import { PanchangData } from "@/lib/panchangApi";
-import PanchangModal from "./PanchangModal";
 
 interface PanchangSectionProps {
   data: PanchangData;
 }
 
 export default function PanchangSection({ data }: PanchangSectionProps) {
-  const [open, setOpen] = useState(false);
 
   const cards = [
     {
@@ -86,20 +84,20 @@ export default function PanchangSection({ data }: PanchangSectionProps) {
             Aaj Ka Panchang
             <span className="font-hindi text-yellow-600 text-base font-normal">आज का पंचांग</span>
           </h2>
-          <button
-            onClick={() => setOpen(true)}
+          <Link
+            href="/panchang"
             className="text-xs font-heading uppercase tracking-wider text-yellow-500 border border-yellow-700/40 px-3 py-1.5 rounded-lg hover:bg-yellow-400/10 transition-all"
           >
             Full Panchang →
-          </button>
+          </Link>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {cards.map((card) => (
-            <button
+            <Link
               key={card.key}
-              onClick={() => setOpen(true)}
-              className="bg-[#1a1208] hover:bg-[#221a0d] border border-yellow-900/40 hover:border-yellow-600/50 rounded-xl p-4 text-left transition-all duration-200 hover:shadow-lg hover:shadow-yellow-500/10 hover:-translate-y-0.5 group"
+              href="/panchang"
+              className="bg-[#1a1208] hover:bg-[#221a0d] border border-yellow-900/40 hover:border-yellow-600/50 rounded-xl p-4 text-left transition-all duration-200 hover:shadow-lg hover:shadow-yellow-500/10 hover:-translate-y-0.5 group block"
             >
               <div className="flex items-center gap-2 mb-2">
                 <span className="text-xl">{card.icon}</span>
@@ -114,21 +112,19 @@ export default function PanchangSection({ data }: PanchangSectionProps) {
                 {card.value}
               </div>
               <div className="text-yellow-600/50 text-[10px] mt-1 truncate">{card.sub}</div>
-            </button>
+            </Link>
           ))}
         </div>
 
         <div className="mt-4 text-center">
-          <button
-            onClick={() => setOpen(true)}
+          <Link
+            href="/panchang"
             className="text-xs text-yellow-500/70 hover:text-yellow-400 transition-colors underline underline-offset-2"
           >
             View complete panchang details →
-          </button>
+          </Link>
         </div>
       </section>
-
-      {open && <PanchangModal data={data} onClose={() => setOpen(false)} />}
     </>
   );
 }
