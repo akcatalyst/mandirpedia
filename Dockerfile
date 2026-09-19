@@ -7,7 +7,7 @@ FROM docker.io/library/ruby:$RUBY_VERSION-slim AS base
 WORKDIR /rails
 
 RUN apt-get update -qq && \
-    apt-get install --no-install-recommends -y curl libjemalloc2 libvips sqlite3 && \
+    apt-get install --no-install-recommends -y curl libjemalloc2 libvips sqlite3 nodejs && \
     rm -rf /var/lib/apt/lists /var/cache/apt/archives
 
 ENV RAILS_ENV="production" \
@@ -38,9 +38,10 @@ RUN bundle install && \
 
 COPY backend/ .
 
-# Copy Next.js static export output into Rails public folder
-COPY --from=frontend-build /app/frontend/out /rails/public
-
+# Copy Next.js standalone server into frontend directory
+COPY --from=frontend-build /app/frontend/.next/standalone /rails/frontend
+COPY --from=frontend-build /app/frontend/.next/static /rails/frontend/.next/static
+COPY --from=frontend-build /app/frontend/public /rails/frontend/public
 RUN bundle exec bootsnap precompile app/ lib/
 
 RUN SECRET_KEY_BASE_DUMMY=1 ./bin/rails dartsass:build && \
@@ -59,5 +60,5 @@ USER 1000:1000
 
 ENTRYPOINT ["/rails/bin/docker-entrypoint"]
 
-EXPOSE 80
-CMD ["./bin/thrust", "./bin/rails", "server"]
+EXPOSE 3000
+CMD ["./bin/start.sh"]
