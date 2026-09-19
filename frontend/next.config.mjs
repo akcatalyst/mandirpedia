@@ -10,6 +10,10 @@ const nextConfig = {
         source: '/api/:path*',
         destination: 'http://localhost:3001/api/:path*',
       },
+      {
+        source: '/up',
+        destination: 'http://localhost:3001/up',
+      },
     ]
   },
 }
