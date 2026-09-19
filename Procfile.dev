@@ -1,0 +1,3 @@
+web: bin/rails server -p 3000
+css: bin/rails dartsass:watch
+frontend: cd frontend && npm run dev -- -p 3001

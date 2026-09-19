@@ -1,0 +1,38 @@
+# AKCatalyst Software Private Limited
+
+> AKCatalyst is an IT services and custom software development company building enterprise web applications, SaaS products, mobile apps, e-commerce solutions, and digital growth platforms.
+
+## Core Capabilities & Services
+
+- **Web & SaaS Development**: High-performance web applications built with Ruby on Rails, React, Next.js, and TypeScript.
+- **Mobile Application Development**: Native and cross-platform mobile apps for Android and iOS (Flutter, Kotlin).
+- **Shopify & E-Commerce Solutions**: Bespoke Shopify theme engineering, custom app integration, storefront customization, and automated checkout workflows.
+- **WordPress Platform Engineering**: Enterprise WordPress custom themes, LMS platforms, corporate portals, and custom plugin development.
+- **Technical SEO & Performance Optimization**: Core Web Vitals optimization, site speed acceleration, schema markup, technical site audits, and organic search growth.
+- **Cloud Infrastructure & DevOps**: Automated deployment, Docker containerization, Kubernetes orchestration, and AWS cloud management.
+
+## Featured Portfolio Projects
+
+- **Filmik** (https://filmik.io): Media and hiring platform with resumable multipart uploads, pre-signed URLs, RBAC, and multi-tenant architecture.
+- **BestClass** (https://www.bestclass.us): Education marketplace featuring QuickBooks invoice integration and streamlined workflow automation.
+- **SmartPath** (https://smartpath.co): Enterprise business automation platform with dynamic pricing and fee management.
+- **GigHealth** (https://gighealth.com): Healthcare staffing and job discovery platform connecting medical professionals with facilities.
+- **UseNami** (https://usenami.com): SaaS marketplace with real-time buyer-seller deals and ActionCable communication.
+- **EduTap** (https://edutap.in): High-traffic education platform built with WordPress for seamless learning delivery.
+- **GuardVio** (https://guardvio.com): Content-filtering Chrome extension with Safe Search and panic mode options.
+- **Hanuman Chalisa App** (https://play.google.com/store/apps/details?id=com.kapildevpal.hanuman_chalisa): Devotional Android application with audio recitation, multi-language lyrics, and offline capabilities.
+
+## Technology Stack
+
+- **Backend**: Ruby on Rails, Node.js, Python, PostgreSQL, Sidekiq, ActionCable
+- **Frontend**: Next.js, React, TypeScript, HTML5, CSS3, Tailwind CSS
+- **E-Commerce & CMS**: Shopify, WordPress
+- **Mobile & Desktop**: Flutter, Kotlin, Chrome Extensions
+- **DevOps & Infrastructure**: AWS (S3, EC2), Docker, Kubernetes, Linux
+
+## Key Links
+
+- [Official Website](https://akcatalyst.com)
+- [Projects Directory](https://akcatalyst.com/projects)
+- [Company LinkedIn](https://www.linkedin.com/company/akcatalyst-software-private-limited)
+- [Hanuman Chalisa App on Google Play](https://play.google.com/store/apps/details?id=com.kapildevpal.hanuman_chalisa)

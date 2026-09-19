@@ -12,6 +12,13 @@
 # next.js
 /.next/
 /out/
+/frontend/node_modules/
+/frontend/.next/
+/frontend/out/
+
+# rails
+/tmp/
+/log/
 
 # production
 /build
