@@ -97,51 +97,60 @@ const FeaturedData: featureddata[] = [
   },
 ]
 
-// plans data
+// free technical consultation & scoping tracks
 const PlansData = [
   {
-    heading: 'Startup',
+    heading: 'MVP & Product Scoping',
+    badge: 'For Founders & Startups',
     price: {
-      monthly: 19,
-      yearly: 190,
+      monthly: 0,
+      yearly: 0,
     },
-    user: 'per user',
+    user: '100% Free • 45-Min Session',
+    description:
+      'Perfect for founders validating a new concept, defining core feature boundaries, and picking the right technical foundation.',
     features: {
-      profiles: '5 Social Profiles',
-      posts: '5 Scheduled Posts Per Profile',
-      templates: '400+ Templated',
-      view: 'Calendar View',
-      support: '24/7 Support',
+      scope: 'Detailed Requirements & MVP Scope Trimming',
+      stack: 'Tech Stack & Framework Recommendations (Web, App, DB)',
+      cost: 'Realistic Cloud, API & Infrastructure Cost Breakdown',
+      timeline: 'Time-to-Market Milestones & Architecture Roadmap',
+      advice: 'Pure Engineering Guidance — Zero Pressure to Hire Us',
     },
   },
   {
-    heading: 'Business',
+    heading: 'Architecture & Scaling Audit',
+    badge: 'Most Popular',
     price: {
-      monthly: 29,
-      yearly: 290,
+      monthly: 0,
+      yearly: 0,
     },
-    user: 'per user',
+    user: '100% Free • 60-Min Deep Dive',
+    description:
+      'For growing businesses and live systems facing performance bottlenecks, database latency, or high hosting expenses.',
     features: {
-      profiles: '10 Social Profiles',
-      posts: '5 Scheduled Posts Per Profile',
-      templates: '600+ Templated',
-      view: 'Calendar View',
-      support: '24/7 VIP Support',
+      bottlenecks: 'Codebase, Database Query & Performance Diagnosis',
+      infrastructure: 'Docker, Containerization & Cloud Deployment Strategy',
+      security: 'Security, Authentication & Payment Gateway Review',
+      scaling: 'Scalability Roadmap: Microservices vs Modular Monolith',
+      blueprint: 'Actionable Technical Audit Blueprint to Keep',
     },
   },
   {
-    heading: 'Agency',
+    heading: 'Enterprise & System Modernization',
+    badge: 'For Complex Systems',
     price: {
-      monthly: 59,
-      yearly: 590,
+      monthly: 0,
+      yearly: 0,
     },
-    user: 'per user',
+    user: '100% Free • Comprehensive Review',
+    description:
+      'For organizations modernizing legacy platforms, multi-service enterprise architectures, or custom ERP/workflow software.',
     features: {
-      profiles: '100 Social Profiles',
-      posts: '100 Scheduled Posts Per Profile',
-      templates: '800+ Templated',
-      view: 'Calendar View',
-      support: '24/7 VIP Support',
+      legacy: 'Legacy Code Migration & Tech Modernization Strategy',
+      integration: 'Complex Third-Party API & Multi-System Integrations',
+      compliance: 'Data Security, Compliance & System Audit Prep',
+      planning: 'Engineering Bandwidth & Phased Execution Planning',
+      advisory: 'Unbiased Strategic Advice — Real Direction First',
     },
   },
 ]
@@ -253,36 +262,29 @@ const ArticlesData: articles[] = [
 // footer links data
 const FooterLinksData: footerlinks[] = [
   {
-    section: 'Menu',
+    section: 'Company',
     links: [
       { label: 'About Us', href: '#About' },
-      { label: 'Team', href: '#Team' },
-      { label: 'FAQ', href: '#FAQ' },
-      { label: 'Blog', href: '#Blog' },
+      { label: 'Our Projects', href: '#Projects' },
+      { label: 'Technologies', href: '#technologies' },
+      { label: 'Free Consultation', href: '#services-section' },
     ],
   },
   {
-    section: 'Category',
+    section: 'Services',
     links: [
-      { label: 'Design', href: '/' },
-      { label: 'Mockup', href: '/' },
-      { label: 'View all', href: '/' },
-      { label: 'Log In', href: '/' },
+      { label: 'Web & Enterprise Apps', href: '#About' },
+      { label: 'Shopify & E-Commerce', href: '#About' },
+      { label: 'Mobile App Development', href: '#Projects' },
+      { label: 'SEO & Digital Growth', href: '#technologies' },
     ],
   },
   {
-    section: 'Pages',
+    section: 'Contact',
     links: [
-      { label: '404', href: '/' },
-      { label: 'Instructions', href: '/' },
-      { label: 'License', href: '/' },
-    ],
-  },
-  {
-    section: 'Others',
-    links: [
-      { label: 'Styleguide', href: '/' },
-      { label: 'Changelog', href: '/' },
+      { label: 'contact@akcatalyst.com', href: 'mailto:contact@akcatalyst.com' },
+      { label: 'Book Advisory Session', href: '#services-section' },
+      { label: 'LinkedIn Profile', href: 'https://www.linkedin.com/company/akcatalyst-software-private-limited' },
     ],
   },
 ]

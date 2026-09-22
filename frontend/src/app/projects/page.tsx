@@ -8,6 +8,14 @@ export const metadata: Metadata = {
 
 const projectsList = [
   {
+    name: 'Indian Space Hub',
+    tags: ['Space Tech', 'Mobile App'],
+    description: 'Space exploration, live launch tracking, and space science education platform connecting students, researchers, and astronomy enthusiasts.',
+    tech: ['Mobile App', 'Flutter', 'Cloud APIs', 'Android'],
+    url: 'https://indianspacehub.com/app',
+    image: '/images/projects/indianspacehub.png'
+  },
+  {
     name: 'Filmik',
     tags: ['Media', 'SaaS'],
     description: 'Media and hiring platform with resumable multipart uploads, pre-signed URLs, RBAC, JWT/OTP auth and optimised multi-tenant architecture.',
