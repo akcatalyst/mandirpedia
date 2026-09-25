@@ -36,13 +36,14 @@ const Hero = () => {
               </button>
             </Link>
           </div>
-          <div className='xl:col-span-7 lg:col-span-6 lg:block hidden'>
+          <div className='col-span-12 xl:col-span-7 lg:col-span-6 mt-8 lg:mt-0'>
             <Image
-              src='/images/hero/banner-image.png'
-              alt='banner image'
-              width={600}
-              height={600}
-              className='w-full'
+              src='/images/hero/mainpage.png'
+              alt='AK Catalyst Main Showcase'
+              width={724}
+              height={543}
+              priority
+              className='w-full h-auto object-contain rounded-2xl shadow-xl'
             />
           </div>
         </div>
