@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Manrope } from 'next/font/google'
+import { headers } from 'next/headers'
 import './globals.css'
 import Header from '@/app/components/Layout/Header'
 import Footer from '@/app/components/Layout/Footer'
@@ -19,19 +20,23 @@ export const metadata: Metadata = {
   },
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const headersList = await headers()
+  const host = headersList.get('x-forwarded-host') || headersList.get('host') || ''
+  const isMandirpediaHost = host.includes('mandirpedia') || host.includes('localhost:3002') || host.includes('127.0.0.1:3002')
+
   return (
     <html lang='en' suppressHydrationWarning>
       <body className={`${font.className}`}>
         <LanguageProvider>
           <Aoscompo>
-            <Header />
+            {!isMandirpediaHost && <Header />}
             {children}
-            <Footer />
+            {!isMandirpediaHost && <Footer />}
           </Aoscompo>
           <ScrollToTop />
         </LanguageProvider>
@@ -39,4 +44,3 @@ export default function RootLayout({
     </html>
   )
 }
-
