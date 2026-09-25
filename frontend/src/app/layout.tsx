@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
 import { Manrope } from 'next/font/google'
+import { headers } from 'next/headers'
 import './globals.css'
 import Header from '@/app/components/Layout/Header'
 import Footer from '@/app/components/Layout/Footer'
 import ScrollToTop from '@/app/components/ScrollToTop'
 import Aoscompo from '@/utils/aos'
+import { LanguageProvider } from '@/app/components/LanguageContext'
 
 const font = Manrope({ subsets: ['latin'] })
 
@@ -18,22 +20,27 @@ export const metadata: Metadata = {
   },
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const headersList = await headers()
+  const host = headersList.get('x-forwarded-host') || headersList.get('host') || ''
+  const isMandirpediaHost = host.includes('mandirpedia') || host.includes('localhost:3002') || host.includes('127.0.0.1:3002')
+
   return (
     <html lang='en' suppressHydrationWarning>
       <body className={`${font.className}`}>
-        <Aoscompo>
-          <Header />
-          {children}
-          <Footer />
-        </Aoscompo>
-        <ScrollToTop />
+        <LanguageProvider>
+          <Aoscompo>
+            {!isMandirpediaHost && <Header />}
+            {children}
+            {!isMandirpediaHost && <Footer />}
+          </Aoscompo>
+          <ScrollToTop />
+        </LanguageProvider>
       </body>
     </html>
   )
 }
-
