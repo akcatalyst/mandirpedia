@@ -5,6 +5,7 @@ import Footer from "@/app/components/MandirpediaHome/components/Footer";
 import CitySelectorModal from "@/app/components/MandirpediaHome/components/CitySelectorModal";
 import { fetchAllPanchangData, PanchangData, SunTimings, ChogadhiyaSlot, RahuKaal, Muhurta } from "@/utils/panchangApi";
 import { useLanguage } from "@/app/components/LanguageContext";
+import styles from "@/app/components/MandirpediaHome/MandirpediaHome.module.css";
 
 function fmtDate(lang: "en" | "hi") {
   return new Date().toLocaleDateString(lang === "hi" ? "hi-IN" : "en-IN", {
@@ -75,7 +76,7 @@ export default function PanchangPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0704]">
+    <div className={`${styles.shell} ${styles.detailPage} min-h-screen`}>
       <Navbar />
 
       {/* City bar */}
@@ -105,7 +106,7 @@ export default function PanchangPage() {
 
       {/* Loading spinner */}
       {loading && (
-        <div className="flex flex-col items-center justify-center py-20 gap-4">
+        <div className="flex min-h-[420px] flex-col items-center justify-center gap-4 py-20">
           <div className="w-12 h-12 border-4 border-yellow-800/40 border-t-yellow-500 rounded-full animate-spin" />
           <p className="font-hindi text-yellow-600/60 text-sm">पंचांग लोड हो रहा है...</p>
         </div>

@@ -11,6 +11,7 @@ import RashifalSection from "./components/RashifalSection";
 import DevotionalSection from "./components/DevotionalSection";
 import ChalisaSection from "./components/ChalisaSection";
 import Footer from "./components/Footer";
+import styles from "./MandirpediaHome.module.css";
 
 import {
   fetchAllPanchangData,
@@ -68,7 +69,7 @@ export default function Dashboard() {
 
   if (!panchang || !sunTimings || !chogadhiya || !hora || !rahuKaal || !muhurta) {
     return (
-      <div className="min-h-screen bg-[#0a0704] flex flex-col items-center justify-center gap-4">
+      <div className={`${styles.shell} min-h-screen flex flex-col items-center justify-center gap-4`}>
         <Navbar />
         <div className="flex flex-col items-center gap-3 mt-20">
           <div className="w-12 h-12 border-4 border-yellow-600/30 border-t-yellow-500 rounded-full animate-spin" />
@@ -81,7 +82,7 @@ export default function Dashboard() {
   const tithi = `${panchang.tithi.paksha} ${panchang.tithi.name} • ${panchang.nakshatra.name} Nakshatra`;
 
   return (
-    <div className="min-h-screen bg-[#0a0704]">
+    <div className={`${styles.shell} min-h-screen`}>
       <Navbar />
 
       <HeroSection
@@ -136,7 +137,7 @@ export default function Dashboard() {
 
         <DevotionalSection />
 
-        <div id="chalisa" className="bg-gradient-to-b from-[#0a0704] to-[#0d0a05] border-t border-yellow-900/20 mt-4">
+        <div id="chalisa" className="border-t border-yellow-900/20 mt-4">
           <ChalisaSection />
         </div>
       </main>

@@ -3,12 +3,13 @@ import Navbar from "@/app/components/MandirpediaHome/components/Navbar";
 import Footer from "@/app/components/MandirpediaHome/components/Footer";
 import RashifalSection from "@/app/components/MandirpediaHome/components/RashifalSection";
 import { useLanguage } from "@/app/components/LanguageContext";
+import styles from "@/app/components/MandirpediaHome/MandirpediaHome.module.css";
 
 export default function RashifalPage() {
   const { lang } = useLanguage();
 
   return (
-    <div className="min-h-screen bg-[#0a0704] flex flex-col">
+    <div className={`${styles.shell} ${styles.detailPage} min-h-screen flex flex-col`}>
       <Navbar />
 
       <main className="flex-1 py-10">
