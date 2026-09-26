@@ -1,0 +1,41 @@
+title "Analytics — #{resource.name}"
+
+columns do
+  column do
+    panel "Overview" do
+      attributes_table_for resource do
+        row("Page Views") { resource.page_views }
+        row("Unique Visitors") { resource.unique_visitors }
+        row("App Clicks") { resource.app_click_count }
+        row("Click-through Rate") { "#{resource.click_through_rate}%" }
+        row("No App Selected") { resource.visitors_with_no_click }
+        row("Top Performing App") { resource.top_app&.name || "—" }
+      end
+    end
+  end
+
+  column do
+    panel "Traffic Sources" do
+      table_for resource.traffic_sources.sort_by { |_, v| -v } do
+        column("Source") { |row| row[0] }
+        column("Visits") { |row| row[1] }
+      end
+    end
+
+    panel "Device Breakdown" do
+      table_for resource.device_breakdown.sort_by { |_, v| -v } do
+        column("Device") { |row| row[0] || "unknown" }
+        column("Visits") { |row| row[1] }
+      end
+    end
+  end
+end
+
+panel "App Performance" do
+  table_for resource.app_performance do
+    column("App") { |r| r[:app].name }
+    column("Clicks") { |r| r[:clicks] }
+    column("Unique Visitors") { |r| r[:unique_visitors] }
+    column("CTR") { |r| "#{r[:ctr]}%" }
+  end
+end
