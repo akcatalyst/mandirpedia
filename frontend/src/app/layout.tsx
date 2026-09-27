@@ -28,15 +28,18 @@ export default async function RootLayout({
   const headersList = await headers()
   const host = headersList.get('x-forwarded-host') || headersList.get('host') || ''
   const isMandirpediaHost = host.includes('mandirpedia') || host.includes('localhost:3002') || host.includes('127.0.0.1:3002')
+  const pathname = headersList.get('x-pathname') || ''
+  const isSharePage = pathname.startsWith('/p/')
+  const hideChrome = isMandirpediaHost || isSharePage
 
   return (
     <html lang='en' suppressHydrationWarning>
       <body className={`${font.className}`}>
         <LanguageProvider>
           <Aoscompo>
-            {!isMandirpediaHost && <Header />}
+            {!hideChrome && <Header />}
             {children}
-            {!isMandirpediaHost && <Footer />}
+            {!hideChrome && <Footer />}
           </Aoscompo>
           <ScrollToTop />
         </LanguageProvider>
