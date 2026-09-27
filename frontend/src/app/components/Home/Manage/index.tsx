@@ -249,9 +249,9 @@ const Manage = () => {
                 Tell Us Your Requirements Now
               </button>
               <a
-                href='mailto:contact@akcatalyst.com?subject=Free Technical Scope Consultation'
+                href='mailto:officialcatalyst@gmail.com?subject=Free Technical Scope Consultation'
                 className='text-slate-300 hover:text-white text-sm font-semibold underline underline-offset-4 transition-colors'>
-                Or email us directly at contact@akcatalyst.com
+                Or email us directly at officialcatalyst@gmail.com
               </a>
             </div>
           </div>
