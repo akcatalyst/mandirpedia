@@ -122,12 +122,37 @@ export default function SharePageView({ page }: { page: SharePageData }) {
                     </p>
                   )}
 
-                  <a
-                    href={clickHref(app.click_url)}
-                    className="mt-auto inline-flex items-center justify-center rounded-xl bg-primary px-5 py-3 text-sm font-bold text-white hover:opacity-90 transition-opacity"
-                  >
-                    {app.cta_text || "Open App"}
-                  </a>
+                  {app.has_android || app.has_ios ? (
+                    <div className="mt-auto flex flex-wrap items-center gap-3">
+                      {app.has_android && (
+                        <a href={clickHref(app.android_click_url)} aria-label="Get it on Google Play">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src="/images/badges/google-play.png"
+                            alt="Get it on Google Play"
+                            className="h-11 w-auto"
+                          />
+                        </a>
+                      )}
+                      {app.has_ios && (
+                        <a href={clickHref(app.ios_click_url)} aria-label="Download on the App Store">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src="/images/badges/app-store.svg"
+                            alt="Download on the App Store"
+                            className="h-11 w-auto"
+                          />
+                        </a>
+                      )}
+                    </div>
+                  ) : (
+                    <a
+                      href={clickHref(app.click_url)}
+                      className="mt-auto inline-flex items-center justify-center rounded-xl bg-primary px-5 py-3 text-sm font-bold text-white hover:opacity-90 transition-opacity"
+                    >
+                      {app.cta_text || "Open App"}
+                    </a>
+                  )}
                 </div>
               </div>
             ))}

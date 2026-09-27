@@ -26,6 +26,10 @@ export interface SharePageApp {
   featured: boolean;
   cta_text: string;
   click_url: string;
+  has_android: boolean;
+  has_ios: boolean;
+  android_click_url: string;
+  ios_click_url: string;
 }
 
 export interface SharePageData {

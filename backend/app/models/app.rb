@@ -39,6 +39,15 @@ class App < ApplicationRecord
     end
   end
 
+  # Destination for an explicit badge click (Google Play / App Store), as
+  # opposed to #destination_for's device-based guess.
+  def destination_for_platform(platform)
+    case platform.to_s
+    when "android" then android_url.presence
+    when "ios" then ios_url.presence
+    end
+  end
+
   private
 
   def generate_slug
