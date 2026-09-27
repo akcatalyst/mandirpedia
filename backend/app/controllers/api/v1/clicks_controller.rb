@@ -15,7 +15,8 @@ class Api::V1::ClicksController < Api::V1::BaseController
 
     app = share_page_app.app
     tracking = RequestTracking.new(request)
-    destination = app.destination_for(tracking.device_type)
+    destination = app.destination_for_platform(params[:platform]).presence ||
+                  app.destination_for(tracking.device_type)
 
     return render json: { error: "no_destination_configured" }, status: :unprocessable_entity if destination.blank?
 

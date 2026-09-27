@@ -26,7 +26,7 @@ class SharePage < ApplicationRecord
   end
 
   def public_url(host = nil)
-    base = host.presence || ENV["PUBLIC_APP_HOST"].presence || "https://mandirpedia.com"
+    base = host.presence || ENV["PUBLIC_APP_HOST"].presence || "https://akcatalyst.com"
     "#{base.chomp('/')}/p/#{token}"
   end
 

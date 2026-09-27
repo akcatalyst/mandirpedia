@@ -1,4 +1,15 @@
 ActiveAdmin.register SharePage do
+  PLATFORM_ICON_URLS = {
+    "linkedin" => "https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/linkedin.svg",
+    "instagram" => "https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/instagram.svg",
+    "whatsapp" => "https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/whatsapp.svg",
+    "youtube" => "https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/youtube.svg",
+    "website" => "https://api.iconify.design/mdi/web.svg",
+    "blog" => "https://api.iconify.design/mdi/post.svg",
+    "qr" => "https://api.iconify.design/mdi/qrcode.svg",
+    "other" => "https://api.iconify.design/mdi/link-variant.svg"
+  }.freeze
+
   permit_params :name, :title, :subtitle, :hero_image_url, :logo_url, :cta_text,
                 :campaign_id, :platform, :referral_code, :active,
                 :utm_source, :utm_medium, :utm_campaign, :utm_content, :utm_term,
@@ -11,7 +22,13 @@ ActiveAdmin.register SharePage do
     id_column
     column :name
     column :campaign
-    column :platform
+    column("Platform") do |sp|
+      icon_url = PLATFORM_ICON_URLS[sp.platform]
+      raw(
+        (icon_url ? image_tag(icon_url, size: "16x16", style: "vertical-align:middle;margin-right:6px;") : "") +
+        (sp.platform.presence || "—").to_s.titleize
+      )
+    end
     column("Apps") { |sp| sp.apps.count }
     column("Public URL") { |sp| link_to sp.public_url, sp.public_url, target: "_blank" }
     column("Views") { |sp| sp.page_views }
@@ -20,9 +37,9 @@ ActiveAdmin.register SharePage do
     column :active
     column :created_at
     actions defaults: true do |sp|
-      item "Analytics", analytics_admin_share_page_path(sp)
-      item "QR Code", qr_code_admin_share_page_path(sp)
-      item "Duplicate", duplicate_admin_share_page_path(sp), method: :post
+      item raw(image_tag("https://api.iconify.design/mdi/chart-line.svg", size: "14x14", style: "vertical-align:middle;margin-right:4px;") + "Analytics"), analytics_admin_share_page_path(sp)
+      item raw(image_tag("https://api.iconify.design/mdi/qrcode.svg", size: "14x14", style: "vertical-align:middle;margin-right:4px;") + "QR Code"), qr_code_admin_share_page_path(sp)
+      item raw(image_tag("https://api.iconify.design/mdi/content-copy.svg", size: "14x14", style: "vertical-align:middle;margin-right:4px;") + "Duplicate"), duplicate_admin_share_page_path(sp), method: :post
     end
   end
 
@@ -82,7 +99,13 @@ ActiveAdmin.register SharePage do
       row :logo_url
       row :cta_text
       row :campaign
-      row :platform
+      row("Platform") do |sp|
+        icon_url = PLATFORM_ICON_URLS[sp.platform]
+        raw(
+          (icon_url ? image_tag(icon_url, size: "18x18", style: "vertical-align:middle;margin-right:6px;") : "") +
+          (sp.platform.presence || "—").to_s.titleize
+        )
+      end
       row :referral_code
       row :utm_source
       row :utm_medium
