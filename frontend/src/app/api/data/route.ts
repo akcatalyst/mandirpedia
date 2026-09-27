@@ -282,7 +282,7 @@ const FooterLinksData: footerlinks[] = [
   {
     section: 'Contact',
     links: [
-      { label: 'contact@akcatalyst.com', href: 'mailto:contact@akcatalyst.com' },
+      { label: 'officialcatalyst@gmail.com', href: 'mailto:officialcatalyst@gmail.com' },
       { label: 'Book Advisory Session', href: '#services-section' },
       { label: 'LinkedIn Profile', href: 'https://www.linkedin.com/company/akcatalyst-software-private-limited' },
     ],

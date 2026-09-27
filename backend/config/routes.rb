@@ -20,6 +20,11 @@ Rails.application.routes.draw do
       get 'panchang', to: 'panchang#index'
       # City list  — GET /api/v1/cities (cached 24h)
       get 'cities',   to: 'panchang#cities'
+
+      # Public Share Page tracking + rendering endpoints
+      get  'share_pages/:token',                    to: 'share_pages#show'
+      post 'share_pages/:token/visits',              to: 'visits#create'
+      get  'share_pages/:token/apps/:app_id/click',  to: 'clicks#redirect'
     end
   end
 

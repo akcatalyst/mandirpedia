@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Starts the Rails backend (port 3001) and Next.js frontend (port 3000) together
+# for local development, mirroring the production topology in backend/bin/start.sh.
+set -e
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+cleanup() {
+  kill 0 2>/dev/null
+}
+trap cleanup EXIT INT TERM
+
+(cd "$ROOT_DIR/backend" && bin/rails server -p 3001) &
+(cd "$ROOT_DIR/frontend" && npm run dev -- -p 3000) &
+
+wait -n
+exit $?

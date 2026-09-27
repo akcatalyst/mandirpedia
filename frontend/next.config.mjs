@@ -14,6 +14,18 @@ const nextConfig = {
         source: '/up',
         destination: 'http://127.0.0.1:3001/up',
       },
+      {
+        source: '/admin',
+        destination: 'http://127.0.0.1:3001/admin',
+      },
+      {
+        source: '/admin/:path*',
+        destination: 'http://127.0.0.1:3001/admin/:path*',
+      },
+      {
+        source: '/assets/:path*',
+        destination: 'http://127.0.0.1:3001/assets/:path*',
+      },
     ]
   },
 }
