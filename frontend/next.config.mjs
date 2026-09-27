@@ -1,4 +1,10 @@
 /** @type {import('next').NextConfig} */
+const apiBase = (
+  process.env.CAREERS_API_URL ||
+  process.env.NEXT_PUBLIC_API_URL ||
+  'http://127.0.0.1:3001'
+).replace(/\/$/, '')
+
 const nextConfig = {
   images: {
     unoptimized: true,
@@ -8,11 +14,11 @@ const nextConfig = {
     return [
       {
         source: '/api/:path*',
-        destination: 'http://127.0.0.1:3001/api/:path*',
+        destination: `${apiBase}/api/:path*`,
       },
       {
         source: '/up',
-        destination: 'http://127.0.0.1:3001/up',
+        destination: `${apiBase}/up`,
       },
       {
         source: '/admin',

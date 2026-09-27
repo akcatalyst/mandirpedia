@@ -25,7 +25,9 @@ const HeaderLink: React.FC<{ item: HeaderItem }> = ({ item }) => {
       <Link
         href={item.href}
         className={`text-lg flex hover:text-black capitalized  ${
-          path === item.href ? "text-black/75 " : " text-black/75 "
+          path === item.href || (item.href !== '/' && path.startsWith(`${item.href}/`))
+            ? "text-primary font-semibold"
+            : "text-black/75"
         }`}
       >
         {item.label}

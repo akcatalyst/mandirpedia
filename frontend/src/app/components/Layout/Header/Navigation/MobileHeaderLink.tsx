@@ -1,9 +1,11 @@
 import { useState } from "react";
 import Link from "next/link";
 import { HeaderItem } from "../../../../types/menu";
+import { usePathname } from "next/navigation";
 
 const MobileHeaderLink: React.FC<{ item: HeaderItem }> = ({ item }) => {
   const [submenuOpen, setSubmenuOpen] = useState(false);
+  const path = usePathname();
 
   const handleToggle = () => {
     setSubmenuOpen(!submenuOpen);
@@ -14,7 +16,11 @@ const MobileHeaderLink: React.FC<{ item: HeaderItem }> = ({ item }) => {
       <Link
         href={item.href}
         onClick={item.submenu ? handleToggle : undefined}
-        className="flex items-center justify-between w-full py-2 text-white text-muted focus:outline-hidden"
+        className={`flex items-center justify-between w-full py-2 focus:outline-hidden ${
+          path === item.href || (item.href !== '/' && path.startsWith(`${item.href}/`))
+            ? 'text-sky-300 font-semibold'
+            : 'text-white'
+        }`}
       >
         {item.label}
         {item.submenu && (
