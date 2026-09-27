@@ -67,8 +67,14 @@ ActiveAdmin.register App do
       end
       row :images
       row :website_url
-      row :android_url
-      row :ios_url
+      row("Android URL") do |app|
+        next unless app.android_url.present?
+        raw(image_tag("https://api.iconify.design/logos/google-play-icon.svg", size: "16x16", style: "vertical-align:middle;margin-right:6px;") + link_to(app.android_url, app.android_url, target: "_blank"))
+      end
+      row("iOS URL") do |app|
+        next unless app.ios_url.present?
+        raw(image_tag("https://api.iconify.design/logos/apple-app-store.svg", size: "16x16", style: "vertical-align:middle;margin-right:6px;") + link_to(app.ios_url, app.ios_url, target: "_blank"))
+      end
       row :other_url
       row :active
       row :featured
