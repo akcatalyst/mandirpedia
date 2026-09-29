@@ -75,7 +75,7 @@ ActiveAdmin.register SharePage do
     end
 
     f.has_many :share_page_apps, heading: "Apps on this Page", allow_destroy: true,
-                                  sortable: :position, sortable_start: 0,
+                                  sortable: :position,
                                   new_record: "Add App" do |a|
       a.input :app, include_blank: false
       a.input :visible
