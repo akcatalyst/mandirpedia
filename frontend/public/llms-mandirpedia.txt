@@ -1,0 +1,28 @@
+# Mandirpedia
+
+> Mandirpedia is a free Hindu Panchang and devotional platform providing daily Vedic almanac data — Tithi, Nakshatra, Yoga, Karana, Choghadiya, Rahu Kaal, Hora, and Rashifal (horoscope) — for any city, in English and Hindi, alongside a library of devotional Chalisas.
+
+## Tools & Features
+
+- **Hindu Panchang** (https://mandirpedia.com/panchang): Daily Tithi, Nakshatra, Yoga, Karana, sunrise/sunset and moonrise/moonset for any city.
+- **Choghadiya** (https://mandirpedia.com/chogadhiya): Today's auspicious and inauspicious Choghadiya muhurat slots (day and night).
+- **Rahu Kaal** (https://mandirpedia.com/rahukaal): Daily Rahu Kaal, Yamaganda and Gulika Kaal inauspicious time windows.
+- **Hora** (https://mandirpedia.com/hora): Planetary hour (Hora) timings for the day, ruled by the nine grahas.
+- **Rashifal** (https://mandirpedia.com/rashifal): Daily horoscope predictions for all 12 zodiac signs (Rashi) in English and Hindi.
+- **Chalisa Library** (https://mandirpedia.com/chalisa): Hanuman Chalisa and other devotional chants with lyrics.
+
+## About
+
+- Data is location-aware: users pick a city and get sun/moon timings and muhurat windows computed for that location.
+- Available in English and Hindi.
+- Related Android app: Hanuman Chalisa (https://play.google.com/store/apps/details?id=com.kapildevpal.hanuman_chalisa) with audio recitation and offline playback.
+
+## Key Links
+
+- [Homepage](https://mandirpedia.com)
+- [Today's Panchang](https://mandirpedia.com/panchang)
+- [Choghadiya Muhurat](https://mandirpedia.com/chogadhiya)
+- [Rahu Kaal](https://mandirpedia.com/rahukaal)
+- [Hora Timings](https://mandirpedia.com/hora)
+- [Daily Rashifal](https://mandirpedia.com/rashifal)
+- [Chalisa Library](https://mandirpedia.com/chalisa)

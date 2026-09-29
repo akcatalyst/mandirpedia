@@ -1,7 +1,21 @@
+import { Metadata } from "next";
 import Navbar from "@/app/components/MandirpediaHome/components/Navbar";
 import Footer from "@/app/components/MandirpediaHome/components/Footer";
 import ChalisaSection from "@/app/components/MandirpediaHome/components/ChalisaSection";
 import styles from "@/app/components/MandirpediaHome/MandirpediaHome.module.css";
+
+export const metadata: Metadata = {
+  title: "Chalisa Library | Hanuman Chalisa & Devotional Chants",
+  description:
+    "Read the Hanuman Chalisa and other devotional Chalisas with full lyrics in English and Hindi, for daily recitation and prayer.",
+  alternates: { canonical: "/chalisa" },
+  openGraph: {
+    title: "Chalisa Library | Hanuman Chalisa & Devotional Chants",
+    description:
+      "Read the Hanuman Chalisa and other devotional Chalisas with full lyrics in English and Hindi, for daily recitation and prayer.",
+    url: "/chalisa",
+  },
+};
 
 export default function ChalisaPage() {
   return (

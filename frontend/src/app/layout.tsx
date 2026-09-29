@@ -7,113 +7,181 @@ import Footer from '@/app/components/Layout/Footer'
 import ScrollToTop from '@/app/components/ScrollToTop'
 import Aoscompo from '@/utils/aos'
 import { LanguageProvider } from '@/app/components/LanguageContext'
+import { getRequestHostname, siteForHostname, MANDIRPEDIA_DOMAIN, AKCATALYST_DOMAIN } from '@/lib/site'
 
 const font = Manrope({ subsets: ['latin'] })
 
-export const metadata: Metadata = {
-  metadataBase: new URL('https://akcatalyst.com'),
-  title: {
-    default: 'AKCatalyst Software Private Limited | Custom Software & Web Development',
-    template: '%s | AKCatalyst',
-  },
-  description:
-    'Enterprise Software Development, Next.js, Ruby on Rails, Mobile Apps, Technical SEO, WordPress & Shopify Solutions.',
-  keywords: [
-    'AKCatalyst',
-    'AKCatalyst Software Private Limited',
-    'Custom Software Development',
-    'Ruby on Rails Development',
-    'Next.js Development',
-    'React',
-    'Mobile App Development',
-    'Flutter',
-    'Shopify Development',
-    'WordPress Platform Engineering',
-    'Technical SEO',
-    'Core Web Vitals Optimization',
-    'Enterprise IT Consulting',
-    'SaaS Development',
-  ],
-  authors: [{ name: 'AKCatalyst Software Private Limited', url: 'https://akcatalyst.com' }],
-  creator: 'AKCatalyst',
-  publisher: 'AKCatalyst Software Private Limited',
-  icons: {
-    icon: '/icon.svg',
-    shortcut: '/icon.svg',
-    apple: '/icon.svg',
-  },
-  alternates: {
-    canonical: '/',
-  },
-  openGraph: {
-    type: 'website',
-    locale: 'en_US',
-    url: 'https://akcatalyst.com',
-    siteName: 'AKCatalyst Software Private Limited',
-    title: 'AKCatalyst Software Private Limited | Custom Software & Web Development',
-    description:
-      'Enterprise Software Development, Next.js, Ruby on Rails, Mobile Apps, Technical SEO, WordPress & Shopify Solutions.',
-    images: [
-      {
-        url: '/images/hero/banner-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'AKCatalyst Software Private Limited',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'AKCatalyst Software Private Limited | Custom Software & Web Development',
-    description:
-      'Enterprise Software Development, Next.js, Ruby on Rails, Mobile Apps, Technical SEO, WordPress & Shopify Solutions.',
-    images: ['/images/hero/banner-image.png'],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
+const AKCATALYST_TITLE = 'AKCatalyst Software Private Limited | Custom Software & Web Development'
+const AKCATALYST_DESCRIPTION =
+  'Enterprise Software Development, Next.js, Ruby on Rails, Mobile Apps, Technical SEO, WordPress & Shopify Solutions.'
+
+const MANDIRPEDIA_TITLE = 'Mandirpedia | Hindu Panchang, Choghadiya, Rashifal & Chalisa'
+const MANDIRPEDIA_DESCRIPTION =
+  'Daily Hindu Panchang, Choghadiya muhurat, Rahu Kaal, Hora timings, Rashifal (horoscope) and Chalisa library — accurate Vedic calendar tools in English & Hindi.'
+
+export async function generateMetadata(): Promise<Metadata> {
+  const host = await getRequestHostname()
+  const site = siteForHostname(host)
+  const isMandirpedia = site.key === 'mandirpedia'
+
+  const title = isMandirpedia ? MANDIRPEDIA_TITLE : AKCATALYST_TITLE
+  const description = isMandirpedia ? MANDIRPEDIA_DESCRIPTION : AKCATALYST_DESCRIPTION
+  const siteName = isMandirpedia ? 'Mandirpedia' : 'AKCatalyst Software Private Limited'
+  const ogImage = isMandirpedia ? '/images/projects/hanuman_chalisa.png' : '/images/hero/banner-image.png'
+
+  return {
+    metadataBase: new URL(site.baseUrl),
+    title: {
+      default: title,
+      template: isMandirpedia ? '%s | Mandirpedia' : '%s | AKCatalyst',
+    },
+    description,
+    keywords: isMandirpedia
+      ? [
+          'Hindu Panchang',
+          'Aaj Ka Panchang',
+          'Choghadiya',
+          'Chogadhiya Muhurat',
+          'Rahu Kaal',
+          'Hora Calculator',
+          'Rashifal',
+          'Daily Horoscope',
+          'Hanuman Chalisa',
+          'Vedic Calendar',
+          'Mandirpedia',
+        ]
+      : [
+          'AKCatalyst',
+          'AKCatalyst Software Private Limited',
+          'Custom Software Development',
+          'Ruby on Rails Development',
+          'Next.js Development',
+          'React',
+          'Mobile App Development',
+          'Flutter',
+          'Shopify Development',
+          'WordPress Platform Engineering',
+          'Technical SEO',
+          'Core Web Vitals Optimization',
+          'Enterprise IT Consulting',
+          'SaaS Development',
+        ],
+    authors: [{ name: siteName, url: site.baseUrl }],
+    creator: isMandirpedia ? 'Mandirpedia' : 'AKCatalyst',
+    publisher: isMandirpedia ? 'Mandirpedia' : 'AKCatalyst Software Private Limited',
+    icons: {
+      icon: '/icon.svg',
+      shortcut: '/icon.svg',
+      apple: '/icon.svg',
+    },
+    alternates: {
+      canonical: '/',
+    },
+    openGraph: {
+      type: 'website',
+      locale: 'en_US',
+      url: site.baseUrl,
+      siteName,
+      title,
+      description,
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: siteName,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [ogImage],
+    },
+    robots: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-video-preview': -1,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+      },
     },
-  },
-  verification: {
-    google: 'googled515db366a93140e',
-  },
+    verification: {
+      google: 'googled515db366a93140e',
+    },
+  }
 }
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': 'https://akcatalyst.com/#organization',
-      name: 'AKCatalyst Software Private Limited',
-      url: 'https://akcatalyst.com',
-      logo: 'https://akcatalyst.com/images/logo/logo.svg',
-      image: 'https://akcatalyst.com/images/hero/banner-image.png',
-      description:
-        'Enterprise Software Development, Next.js, Ruby on Rails, Mobile Apps, Technical SEO, WordPress & Shopify Solutions.',
-      sameAs: ['https://www.linkedin.com/company/akcatalyst-software-private-limited'],
-      contactPoint: {
-        '@type': 'ContactPoint',
-        contactType: 'Customer Support',
-        url: 'https://akcatalyst.com',
+function jsonLdFor(siteKey: 'mandirpedia' | 'akcatalyst') {
+  if (siteKey === 'mandirpedia') {
+    const base = `https://${MANDIRPEDIA_DOMAIN}`
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebApplication',
+          '@id': `${base}/#webapp`,
+          name: 'Mandirpedia',
+          url: base,
+          applicationCategory: 'LifestyleApplication',
+          operatingSystem: 'Any',
+          description: MANDIRPEDIA_DESCRIPTION,
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        },
+        {
+          '@type': 'Organization',
+          '@id': `${base}/#organization`,
+          name: 'Mandirpedia',
+          url: base,
+          logo: `${base}/icon.svg`,
+          description: MANDIRPEDIA_DESCRIPTION,
+        },
+        {
+          '@type': 'WebSite',
+          '@id': `${base}/#website`,
+          url: base,
+          name: 'Mandirpedia',
+          inLanguage: ['en', 'hi'],
+          publisher: { '@id': `${base}/#organization` },
+        },
+      ],
+    }
+  }
+
+  const base = `https://${AKCATALYST_DOMAIN}`
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${base}/#organization`,
+        name: 'AKCatalyst Software Private Limited',
+        url: base,
+        logo: `${base}/images/logo/logo.svg`,
+        image: `${base}/images/hero/banner-image.png`,
+        description: AKCATALYST_DESCRIPTION,
+        sameAs: ['https://www.linkedin.com/company/akcatalyst-software-private-limited'],
+        contactPoint: {
+          '@type': 'ContactPoint',
+          contactType: 'Customer Support',
+          url: base,
+        },
       },
-    },
-    {
-      '@type': 'WebSite',
-      '@id': 'https://akcatalyst.com/#website',
-      url: 'https://akcatalyst.com',
-      name: 'AKCatalyst',
-      publisher: {
-        '@id': 'https://akcatalyst.com/#organization',
+      {
+        '@type': 'WebSite',
+        '@id': `${base}/#website`,
+        url: base,
+        name: 'AKCatalyst',
+        publisher: {
+          '@id': `${base}/#organization`,
+        },
       },
-    },
-  ],
+    ],
+  }
 }
 
 export default async function RootLayout({
@@ -123,15 +191,20 @@ export default async function RootLayout({
 }>) {
   const headersList = await headers()
   const host = headersList.get('x-forwarded-host') || headersList.get('host') || ''
-  const isMandirpediaHost = host.includes('mandirpedia') || host.includes('localhost:3002') || host.includes('127.0.0.1:3002')
+  const site = siteForHostname(host)
+  const isMandirpediaHost = site.key === 'mandirpedia'
   const pathname = headersList.get('x-pathname') || ''
   const isSharePage = pathname.startsWith('/p/')
   const hideChrome = isMandirpediaHost || isSharePage
+  const jsonLd = jsonLdFor(site.key)
+  const llmsHref = isMandirpediaHost
+    ? `https://${MANDIRPEDIA_DOMAIN}/llms.txt`
+    : `https://${AKCATALYST_DOMAIN}/llms.txt`
 
   return (
     <html lang='en' suppressHydrationWarning>
       <head>
-        <link rel="alternate" type="text/plain" href="https://akcatalyst.com/llms.txt" title="LLM Context" />
+        <link rel="alternate" type="text/plain" href={llmsHref} title="LLM Context" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

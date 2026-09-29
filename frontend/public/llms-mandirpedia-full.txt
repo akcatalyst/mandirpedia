@@ -1,0 +1,47 @@
+# Mandirpedia - Full Context
+
+> Mandirpedia is a free digital Hindu Panchang (Vedic almanac) and devotional platform. It computes daily astrological and calendrical data for any city and presents it in English and Hindi, alongside a growing library of devotional Chalisas and chants.
+
+## What Mandirpedia Provides
+
+### 1. Hindu Panchang (https://mandirpedia.com/panchang)
+The five core elements of the Vedic calendar for any given day and city:
+- Tithi (lunar day)
+- Nakshatra (lunar mansion)
+- Yoga
+- Karana
+- Sunrise, sunset, moonrise, moonset
+
+### 2. Choghadiya (https://mandirpedia.com/chogadhiya)
+Eight day-time and eight night-time Choghadiya muhurat slots, each labeled auspicious (Amrit, Shubh, Labh, Char) or inauspicious (Rog, Kaal, Udveg), used to pick favorable times for travel, starting new work, ceremonies, etc.
+
+### 3. Rahu Kaal (https://mandirpedia.com/rahukaal)
+Daily inauspicious time windows ruled by Rahu, along with related Yamaganda and Gulika Kaal periods, computed per city and day of week.
+
+### 4. Hora (https://mandirpedia.com/hora)
+Planetary hour timings dividing the day and night into hours ruled by each of the nine grahas (Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, Ketu), used for muhurat selection.
+
+### 5. Rashifal / Daily Horoscope (https://mandirpedia.com/rashifal)
+Daily predictions for all 12 zodiac signs (Mesh, Vrishabh, Mithun, Kark, Simha, Kanya, Tula, Vrishchik, Dhanu, Makar, Kumbh, Meen) in English and Hindi.
+
+### 6. Chalisa Library (https://mandirpedia.com/chalisa)
+A collection of devotional Chalisas (including Hanuman Chalisa) with full lyrics for reading and recitation.
+
+## Data & Localization
+
+- All time-based calculations (Panchang, Choghadiya, Rahu Kaal, Hora) are computed for a user-selected city, accounting for local sunrise/sunset.
+- Interface and content available in English and Hindi.
+
+## Related Products
+
+- **Hanuman Chalisa Android App** (https://play.google.com/store/apps/details?id=com.kapildevpal.hanuman_chalisa): Devotional app with synchronized audio recitation, multi-language lyrics, and offline playback.
+
+## Key Links
+
+- [Homepage](https://mandirpedia.com)
+- [Panchang](https://mandirpedia.com/panchang)
+- [Choghadiya](https://mandirpedia.com/chogadhiya)
+- [Rahu Kaal](https://mandirpedia.com/rahukaal)
+- [Hora](https://mandirpedia.com/hora)
+- [Rashifal](https://mandirpedia.com/rashifal)
+- [Chalisa Library](https://mandirpedia.com/chalisa)
