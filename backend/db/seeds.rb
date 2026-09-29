@@ -8,7 +8,7 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 User.find_or_create_by!(email: 'officialcatalyst@gmail.com') do |user|
-  user.password = 'password'
+  user.password = 'FNEUMybDNhtu4rud7uFj'
   user.password_confirmation = 'FNEUMybDNhtu4rud7uFj'
   user.role = :super_admin
-end if Rails.env.development?
+end

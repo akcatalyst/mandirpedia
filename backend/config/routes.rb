@@ -25,6 +25,13 @@ Rails.application.routes.draw do
       get  'share_pages/:token',                    to: 'share_pages#show'
       post 'share_pages/:token/visits',              to: 'visits#create'
       get  'share_pages/:token/apps/:app_id/click',  to: 'clicks#redirect'
+
+      namespace :careers do
+        resources :jobs, only: [:index], param: :slug do
+          get :show, on: :member
+        end
+        resources :applications, only: [:create]
+      end
     end
   end
 

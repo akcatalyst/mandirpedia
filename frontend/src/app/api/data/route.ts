@@ -11,10 +11,11 @@ import { footerlinks } from '@/app/types/footerlinks'
 // header nav-links data
 const headerData: HeaderItem[] = [
   { label: 'Projects', href: '/projects' },
-  { label: 'About Us', href: '#About' },
-  { label: 'Team', href: '#Team' },
-  { label: 'FAQ', href: '#FAQ' },
-  { label: 'Blog', href: '#Blog' },
+  { label: 'About Us', href: '/about-us' },
+  { label: 'Team', href: '/team' },
+  { label: 'Careers', href: '/careers' },
+  { label: 'FAQ', href: '/faq' },
+  { label: 'Blog', href: '/blog' },
   { label: 'Docs', href: '/documentation' },
 ]
 

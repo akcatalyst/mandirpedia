@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+
 ActiveAdmin.register_page "Dashboard" do
   menu priority: 1, label: proc { I18n.t("active_admin.dashboard") }
 
@@ -60,6 +61,27 @@ ActiveAdmin.register_page "Dashboard" do
           table_for SharePage.group(:platform).count.sort_by { |_, v| -v } do
             column("Platform") { |row| row[0].presence || "unspecified" }
             column("Share Pages") { |row| row[1] }
+          end
+        end
+      end
+    end
+
+    columns do
+      column do
+        panel "Careers & Recruitment" do
+          h3 "#{CareerApplication.applied.count} new applications"
+          para "Manage job openings, candidates, interviews, and recruitment settings."
+          para link_to("Open Careers dashboard", admin_career_dashboard_path, class: "button")
+        end
+      end
+
+      column do
+        panel "Quick actions" do
+          ul do
+            li link_to("Create a new job", new_admin_career_job_path)
+            li link_to("Review applications", admin_career_applications_path)
+            li link_to("View interviews", admin_career_interviews_path)
+            li link_to("Careers settings", admin_career_settings_path)
           end
         end
       end

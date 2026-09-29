@@ -9,6 +9,11 @@ class User < ApplicationRecord
 
   enum :role, { super_admin: 0, admin: 1, user: 2 }, default: :user
 
+  has_many :career_application_notes, foreign_key: :admin_user_id, dependent: :restrict_with_error
+  has_many :career_status_changes, class_name: "CareerApplicationStatusHistory",
+           foreign_key: :changed_by_id, dependent: :nullify
+  has_many :career_interviews, foreign_key: :interviewer_id, dependent: :nullify
+
   def self.ransackable_attributes(auth_object = nil)
     ["id", "email", "role", "created_at", "updated_at"]
   end
