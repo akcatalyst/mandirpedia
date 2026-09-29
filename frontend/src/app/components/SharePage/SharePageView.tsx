@@ -34,6 +34,20 @@ export default function SharePageView({ page }: { page: SharePageData }) {
     return `${baseUrl}${sep}visitor_id=${encodeURIComponent(visitorId)}`;
   };
 
+  /**
+   * Determine the primary click URL for a card:
+   * - If only Android  → android_click_url
+   * - If only iOS      → ios_click_url
+   * - If both          → android_click_url (fallback; badges handle individual links)
+   * - Otherwise        → click_url
+   */
+  const primaryHref = (app: (typeof page.apps)[number]) => {
+    if (app.has_android && !app.has_ios) return clickHref(app.android_click_url);
+    if (app.has_ios && !app.has_android) return clickHref(app.ios_click_url);
+    if (app.has_android && app.has_ios) return clickHref(app.android_click_url);
+    return clickHref(app.click_url);
+  };
+
   return (
     <main className="min-h-screen bg-white dark:bg-darkmode pb-20">
       {/* Header */}
@@ -86,9 +100,16 @@ export default function SharePageView({ page }: { page: SharePageData }) {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {page.apps.map((app) => (
-              <div
+              /**
+               * Entire card is a focusable, clickable link.
+               * Badge links (Google Play / App Store) sit on top via z-10
+               * so they capture their own click independently.
+               */
+              <a
                 key={app.id}
-                className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-slate-900 shadow-sm hover:shadow-xl transition-shadow duration-300 flex flex-col overflow-hidden"
+                href={primaryHref(app)}
+                aria-label={app.name}
+                className="group relative rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-slate-900 shadow-sm hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-shadow duration-300 flex flex-col overflow-hidden"
               >
                 {app.images?.[0] && (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -123,9 +144,14 @@ export default function SharePageView({ page }: { page: SharePageData }) {
                   )}
 
                   {app.has_android || app.has_ios ? (
-                    <div className="mt-auto flex flex-wrap items-center gap-3">
+                    /* Store badges — centred, each badge is its own link on top of card link */
+                    <div className="mt-auto flex flex-wrap items-center justify-center gap-3 relative z-10">
                       {app.has_android && (
-                        <a href={clickHref(app.android_click_url)} aria-label="Get it on Google Play">
+                        <a
+                          href={clickHref(app.android_click_url)}
+                          aria-label="Get it on Google Play"
+                          onClick={(e) => e.stopPropagation()}
+                        >
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src="/images/badges/google-play.png"
@@ -135,7 +161,11 @@ export default function SharePageView({ page }: { page: SharePageData }) {
                         </a>
                       )}
                       {app.has_ios && (
-                        <a href={clickHref(app.ios_click_url)} aria-label="Download on the App Store">
+                        <a
+                          href={clickHref(app.ios_click_url)}
+                          aria-label="Download on the App Store"
+                          onClick={(e) => e.stopPropagation()}
+                        >
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src="/images/badges/app-store.svg"
@@ -146,15 +176,16 @@ export default function SharePageView({ page }: { page: SharePageData }) {
                       )}
                     </div>
                   ) : (
-                    <a
-                      href={clickHref(app.click_url)}
-                      className="mt-auto inline-flex items-center justify-center rounded-xl bg-primary px-5 py-3 text-sm font-bold text-white hover:opacity-90 transition-opacity"
+                    /* Generic CTA — visually styled, but the outer <a> handles navigation */
+                    <span
+                      className="mt-auto inline-flex items-center justify-center rounded-xl bg-primary px-5 py-3 text-sm font-bold text-white group-hover:opacity-90 transition-opacity"
+                      aria-hidden="true"
                     >
                       {app.cta_text || "Open App"}
-                    </a>
+                    </span>
                   )}
                 </div>
-              </div>
+              </a>
             ))}
           </div>
         )}
