@@ -1,6 +1,7 @@
 'use client'
 import { useState } from 'react'
 import Image from 'next/image'
+import { useRouter } from 'next/navigation'
 
 interface ConsultationTrack {
   id: string
@@ -14,18 +15,18 @@ interface ConsultationTrack {
 
 const tracks: ConsultationTrack[] = [
   {
-    id: 'mvp',
-    heading: 'MVP & Product Scoping',
-    badge: 'For Founders & Startups',
+    id: 'website-demo',
+    heading: 'Website Design & Development Demo',
+    badge: 'For Businesses Ready to Grow',
     duration: '45-Min 1-on-1 Consultation',
     description:
-      'Validating a new product idea? We help trim unnecessary complexity, pick the leanest architecture, and establish a clear MVP roadmap.',
+      'See how a professional, fast, lead-focused website can represent your company and turn visitors into enquiries.',
     features: [
-      'Requirements breakdown & MVP scope trimming',
-      'Tech stack recommendations (Next.js, Rails, Node, DB)',
-      'Cloud hosting & third-party API cost projections',
-      'Time-to-market milestones & phased roadmap',
-      'Pure engineering guidance — zero sales pressure',
+      'Review of your current website or online presence',
+      'Homepage, pages, and conversion-plan recommendations',
+      'Design, content, SEO, and performance guidance',
+      'Clear estimate, delivery timeline, and next steps',
+      'A live demo relevant to your company',
     ],
   },
   {
@@ -62,6 +63,7 @@ const tracks: ConsultationTrack[] = [
 ]
 
 const Manage = () => {
+  const router = useRouter()
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [selectedTrack, setSelectedTrack] = useState<string>('MVP & Product Scoping')
   const [submitted, setSubmitted] = useState(false)
@@ -73,9 +75,8 @@ const Manage = () => {
   })
 
   const openModal = (trackName: string) => {
-    setSelectedTrack(trackName)
-    setSubmitted(false)
-    setIsModalOpen(true)
+    const inquiryType = trackName.includes('Website') ? 'Web Development' : 'IT Consulting'
+    router.push(`/contact?inquiry_type=${encodeURIComponent(inquiryType)}`)
   }
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -91,16 +92,16 @@ const Manage = () => {
           <div className='inline-flex items-center gap-2 py-2 px-5 bg-primary/10 border border-primary/20 rounded-full mb-4 shadow-xs'>
             <span className='w-2.5 h-2.5 rounded-full bg-primary animate-pulse'></span>
             <span className='text-primary text-sm font-bold tracking-wider uppercase'>
-              100% Free Technical Consultation
+              Free Website Demo & Consultation
             </span>
           </div>
 
           <h2 className='text-3xl md:text-5xl font-extrabold max-w-4xl text-slate-900 tracking-tight leading-tight'>
-            Tell Us What You Need — We’ll Map Out Your Complete Technical Scope.
+            Need a Website for Your Company? Let’s Plan and Build It Together.
           </h2>
 
           <p className='text-darkgrey text-base md:text-xl max-w-3xl mx-auto mt-5 leading-relaxed'>
-            Share your project vision or technical challenges. We’ll discuss architecture, tech stacks, feasibility, and realistic timelines. Our sole purpose is to provide genuine, unvarnished engineering advice — <span className='font-semibold text-slate-800'>not a sales pitch to get hired</span>.
+            Book a free demo to see how AK Catalyst can design, build, and launch a fast, professional website for your business. We’ll understand your goals, show relevant work, and give you a clear delivery plan.
           </p>
         </div>
 
@@ -222,7 +223,7 @@ const Manage = () => {
                       ? 'bg-primary text-white hover:bg-darkmode hover:shadow-primary/30'
                       : 'border-2 border-primary text-primary hover:bg-primary hover:text-white'
                   }`}>
-                  Book Free Consultation
+                  Book Free Demo
                 </button>
               </div>
             </div>
@@ -246,7 +247,7 @@ const Manage = () => {
               <button
                 onClick={() => openModal('General Technical Scope Consultation')}
                 className='bg-primary text-white font-bold py-3.5 px-8 rounded-full hover:bg-white hover:text-slate-900 transition-all duration-300 text-sm cursor-pointer'>
-                Tell Us Your Requirements Now
+                Book Your Website Demo
               </button>
               <a
                 href='mailto:officialcatalyst@gmail.com?subject=Free Technical Scope Consultation'

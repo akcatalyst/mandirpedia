@@ -30,9 +30,9 @@ const Hero = () => {
             <h1>
               Dedicated to bring your ideas to life.
             </h1>
-            <Link href={'#'}>
+            <Link href='/contact?inquiry_type=Web%20Development'>
               <button className='bg-primary text-white text-xl font-semibold py-5 px-12 rounded-full hover:bg-darkmode hover:cursor-pointer mt-10'>
-                Get started
+                Book a free website demo
               </button>
             </Link>
           </div>

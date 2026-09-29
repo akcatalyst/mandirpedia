@@ -14,6 +14,7 @@ const headerData: HeaderItem[] = [
   { label: 'About Us', href: '/about-us' },
   { label: 'Team', href: '/team' },
   { label: 'Careers', href: '/careers' },
+  { label: 'Contact', href: '/contact' },
   { label: 'FAQ', href: '/faq' },
   { label: 'Blog', href: '/blog' },
   { label: 'Docs', href: '/documentation' },

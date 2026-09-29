@@ -10,6 +10,13 @@ class CareerSetting < ApplicationRecord
     current.general_applications_enabled?
   end
 
+  def self.ransackable_attributes(_auth_object = nil)
+    %w[
+      created_at future_opportunities_heading future_opportunities_message
+      general_applications_enabled id updated_at
+    ]
+  end
+
   private
 
   def only_one_record

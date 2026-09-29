@@ -1,5 +1,6 @@
 ActiveAdmin.register CareerJob do
   menu parent: "Careers", priority: 1
+  config.remove_action_item :destroy
 
   permit_params :title, :slug, :department, :location, :employment_type, :work_mode,
                 :experience_min, :experience_max, :salary_min, :salary_max,
@@ -119,15 +120,27 @@ ActiveAdmin.register CareerJob do
   end
 
   action_item :publish, only: :show, if: proc { !resource.published? } do
-    link_to "Publish", publish_admin_career_job_path(resource), method: :put
+    button_to "Publish", publish_admin_career_job_path(resource),
+              method: :put, class: "button"
   end
 
   action_item :close, only: :show, if: proc { resource.published? } do
-    link_to "Close", close_admin_career_job_path(resource), method: :put
+    button_to "Close", close_admin_career_job_path(resource),
+              method: :put,
+              form: { data: { turbo_confirm: "Close this job? It will stop accepting applications." } },
+              class: "button"
   end
 
   action_item :duplicate, only: :show do
-    link_to "Duplicate", duplicate_admin_career_job_path(resource), method: :post
+    button_to "Duplicate", duplicate_admin_career_job_path(resource),
+              method: :post, class: "button"
+  end
+
+  action_item :delete_job, only: :show do
+    button_to "Delete job", remove_admin_career_job_path(resource),
+              method: :delete,
+              form: { data: { turbo_confirm: "Delete this job? This cannot be undone." } },
+              class: "button"
   end
 
   member_action :publish, method: :put do
@@ -148,6 +161,15 @@ ActiveAdmin.register CareerJob do
   member_action :archive, method: :put do
     resource.update!(status: :archived)
     redirect_to resource_path, notice: "Job archived."
+  end
+
+  member_action :remove, method: :delete do
+    if resource.destroy
+      redirect_to collection_path, notice: "Job deleted."
+    else
+      redirect_to resource_path,
+                  alert: "Job could not be deleted: #{resource.errors.full_messages.to_sentence}"
+    end
   end
 
   member_action :duplicate, method: :post do
