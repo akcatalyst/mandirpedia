@@ -3,7 +3,16 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Our Projects | AKCatalyst Software Private Limited',
+  title: 'Our Projects',
+  description:
+    'Explore web applications, SaaS platforms, mobile apps, e-commerce stores, and digital solutions engineered by AKCatalyst.',
+  alternates: { canonical: 'https://akcatalyst.com/projects' },
+  openGraph: {
+    title: 'Our Projects | AKCatalyst Software Private Limited',
+    description:
+      'Explore web applications, SaaS platforms, mobile apps, e-commerce stores, and digital solutions engineered by AKCatalyst.',
+    url: 'https://akcatalyst.com/projects',
+  },
 }
 
 const projectsList = [
