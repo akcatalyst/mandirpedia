@@ -13,6 +13,9 @@ class User < ApplicationRecord
   has_many :career_status_changes, class_name: "CareerApplicationStatusHistory",
            foreign_key: :changed_by_id, dependent: :nullify
   has_many :career_interviews, foreign_key: :interviewer_id, dependent: :nullify
+  has_many :assigned_inquiries, class_name: "Inquiry", foreign_key: :assigned_to_id,
+           dependent: :nullify
+  has_many :inquiry_notes, foreign_key: :admin_user_id, dependent: :restrict_with_error
 
   def self.ransackable_attributes(auth_object = nil)
     ["id", "email", "role", "created_at", "updated_at"]

@@ -32,6 +32,8 @@ Rails.application.routes.draw do
         end
         resources :applications, only: [:create]
       end
+
+      resources :inquiries, only: [:create]
     end
   end
 
