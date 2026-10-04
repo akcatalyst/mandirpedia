@@ -76,13 +76,17 @@ export default function Footer() {
             © {year} Mandirpedia. सर्वाधिकार सुरक्षित।
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
-            {["Privacy Policy", "Terms of Service", "Contact Us", "Sitemap"].map((item) => (
+            {[
+              { label: "About Us", href: "/about" },
+              { label: "Privacy Policy", href: "/privacy-policy" },
+              { label: "Terms of Service", href: "/terms" },
+            ].map((item) => (
               <Link
-                key={item}
-                href="#"
+                key={item.label}
+                href={item.href}
                 className="text-yellow-700/50 hover:text-yellow-500 text-xs transition-colors"
               >
-                {item}
+                {item.label}
               </Link>
             ))}
           </div>
