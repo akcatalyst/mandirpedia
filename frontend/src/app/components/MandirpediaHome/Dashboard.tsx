@@ -9,7 +9,7 @@ import ChogadhiyaSection from "./components/ChogadhiyaSection";
 import RahuKaalSection from "./components/RahuKaalSection";
 import RashifalSection from "./components/RashifalSection";
 import DevotionalSection from "./components/DevotionalSection";
-import ChalisaSection from "./components/ChalisaSection";
+// import ChalisaSection from "./components/ChalisaSection";
 import Footer from "./components/Footer";
 import styles from "./MandirpediaHome.module.css";
 
@@ -36,7 +36,7 @@ function getTodayDate() {
 export default function Dashboard() {
   const [city, setCity] = useState("Indore");
   const [loading, setLoading] = useState(true);
-  
+
   const [panchang, setPanchang] = useState<PanchangData | null>(null);
   const [sunTimings, setSunTimings] = useState<SunTimings | null>(null);
   const [chogadhiya, setChogadhiya] = useState<{ day: ChogadhiyaSlot[]; night: ChogadhiyaSlot[] } | null>(null);
@@ -137,9 +137,9 @@ export default function Dashboard() {
 
         <DevotionalSection />
 
-        <div id="chalisa" className="border-t border-yellow-900/20 mt-4">
+        {/* <div id="chalisa" className="border-t border-yellow-900/20 mt-4">
           <ChalisaSection />
-        </div>
+        </div> */}
       </main>
 
       <Footer />

@@ -4,6 +4,8 @@
 // Frontend gets ONE call with both languages — zero N+1
 // =================================================================
 
+import * as SunCalc from "suncalc";
+
 const RAILS_API = process.env.NEXT_PUBLIC_API_URL
   ? `${process.env.NEXT_PUBLIC_API_URL}/api/v1`
   : "/api/v1";
@@ -87,6 +89,14 @@ function fmtISO(iso: string | null | undefined): string {
   });
 }
 
+function fmtDate(date: Date | undefined): string {
+  if (!date || isNaN(date.getTime())) return "N/A";
+  return date.toLocaleTimeString("en-IN", {
+    hour: "2-digit", minute: "2-digit", hour12: true,
+    timeZone: "Asia/Kolkata",
+  });
+}
+
 function quality(q: string): "good" | "bad" | "neutral" {
   return q === "good" ? "good" : q === "bad" ? "bad" : "neutral";
 }
@@ -143,12 +153,60 @@ export async function fetchAllPanchangData(cityName: string = "Indore") {
     },
   };
 
+  // Compute moonrise/moonset using suncalc with city coordinates from the API.
+  // suncalc works in UTC; on some lunar days the moon rises just after midnight IST
+  // (technically the next UTC day), so we search ±2 days and fall back to
+  // the nearest upcoming moonrise/moonset if none found in today's IST window.
+  const lat = d.request?.location?.lat ?? 22.7196;
+  const lon = d.request?.location?.lon ?? 75.8577;
+
+  function getMoonTimingForToday(latVal: number, lonVal: number): { moonrise: string; moonset: string } {
+    const now = new Date();
+    const istOffset = 5.5 * 60 * 60 * 1000;
+    const todayISTMidnight = new Date(now.getTime() + istOffset);
+    todayISTMidnight.setUTCHours(0, 0, 0, 0);
+    const startOfTodayUTC = new Date(todayISTMidnight.getTime() - istOffset);
+    const startOfTomorrowUTC = new Date(startOfTodayUTC.getTime() + 86400000);
+
+    let foundRise: Date | null = null;
+    let foundSet: Date | null = null;
+    let nextMoonrise: Date | null = null;
+
+    for (let offset = -1; offset <= 2; offset++) {
+      const checkDate = new Date(now);
+      checkDate.setDate(checkDate.getDate() + offset);
+      const mt = SunCalc.getMoonTimes(checkDate, latVal, lonVal);
+
+      if (mt.rise) {
+        if (mt.rise >= startOfTodayUTC && mt.rise < startOfTomorrowUTC) {
+          foundRise = mt.rise;
+        }
+        if (mt.rise >= now && (!nextMoonrise || mt.rise < nextMoonrise)) {
+          nextMoonrise = mt.rise;
+        }
+      }
+      if (mt.set && mt.set >= startOfTodayUTC && mt.set < startOfTomorrowUTC) {
+        foundSet = mt.set;
+      }
+    }
+
+    // If no moonrise within today's IST window, use the next upcoming one
+    if (!foundRise && nextMoonrise) foundRise = nextMoonrise;
+
+    return {
+      moonrise: fmtDate(foundRise ?? undefined),
+      moonset:  fmtDate(foundSet ?? undefined),
+    };
+  }
+
+  const { moonrise, moonset } = getMoonTimingForToday(lat, lon);
+
   const sunTimings: SunTimings = {
     sunrise:   fmtISO(d.sun?.sunrise),
     solarNoon: fmtISO(d.sun?.solar_noon),
     sunset:    fmtISO(d.sun?.sunset),
-    moonrise:  "N/A",
-    moonset:   "N/A",
+    moonrise,
+    moonset,
   };
 
   const mapSlot = (s: Record<string, string>): ChogadhiyaSlot => ({

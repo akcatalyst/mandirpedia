@@ -99,7 +99,7 @@ export default function PanchangPage() {
       <section className="pt-10 pb-6 text-center max-w-5xl mx-auto px-4">
         <div className="text-4xl mb-3">🕉️</div>
         <h1 className={`font-heading text-3xl md:text-4xl font-bold text-yellow-400 mb-2 ${lang === "hi" ? "font-hindi" : ""}`}>
-          {lang === "hi" ? "सम्पूर्ण पंचांग" : "Complete Panchang"}
+          {lang === "hi" ? "आज का पंचांग" : "Today's Panchang"}
         </h1>
         <p className="text-yellow-600/60 text-sm mt-2">{fmtDate(lang)}</p>
       </section>
@@ -115,14 +115,16 @@ export default function PanchangPage() {
       {!loading && panchang && sun && chog && rahu && muhurta && (
         <main className={`max-w-5xl mx-auto px-4 pb-16 transition-opacity duration-300`}>
 
-          {/* ===== SUN TIMINGS ===== */}
+          {/* ===== SUN & MOON TIMINGS ===== */}
           <div className="bg-gradient-to-r from-yellow-900/20 to-orange-900/10 border border-yellow-800/30 rounded-2xl p-5 mb-6">
-            <SectionHead title={lang === "hi" ? "सूर्य और सौर समय" : "Sun & Solar Timings"} lang={lang} />
-            <div className="grid grid-cols-3 gap-3">
+            <SectionHead title={lang === "hi" ? "सूर्य और चंद्रमा का समय" : "Sun & Moon Timings"} lang={lang} />
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
               {[
                 { icon: "🌅", label: lang === "hi" ? "सूर्योदय" : "Sunrise", val: sun.sunrise },
                 { icon: "☀️", label: lang === "hi" ? "मध्याह्न" : "Solar Noon", val: sun.solarNoon },
                 { icon: "🌇", label: lang === "hi" ? "सूर्यास्त" : "Sunset", val: sun.sunset },
+                { icon: "🌕", label: lang === "hi" ? "चंद्रोदय" : "Moonrise", val: sun.moonrise },
+                { icon: "🌑", label: lang === "hi" ? "चंद्रास्त" : "Moonset", val: sun.moonset },
               ].map((s) => (
                 <div key={s.label} className="bg-[#0f0b06]/60 border border-yellow-900/30 rounded-xl p-4 text-center">
                   <div className="text-2xl mb-2">{s.icon}</div>

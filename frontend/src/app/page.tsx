@@ -8,7 +8,7 @@ async function isMandirpediaRequest() {
   const headersList = await headers()
   const host = headersList.get('x-forwarded-host') || headersList.get('host') || ''
 
-  return host.includes('mandirpedia') || host.includes('localhost:3002') || host.includes('127.0.0.1:3002')
+  return host.includes('mandirpedia') || host.includes('localhost:3000') || host.includes('127.0.0.1:3000') || host.includes('localhost:3002') || host.includes('127.0.0.1:3002')
 }
 
 export async function generateMetadata(): Promise<Metadata> {
