@@ -10,7 +10,7 @@ const navLinks = [
   { label: "Hora", href: "/hora" },
   { label: "Rahukaal", href: "/rahukaal" },
   { label: "Rashifal", href: "/rashifal" },
-  { label: "Chalisa", href: "/chalisa" },
+  // { label: "Chalisa", href: "/chalisa" },
 ];
 
 export default function Navbar() {
@@ -23,13 +23,10 @@ export default function Navbar() {
         <div className="flex h-[68px] items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 shrink-0">
-            <span className="flex h-10 w-10 items-center justify-center bg-[#8d3525] text-xl text-white">ॐ</span>
+            <img src="/icon.svg" alt="Om Logo" className="h-10 w-10 rounded-md" />
             <div>
-              <div className="font-heading text-lg font-bold leading-none text-[#54251d]">
+              <div className="font-heading text-xl font-bold leading-none text-[#54251d]">
                 Mandirpedia
-              </div>
-              <div className="mt-1 text-[9px] uppercase tracking-[0.2em] text-[#a26842]">
-                Vedic Almanac
               </div>
             </div>
           </Link>

@@ -24,7 +24,7 @@ export default function HeroSection({ city, date, tithi, onCityChange }: HeroSec
               <span>ॐ</span>
               Today&apos;s Vedic Almanac
             </div>
-            <h1 className="mt-5 text-4xl font-bold leading-tight text-white sm:text-5xl md:text-6xl">Live Hindu Panchang</h1>
+            <h1 className="mt-5 text-4xl font-bold leading-tight text-white sm:text-5xl md:text-6xl">Your Daily Hindu Panchang & Devotional Guide</h1>
             <p className="font-hindi mt-3 text-lg text-[#f6dfb4] md:text-xl">चौघड़िया • राहुकाल • राशिफल • शुभ मुहूर्त</p>
             <div className="mt-7 grid max-w-2xl gap-px overflow-hidden border border-white/15 bg-white/15 sm:grid-cols-2">
               <div className="bg-[#4d2921]/90 p-4"><div className="text-[10px] font-bold uppercase tracking-widest text-[#dcae69]">Today</div><div className="mt-1 text-sm font-medium text-white">{date}</div></div>
@@ -34,7 +34,7 @@ export default function HeroSection({ city, date, tithi, onCityChange }: HeroSec
           </div>
           <div className="relative min-h-[170px] md:min-h-[330px]">
             <div className="absolute inset-0 overflow-hidden border border-white/15">
-              <Image src="/images/projects/hanuman_chalisa.png" alt="Hanuman Chalisa devotional experience" fill priority sizes="(max-width: 1024px) 40vw, 520px" className="object-cover object-center" />
+              <Image src="https://cdn.pixabay.com/photo/2024/03/02/08/07/ai-generated-8607805_1280.jpg" alt="Hindu Devotional Guide" fill priority unoptimized sizes="(max-width: 1024px) 40vw, 520px" className="object-cover object-center" />
               <div className="absolute inset-0 bg-gradient-to-r from-[#5c2b1e]/55 via-transparent to-transparent" />
             </div>
           </div>

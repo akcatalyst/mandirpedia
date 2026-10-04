@@ -9,7 +9,7 @@ import ChogadhiyaSection from "./components/ChogadhiyaSection";
 import RahuKaalSection from "./components/RahuKaalSection";
 import RashifalSection from "./components/RashifalSection";
 import DevotionalSection from "./components/DevotionalSection";
-import ChalisaSection from "./components/ChalisaSection";
+// import ChalisaSection from "./components/ChalisaSection";
 import Footer from "./components/Footer";
 import styles from "./MandirpediaHome.module.css";
 
@@ -36,7 +36,7 @@ function getTodayDate() {
 export default function Dashboard() {
   const [city, setCity] = useState("Indore");
   const [loading, setLoading] = useState(true);
-  
+
   const [panchang, setPanchang] = useState<PanchangData | null>(null);
   const [sunTimings, setSunTimings] = useState<SunTimings | null>(null);
   const [chogadhiya, setChogadhiya] = useState<{ day: ChogadhiyaSlot[]; night: ChogadhiyaSlot[] } | null>(null);
@@ -137,10 +137,37 @@ export default function Dashboard() {
 
         <DevotionalSection />
 
-        <div id="chalisa" className="border-t border-yellow-900/20 mt-4">
+        {/* <div id="chalisa" className="border-t border-yellow-900/20 mt-4">
           <ChalisaSection />
-        </div>
+        </div> */}
       </main>
+
+      <section aria-label="About Mandirpedia" className="max-w-7xl mx-auto px-4 sm:px-6 py-10 border-t border-yellow-900/20">
+        <div className="grid md:grid-cols-2 gap-8 text-yellow-700/60 text-xs leading-relaxed">
+          <div>
+            <h2 className="font-heading text-yellow-500 text-sm font-semibold mb-3 uppercase tracking-widest">What is Mandirpedia?</h2>
+            <p className="mb-3">
+              Mandirpedia is a Hindu religious and devotional platform providing daily Panchang, Hindu festivals, vrat, Choghadiya, Rahukaal, Shubh Muhurat, Chalisa, Aarti and Bhajans. It is designed for people across India looking for accurate, location-based Vedic calendar information.
+            </p>
+            <p>
+              The platform covers Tithi, Nakshatra, Yoga, Karana and Vara — the five limbs of the traditional Hindu Panchang — along with sunrise, sunset, Moonrise, Moonset, Rahu Kaal, Gulika, Yamaganda, Abhijit Muhurat and complete Choghadiya for both day and night.
+            </p>
+          </div>
+          <div>
+            <h2 className="font-heading text-yellow-500 text-sm font-semibold mb-3 uppercase tracking-widest">Key Features</h2>
+            <ul className="space-y-1.5">
+              <li>📅 <a href="/panchang" className="hover:text-yellow-400 transition-colors underline underline-offset-2">Today's Hindu Panchang</a> — Tithi, Nakshatra, Yoga, Karana, Paksha</li>
+              <li>⏰ <a href="/chogadhiya" className="hover:text-yellow-400 transition-colors underline underline-offset-2">Choghadiya Muhurat</a> — Day and Night Choghadiya timings</li>
+              <li>🚫 <a href="/rahukaal" className="hover:text-yellow-400 transition-colors underline underline-offset-2">Rahu Kaal, Yamaganda &amp; Gulika</a> — Inauspicious periods</li>
+              <li>🌅 Sunrise, Sunset, Moonrise &amp; Moonset — Location-accurate timings</li>
+              <li>📿 <a href="/chalisa" className="hover:text-yellow-400 transition-colors underline underline-offset-2">Chalisa</a> — Hanuman Chalisa, Durga Chalisa &amp; more</li>
+              <li>🌟 Aarti, Bhajan, Mantra &amp; Vrat Katha — Devotional content</li>
+              <li>🔮 <a href="/rashifal" className="hover:text-yellow-400 transition-colors underline underline-offset-2">Rashifal</a> — Daily Hindu horoscope</li>
+              <li>📍 Location-based timings — Select your city for accurate Panchang</li>
+            </ul>
+          </div>
+        </div>
+      </section>
 
       <Footer />
     </div>
