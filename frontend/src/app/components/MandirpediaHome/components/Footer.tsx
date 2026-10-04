@@ -16,7 +16,6 @@ export default function Footer() {
               <span className="text-2xl">🛕</span>
               <div>
                 <div className="font-heading text-yellow-400 font-bold text-lg">Mandirpedia</div>
-                <div className="text-yellow-700/60 text-[9px] tracking-[0.2em] uppercase font-heading">Vedic Almanac</div>
               </div>
             </div>
             <p className="font-hindi text-yellow-600/60 text-xs leading-relaxed">
@@ -28,10 +27,16 @@ export default function Footer() {
           <div>
             <div className="font-heading text-yellow-500 text-xs uppercase tracking-wider mb-3">Panchang</div>
             <ul className="space-y-2">
-              {["Today's Panchang", "Chogadhiya", "Rahukaal", "Hora", "Muhurta"].map((item) => (
-                <li key={item}>
-                  <Link href="#" className="text-yellow-600/60 hover:text-yellow-400 text-xs transition-colors font-hindi">
-                    {item}
+              {[
+                { label: "Today's Panchang", href: "/panchang" },
+                { label: "Chogadhiya", href: "/chogadhiya" },
+                { label: "Rahukaal", href: "/rahukaal" },
+                { label: "Hora", href: "/hora" },
+                { label: "Muhurta", href: "/panchang#muhurta" },
+              ].map((item) => (
+                <li key={item.label}>
+                  <Link href={item.href} className="text-yellow-600/60 hover:text-yellow-400 text-xs transition-colors font-hindi">
+                    {item.label}
                   </Link>
                 </li>
               ))}
@@ -42,10 +47,16 @@ export default function Footer() {
           <div>
             <div className="font-heading text-yellow-500 text-xs uppercase tracking-wider mb-3">Devotional</div>
             <ul className="space-y-2">
-              {["Chalisa", "Aarti", "Mantra", "Bhajan", "Vrat Katha"].map((item) => (
-                <li key={item}>
-                  <Link href="#" className="text-yellow-600/60 hover:text-yellow-400 text-xs transition-colors font-hindi">
-                    {item}
+              {[
+                { label: "Chalisa", href: "/chalisa" },
+                { label: "Aarti", href: "/#devotional" },
+                { label: "Mantra", href: "/#devotional" },
+                { label: "Bhajan", href: "/#devotional" },
+                { label: "Vrat Katha", href: "/#devotional" },
+              ].map((item) => (
+                <li key={item.label}>
+                  <Link href={item.href} className="text-yellow-600/60 hover:text-yellow-400 text-xs transition-colors font-hindi">
+                    {item.label}
                   </Link>
                 </li>
               ))}
@@ -56,10 +67,15 @@ export default function Footer() {
           <div>
             <div className="font-heading text-yellow-500 text-xs uppercase tracking-wider mb-3">Rashifal</div>
             <ul className="space-y-2">
-              {["Daily Rashifal", "Weekly Rashifal", "Monthly Rashifal", "2026 Rashifal", "Kundli"].map((item) => (
-                <li key={item}>
-                  <Link href="#" className="text-yellow-600/60 hover:text-yellow-400 text-xs transition-colors">
-                    {item}
+              {[
+                { label: "Daily Rashifal", href: "/rashifal" },
+                { label: "Weekly Rashifal", href: "/rashifal" },
+                { label: "Monthly Rashifal", href: "/rashifal" },
+                { label: "2026 Rashifal", href: "/rashifal" },
+              ].map((item) => (
+                <li key={item.label}>
+                  <Link href={item.href} className="text-yellow-600/60 hover:text-yellow-400 text-xs transition-colors">
+                    {item.label}
                   </Link>
                 </li>
               ))}

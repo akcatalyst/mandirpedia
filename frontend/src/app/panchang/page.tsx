@@ -100,7 +100,7 @@ export default function PanchangPage() {
       <section className="pt-10 pb-6 text-center max-w-5xl mx-auto px-4">
         <div className="text-4xl mb-3">🕉️</div>
         <h1 className={`font-heading text-3xl md:text-4xl font-bold text-yellow-400 mb-2 ${lang === "hi" ? "font-hindi" : ""}`}>
-          {lang === "hi" ? "आज का पंचांग" : "Today's Panchang"}
+          {lang === "hi" ? `आज का पंचांग — ${city}` : `Today's Panchang ${city}`}
         </h1>
         <p className="text-yellow-600/60 text-sm mt-2">{fmtDate(lang)}</p>
       </section>
@@ -420,6 +420,44 @@ export default function PanchangPage() {
 
         </main>
       )}
+
+      {/* SEO Internal Links */}
+      <nav aria-label="Related Panchang pages" className="max-w-5xl mx-auto px-4 py-8 border-t border-yellow-900/20">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs text-yellow-700/60">
+          <div>
+            <div className="font-heading text-yellow-600/80 text-[10px] uppercase tracking-widest mb-2">Panchang</div>
+            <ul className="space-y-1.5">
+              <li><a href="/panchang" className="hover:text-yellow-400 transition-colors">Today&apos;s Panchang</a></li>
+              <li><a href="/chogadhiya" className="hover:text-yellow-400 transition-colors">Choghadiya Muhurat</a></li>
+              <li><a href="/rahukaal" className="hover:text-yellow-400 transition-colors">Rahu Kaal Today</a></li>
+              <li><a href="/hora" className="hover:text-yellow-400 transition-colors">Hora Calculator</a></li>
+            </ul>
+          </div>
+          <div>
+            <div className="font-heading text-yellow-600/80 text-[10px] uppercase tracking-widest mb-2">Vrat &amp; Festivals</div>
+            <ul className="space-y-1.5">
+              <li><a href="/panchang" className="hover:text-yellow-400 transition-colors">Ekadashi Vrat</a></li>
+              <li><a href="/panchang" className="hover:text-yellow-400 transition-colors">Purnima &amp; Amavasya</a></li>
+              <li><a href="/panchang" className="hover:text-yellow-400 transition-colors">Hindu Festivals 2026</a></li>
+            </ul>
+          </div>
+          <div>
+            <div className="font-heading text-yellow-600/80 text-[10px] uppercase tracking-widest mb-2">Devotional</div>
+            <ul className="space-y-1.5">
+              <li><a href="/chalisa" className="hover:text-yellow-400 transition-colors">Hanuman Chalisa</a></li>
+              <li><a href="/#devotional" className="hover:text-yellow-400 transition-colors">Aarti &amp; Bhajan</a></li>
+              <li><a href="/#devotional" className="hover:text-yellow-400 transition-colors">Mantra &amp; Stotra</a></li>
+            </ul>
+          </div>
+          <div>
+            <div className="font-heading text-yellow-600/80 text-[10px] uppercase tracking-widest mb-2">Rashifal</div>
+            <ul className="space-y-1.5">
+              <li><a href="/rashifal" className="hover:text-yellow-400 transition-colors">Daily Rashifal</a></li>
+              <li><a href="/rashifal" className="hover:text-yellow-400 transition-colors">Weekly Rashifal</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
 
       <Footer />
 

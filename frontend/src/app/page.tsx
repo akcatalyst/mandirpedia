@@ -14,8 +14,12 @@ async function isMandirpediaRequest() {
 export async function generateMetadata(): Promise<Metadata> {
   if (await isMandirpediaRequest()) {
     return {
-      title: 'Mandirpedia | Digital Sanctuary & Hindu Calendar',
-      description: 'Authentic Hindu Panchang, sacred Chalisas, Choghadiya timings and devotional apps.',
+      title: 'Mandirpedia: Hindu Panchang, Festivals, Vrat, Chalisa & Bhajan',
+      description:
+        'Explore today\'s Hindu Panchang, festivals, vrat, Choghadiya, Rahukaal, Shubh Muhurat, Chalisa, Aarti and Bhajans on Mandirpedia.',
+      alternates: {
+        canonical: 'https://mandirpedia.com',
+      },
     }
   }
 

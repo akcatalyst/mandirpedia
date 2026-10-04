@@ -89,7 +89,9 @@ export async function generateMetadata(): Promise<Metadata> {
           url: ogImage,
           width: 1200,
           height: 630,
-          alt: siteName,
+          alt: isMandirpedia
+              ? 'Mandirpedia - Hindu Panchang, Festivals, Vrat, Chalisa and Bhajan'
+              : 'AKCatalyst Software Private Limited - Custom Software and Web Development',
         },
       ],
     },
@@ -123,14 +125,13 @@ function jsonLdFor(siteKey: 'mandirpedia' | 'akcatalyst') {
       '@context': 'https://schema.org',
       '@graph': [
         {
-          '@type': 'WebApplication',
-          '@id': `${base}/#webapp`,
-          name: 'Mandirpedia',
+          '@type': 'WebSite',
+          '@id': `${base}/#website`,
           url: base,
-          applicationCategory: 'LifestyleApplication',
-          operatingSystem: 'Any',
-          description: MANDIRPEDIA_DESCRIPTION,
-          offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+          name: 'Mandirpedia',
+          description: 'Mandirpedia is a Hindu religious and devotional platform providing daily Panchang, Hindu festivals, vrat, Choghadiya, Rahukaal, Shubh Muhurat, Chalisa, Aarti and Bhajans.',
+          inLanguage: ['en', 'hi'],
+          publisher: { '@id': `${base}/#organization` },
         },
         {
           '@type': 'Organization',
@@ -138,15 +139,12 @@ function jsonLdFor(siteKey: 'mandirpedia' | 'akcatalyst') {
           name: 'Mandirpedia',
           url: base,
           logo: `${base}/icon.svg`,
-          description: MANDIRPEDIA_DESCRIPTION,
-        },
-        {
-          '@type': 'WebSite',
-          '@id': `${base}/#website`,
-          url: base,
-          name: 'Mandirpedia',
-          inLanguage: ['en', 'hi'],
-          publisher: { '@id': `${base}/#organization` },
+          description: 'Mandirpedia is a Hindu religious and devotional platform providing daily Panchang, Hindu festivals, vrat, Choghadiya, Rahukaal, Shubh Muhurat, Chalisa, Aarti and Bhajans.',
+          contactPoint: {
+            '@type': 'ContactPoint',
+            contactType: 'Customer Support',
+            email: 'akcatalystsoftware@gmail.com',
+          },
         },
       ],
     }
