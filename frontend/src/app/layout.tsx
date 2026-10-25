@@ -70,9 +70,9 @@ export async function generateMetadata(): Promise<Metadata> {
     creator: isMandirpedia ? 'Mandirpedia' : 'AKCatalyst',
     publisher: isMandirpedia ? 'Mandirpedia' : 'AKCatalyst Software Private Limited',
     icons: {
-      icon: '/icon.svg',
-      shortcut: '/icon.svg',
-      apple: '/icon.svg',
+      icon: '/favicon.ico',
+      shortcut: '/favicon.ico',
+      apple: '/images/brand/akcatalyst-logo.jpeg',
     },
     alternates: {
       canonical: '/',
@@ -164,7 +164,7 @@ function jsonLdFor(siteKey: 'mandirpedia' | 'akcatalyst') {
         logo: `${base}/images/logo/logo.svg`,
         image: `${base}/images/hero/banner-image.png`,
         description: AKCATALYST_DESCRIPTION,
-        sameAs: ['https://www.linkedin.com/company/akcatalyst-software-private-limited'],
+        sameAs: ['https://www.linkedin.com/company/akcatalyst-software-private-limited/?viewAsMember=true'],
         contactPoint: {
           '@type': 'ContactPoint',
           contactType: 'Customer Support',

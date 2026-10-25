@@ -1,0 +1,10 @@
+<svg width="1200" height="900" viewBox="0 0 1200 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="900" fill="#071A35"/>
+  <path d="M0 180H1200M0 360H1200M0 540H1200M0 720H1200M240 0V900M480 0V900M720 0V900M960 0V900" stroke="#183556"/>
+  <circle cx="943" cy="187" r="118" fill="#D7FF45"/>
+  <path d="M125 650C269 477 405 428 548 488C691 548 782 497 928 309" stroke="#34A5DF" stroke-width="16"/>
+  <circle cx="127" cy="650" r="22" fill="#34A5DF"/><circle cx="548" cy="488" r="22" fill="#34A5DF"/><circle cx="928" cy="309" r="22" fill="#34A5DF"/>
+  <text x="80" y="130" fill="#F4F2EA" font-family="Arial, sans-serif" font-size="42" font-weight="700">SILICON VALLEY</text>
+  <text x="80" y="180" fill="#F4F2EA" font-family="Arial, sans-serif" font-size="42" font-weight="700">OF INDIA</text>
+  <text x="80" y="760" fill="#8EA5BE" font-family="Arial, sans-serif" font-size="22" letter-spacing="4">TECHNOLOGY · STARTUPS · INNOVATION</text>
+</svg>
