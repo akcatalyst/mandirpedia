@@ -9,6 +9,6 @@ export default function Footer() {
       <div><span>Company</span><Link href="/about-us">About</Link><Link href="/projects">Projects</Link><Link href="/blog">Journal</Link><Link href="/contact">Contact</Link></div>
       <div><span>Say hello</span><a href="mailto:officialcatalyst@gmail.com">officialcatalyst@gmail.com</a><a href="tel:+919781862139">+91 97818 62139</a><a href="https://www.linkedin.com/company/akcatalyst-software-private-limited/?viewAsMember=true" target="_blank" rel="noreferrer">LinkedIn ↗</a></div>
     </div>
-    <div className="ak-footer__bottom"><span>© {new Date().getFullYear()} AKCatalyst Software Private Limited</span><span>Built with care, not filler.</span></div>
+    <div className="ak-footer__bottom"><span>© {new Date().getFullYear()} AKCatalyst Software Private Limited</span><span className="ak-footer__legal"><Link href="/privacy-policy">Privacy Policy</Link><span>Built with care, not filler.</span></span></div>
   </div></footer>
 }

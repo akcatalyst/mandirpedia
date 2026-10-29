@@ -111,7 +111,7 @@ export default function ApplicationForm({
         <input type="checkbox" name="consent" value="true" required className="mt-1 size-4 accent-primary" />
         <span>
           I agree to the processing of my application information for recruitment
-          purposes. See the <Link href="/privacy" className="font-semibold text-primary underline">privacy policy</Link>.
+          purposes. See the <Link href="/privacy-policy" className="font-semibold text-primary underline">privacy policy</Link>.
         </span>
       </label>
 

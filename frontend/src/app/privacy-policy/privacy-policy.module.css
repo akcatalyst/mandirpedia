@@ -1,0 +1,151 @@
+.page {
+  min-height: 100vh;
+  background: #f4f2ea;
+  color: #171916;
+}
+
+.wrap {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.hero {
+  padding: 172px 0 74px;
+  background: #171916;
+  color: #f4f2ea;
+}
+
+.eyebrow {
+  margin-bottom: 22px;
+  color: #d7ff45;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  color: inherit;
+  font-size: clamp(3.2rem, 8vw, 6.7rem);
+  line-height: .96;
+  letter-spacing: -.065em;
+}
+
+.intro {
+  max-width: 710px;
+  margin-top: 34px;
+  color: #c4c6bf;
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  line-height: 1.7;
+}
+
+.updated {
+  margin-top: 34px;
+  color: #7f827a;
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 88px;
+  padding-top: 88px;
+  padding-bottom: 120px;
+}
+
+.summary {
+  position: sticky;
+  top: 124px;
+  align-self: start;
+  padding-top: 9px;
+  border-top: 1px solid #b8b9b2;
+  color: #666960;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.summary p {
+  margin-bottom: 18px;
+  color: #171916;
+  font-weight: 700;
+}
+
+.summary a {
+  display: block;
+  width: fit-content;
+  margin-top: 9px;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.policy {
+  max-width: 720px;
+}
+
+.policy section {
+  padding: 0 0 48px;
+  border-bottom: 1px solid #d6d5ce;
+}
+
+.policy section + section {
+  padding-top: 48px;
+}
+
+.policy h2 {
+  margin-bottom: 18px;
+  color: #171916;
+  font-size: clamp(1.55rem, 3vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -.035em;
+}
+
+.policy p,
+.policy li {
+  color: #585b54;
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+.policy p + p {
+  margin-top: 16px;
+}
+
+.policy ul {
+  margin: 16px 0 0 21px;
+  list-style: disc;
+}
+
+.policy li + li {
+  margin-top: 7px;
+}
+
+.policy a {
+  color: #164db8;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .wrap {
+    width: calc(100% - 32px);
+  }
+
+  .hero {
+    padding: 132px 0 58px;
+  }
+
+  .content {
+    grid-template-columns: 1fr;
+    gap: 56px;
+    padding-top: 60px;
+    padding-bottom: 80px;
+  }
+
+  .summary {
+    position: static;
+  }
+}
