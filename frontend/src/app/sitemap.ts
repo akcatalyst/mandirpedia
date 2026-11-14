@@ -16,6 +16,7 @@ function mandirpediaSitemap(baseUrl: string, now: Date): MetadataRoute.Sitemap {
     { url: `${baseUrl}/rahukaal`, lastModified: now, changeFrequency: 'daily', priority: 0.8 },
     { url: `${baseUrl}/rashifal`, lastModified: now, changeFrequency: 'daily', priority: 0.9 },
     { url: `${baseUrl}/chalisa`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${baseUrl}/privacy-policy`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
   ]
 }
 
