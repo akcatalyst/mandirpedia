@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 20260927000003) do
+ActiveRecord::Schema[8.0].define(version: 2026_09_29_000002) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -58,27 +58,34 @@ ActiveRecord::Schema[8.0].define(version: 20260927000003) do
 
   create_table "apps", force: :cascade do |t|
     t.string "name", null: false
-    t.string "url_scheme", null: false
-    t.boolean "is_active", default: true, null: false
-    t.string "ios_store_url"
-    t.string "android_store_url"
-    t.integer "sort_order", default: 0
+    t.string "slug", null: false
+    t.string "category"
+    t.text "short_description"
+    t.text "full_description"
+    t.string "logo_url"
+    t.jsonb "images", default: [], null: false
+    t.string "website_url"
+    t.string "android_url"
+    t.string "ios_url"
+    t.string "other_url"
+    t.boolean "active", default: true, null: false
+    t.boolean "featured", default: false, null: false
+    t.integer "display_order", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["is_active"], name: "index_apps_on_is_active"
-    t.index ["name"], name: "index_apps_on_name", unique: true
+    t.index ["active"], name: "index_apps_on_active"
+    t.index ["display_order"], name: "index_apps_on_display_order"
+    t.index ["slug"], name: "index_apps_on_slug", unique: true
   end
 
   create_table "campaigns", force: :cascade do |t|
     t.string "name", null: false
+    t.string "slug", null: false
     t.text "description"
-    t.date "start_date"
-    t.date "end_date"
-    t.boolean "is_active", default: true, null: false
+    t.boolean "active", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["is_active"], name: "index_campaigns_on_is_active"
-    t.index ["name"], name: "index_campaigns_on_name", unique: true
+    t.index ["slug"], name: "index_campaigns_on_slug", unique: true
   end
 
   create_table "career_application_notes", force: :cascade do |t|
@@ -194,49 +201,107 @@ ActiveRecord::Schema[8.0].define(version: 20260927000003) do
   end
 
   create_table "clicks", force: :cascade do |t|
-    t.bigint "visit_id"
     t.bigint "share_page_id", null: false
-    t.bigint "share_page_app_id"
     t.bigint "app_id", null: false
+    t.bigint "share_page_app_id"
+    t.bigint "visit_id"
     t.string "visitor_id", null: false
-    t.string "user_agent"
-    t.string "ip_hash"
-    t.string "destination_url", null: false
+    t.string "destination_url"
+    t.string "utm_source"
+    t.string "utm_medium"
+    t.string "utm_campaign"
+    t.string "utm_content"
+    t.string "utm_term"
+    t.string "referral_code"
     t.datetime "created_at", null: false
     t.index ["app_id"], name: "index_clicks_on_app_id"
     t.index ["share_page_app_id"], name: "index_clicks_on_share_page_app_id"
-    t.index ["share_page_id", "created_at"], name: "index_clicks_on_share_page_id_and_created_at"
+    t.index ["share_page_id", "app_id"], name: "index_clicks_on_share_page_id_and_app_id"
     t.index ["share_page_id"], name: "index_clicks_on_share_page_id"
     t.index ["visit_id"], name: "index_clicks_on_visit_id"
     t.index ["visitor_id"], name: "index_clicks_on_visitor_id"
   end
 
+  create_table "inquiries", force: :cascade do |t|
+    t.string "reference_number", null: false
+    t.string "full_name", null: false
+    t.string "email", null: false
+    t.string "phone"
+    t.string "company_name"
+    t.string "company_website"
+    t.string "inquiry_type", null: false
+    t.text "project_description", null: false
+    t.string "budget_range"
+    t.string "timeline"
+    t.string "source"
+    t.string "utm_source"
+    t.string "utm_medium"
+    t.string "utm_campaign"
+    t.string "utm_term"
+    t.string "utm_content"
+    t.integer "status", default: 0, null: false
+    t.bigint "assigned_to_id"
+    t.datetime "next_follow_up_at"
+    t.datetime "consent_accepted_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "project_brief_url"
+    t.index ["assigned_to_id"], name: "index_inquiries_on_assigned_to_id"
+    t.index ["email"], name: "index_inquiries_on_email"
+    t.index ["inquiry_type"], name: "index_inquiries_on_inquiry_type"
+    t.index ["reference_number"], name: "index_inquiries_on_reference_number", unique: true
+    t.index ["status", "created_at"], name: "index_inquiries_on_status_and_created_at"
+  end
+
+  create_table "inquiry_notes", force: :cascade do |t|
+    t.bigint "inquiry_id", null: false
+    t.bigint "admin_user_id", null: false
+    t.text "content", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["admin_user_id"], name: "index_inquiry_notes_on_admin_user_id"
+    t.index ["inquiry_id"], name: "index_inquiry_notes_on_inquiry_id"
+  end
+
   create_table "share_page_apps", force: :cascade do |t|
     t.bigint "share_page_id", null: false
     t.bigint "app_id", null: false
-    t.integer "sort_order", default: 0
-    t.boolean "is_visible", default: true, null: false
+    t.integer "position", default: 0, null: false
+    t.boolean "visible", default: true, null: false
     t.string "custom_title"
+    t.text "custom_description"
+    t.string "custom_cta_text"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["app_id"], name: "index_share_page_apps_on_app_id"
     t.index ["share_page_id", "app_id"], name: "index_share_page_apps_on_share_page_id_and_app_id", unique: true
+    t.index ["share_page_id", "position"], name: "index_share_page_apps_on_share_page_id_and_position"
     t.index ["share_page_id"], name: "index_share_page_apps_on_share_page_id"
   end
 
   create_table "share_pages", force: :cascade do |t|
-    t.string "title", null: false
-    t.text "description"
-    t.string "slug", null: false
+    t.string "name", null: false
     t.string "token", null: false
-    t.integer "status", default: 0, null: false
-    t.string "platform"
+    t.string "title"
+    t.string "subtitle"
+    t.string "hero_image_url"
+    t.string "logo_url"
+    t.string "cta_text"
+    t.jsonb "background_settings", default: {}, null: false
     t.bigint "campaign_id"
+    t.string "platform"
+    t.string "referral_code"
+    t.string "utm_source"
+    t.string "utm_medium"
+    t.string "utm_campaign"
+    t.string "utm_content"
+    t.string "utm_term"
+    t.boolean "active", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["campaign_id"], name: "index_share_pages_on_campaign_id"
-    t.index ["slug"], name: "index_share_pages_on_slug", unique: true
-    t.index ["status"], name: "index_share_pages_on_status"
+    t.index ["platform"], name: "index_share_pages_on_platform"
+    t.index ["referral_code"], name: "index_share_pages_on_referral_code"
     t.index ["token"], name: "index_share_pages_on_token", unique: true
   end
 
@@ -291,6 +356,9 @@ ActiveRecord::Schema[8.0].define(version: 20260927000003) do
   add_foreign_key "clicks", "share_page_apps", on_delete: :nullify
   add_foreign_key "clicks", "share_pages", on_delete: :cascade
   add_foreign_key "clicks", "visits", on_delete: :nullify
+  add_foreign_key "inquiries", "users", column: "assigned_to_id"
+  add_foreign_key "inquiry_notes", "inquiries"
+  add_foreign_key "inquiry_notes", "users", column: "admin_user_id"
   add_foreign_key "share_page_apps", "apps", on_delete: :cascade
   add_foreign_key "share_page_apps", "share_pages", on_delete: :cascade
   add_foreign_key "share_pages", "campaigns"
