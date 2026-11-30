@@ -9,9 +9,9 @@ import {
 
 const faqItems = [
   {
-    question: 'What software development services does AKCatalyst offer?',
+    question: 'What software development services does AKCATALYST SOFTWARE PRIVATE LIMITED offer?',
     answer:
-      'AKCatalyst provides end-to-end custom software development, including full-stack web apps, SaaS product engineering, mobile app development, Shopify e-commerce storefronts, WordPress LMS & CMS solutions, API integrations, and Technical SEO.'
+      'AKCATALYST SOFTWARE PRIVATE LIMITED provides end-to-end custom software development, including full-stack web apps, SaaS product engineering, mobile app development, Shopify e-commerce storefronts, WordPress LMS & CMS solutions, API integrations, and Technical SEO.'
   },
   {
     question: 'What technology stack do you specialize in?',
@@ -29,7 +29,7 @@ const faqItems = [
       'We optimize Core Web Vitals, implement structured schema data, enhance page speed, fix indexation issues, and execute keyword targeting strategies to boost search visibility and organic traffic.'
   },
   {
-    question: 'How can I discuss my project requirements with AKCatalyst?',
+    question: 'How can I discuss my project requirements with AKCATALYST SOFTWARE PRIVATE LIMITED?',
     answer:
       'You can reach us through our contact form or connect with us on LinkedIn. We schedule a discovery call to understand your project scope, technical requirements, timeline, and cost estimates.'
   }

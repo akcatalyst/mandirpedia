@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import Articles from '@/app/components/Home/Articles'
 
 export const metadata: Metadata = {
-  title: 'Blog | AK Catalyst',
-  description: 'Read technology, software development and product insights from AK Catalyst.',
+  title: 'Blog | AKCATALYST SOFTWARE PRIVATE LIMITED',
+  description: 'Read technology, software development and product insights from AKCATALYST SOFTWARE PRIVATE LIMITED.',
 }
 
 export default function BlogPage() {

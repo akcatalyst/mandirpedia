@@ -101,7 +101,7 @@ const Manage = () => {
           </h2>
 
           <p className='text-darkgrey text-base md:text-xl max-w-3xl mx-auto mt-5 leading-relaxed'>
-            Book a free demo to see how AK Catalyst can design, build, and launch a fast, professional website for your business. We’ll understand your goals, show relevant work, and give you a clear delivery plan.
+            Book a free demo to see how AKCATALYST SOFTWARE PRIVATE LIMITED can design, build, and launch a fast, professional website for your business. We’ll understand your goals, show relevant work, and give you a clear delivery plan.
           </p>
         </div>
 
@@ -250,9 +250,9 @@ const Manage = () => {
                 Book Your Website Demo
               </button>
               <a
-                href='mailto:officialcatalyst@gmail.com?subject=Free Technical Scope Consultation'
+                href='mailto:founders@akcatalyst.com?subject=Free Technical Scope Consultation'
                 className='text-slate-300 hover:text-white text-sm font-semibold underline underline-offset-4 transition-colors'>
-                Or email us directly at officialcatalyst@gmail.com
+                Or email us directly at founders@akcatalyst.com
               </a>
             </div>
           </div>

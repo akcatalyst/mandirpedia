@@ -11,7 +11,7 @@ import { getRequestHostname, siteForHostname, MANDIRPEDIA_DOMAIN, AKCATALYST_DOM
 
 const font = Manrope({ subsets: ['latin'] })
 
-const AKCATALYST_TITLE = 'AKCatalyst Software Private Limited | Custom Software & Web Development'
+const AKCATALYST_TITLE = 'AKCATALYST SOFTWARE PRIVATE LIMITED | Custom Software & Web Development'
 const AKCATALYST_DESCRIPTION =
   'Enterprise Software Development, Next.js, Ruby on Rails, Mobile Apps, Technical SEO, WordPress & Shopify Solutions.'
 
@@ -26,14 +26,14 @@ export async function generateMetadata(): Promise<Metadata> {
 
   const title = isMandirpedia ? MANDIRPEDIA_TITLE : AKCATALYST_TITLE
   const description = isMandirpedia ? MANDIRPEDIA_DESCRIPTION : AKCATALYST_DESCRIPTION
-  const siteName = isMandirpedia ? 'Mandirpedia' : 'AKCatalyst Software Private Limited'
+  const siteName = isMandirpedia ? 'Mandirpedia' : 'AKCATALYST SOFTWARE PRIVATE LIMITED'
   const ogImage = isMandirpedia ? '/images/projects/hanuman_chalisa.png' : '/images/hero/banner-image.png'
 
   return {
     metadataBase: new URL(site.baseUrl),
     title: {
       default: title,
-      template: isMandirpedia ? '%s | Mandirpedia' : '%s | AKCatalyst',
+      template: isMandirpedia ? '%s | Mandirpedia' : '%s | AKCATALYST SOFTWARE PRIVATE LIMITED',
     },
     description,
     keywords: isMandirpedia
@@ -52,7 +52,7 @@ export async function generateMetadata(): Promise<Metadata> {
         ]
       : [
           'AKCatalyst',
-          'AKCatalyst Software Private Limited',
+          'AKCATALYST SOFTWARE PRIVATE LIMITED',
           'Custom Software Development',
           'Ruby on Rails Development',
           'Next.js Development',
@@ -67,8 +67,8 @@ export async function generateMetadata(): Promise<Metadata> {
           'SaaS Development',
         ],
     authors: [{ name: siteName, url: site.baseUrl }],
-    creator: isMandirpedia ? 'Mandirpedia' : 'AKCatalyst',
-    publisher: isMandirpedia ? 'Mandirpedia' : 'AKCatalyst Software Private Limited',
+    creator: isMandirpedia ? 'Mandirpedia' : 'AKCATALYST SOFTWARE PRIVATE LIMITED',
+    publisher: isMandirpedia ? 'Mandirpedia' : 'AKCATALYST SOFTWARE PRIVATE LIMITED',
     icons: {
       icon: '/favicon.ico',
       shortcut: '/favicon.ico',
@@ -159,7 +159,7 @@ function jsonLdFor(siteKey: 'mandirpedia' | 'akcatalyst') {
       {
         '@type': 'Organization',
         '@id': `${base}/#organization`,
-        name: 'AKCatalyst Software Private Limited',
+        name: 'AKCATALYST SOFTWARE PRIVATE LIMITED',
         url: base,
         logo: `${base}/images/logo/logo.svg`,
         image: `${base}/images/hero/banner-image.png`,

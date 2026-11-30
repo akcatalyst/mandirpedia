@@ -6,9 +6,9 @@ import CareersExplorer from '@/app/components/Careers/CareersExplorer'
 import { getCareersData } from '@/lib/careers'
 
 export const metadata: Metadata = {
-  title: 'Careers at AK Catalyst | Open Technology Positions',
+  title: 'Careers at AKCATALYST SOFTWARE PRIVATE LIMITED | Open Technology Positions',
   description:
-    'Explore software development, design and technology careers at AK Catalyst. Find open positions and submit your application.',
+    'Explore software development, design and technology careers at AKCATALYST SOFTWARE PRIVATE LIMITED. Find open positions and submit your application.',
   alternates: { canonical: 'https://akcatalyst.com/careers' },
 }
 
@@ -27,7 +27,7 @@ const hiringSteps = [
   'Application Review',
   'Technical / HR Interview',
   'Final Selection',
-  'Join AK Catalyst',
+  'Join AKCATALYST SOFTWARE PRIVATE LIMITED',
 ]
 
 export default async function CareersPage() {
@@ -48,10 +48,10 @@ export default async function CareersPage() {
         <div className="relative mx-auto flex min-h-[560px] max-w-7xl items-center px-4 py-16">
           <div className="max-w-3xl">
             <p className="mb-5 text-sm font-bold uppercase text-sky-300">
-              Careers at AK Catalyst
+              Careers at AKCATALYST SOFTWARE PRIVATE LIMITED
             </p>
             <h1 className="max-w-3xl text-4xl font-extrabold leading-tight text-white sm:text-6xl">
-              Build Your Future With AK Catalyst
+              Build Your Future With AKCATALYST SOFTWARE PRIVATE LIMITED
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-100">
               Join our team of talented developers, designers and technology
@@ -69,7 +69,7 @@ export default async function CareersPage() {
                 href="#life-at-ak-catalyst"
                 className="inline-flex h-12 items-center justify-center border border-white/70 bg-white/10 px-6 font-bold text-white hover:bg-white hover:text-slate-950"
               >
-                Life at AK Catalyst
+                Life at AKCATALYST SOFTWARE PRIVATE LIMITED
               </a>
             </div>
           </div>

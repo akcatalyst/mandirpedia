@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import FAQ from '@/app/components/Home/FAQ'
 
 export const metadata: Metadata = {
-  title: 'FAQ | AK Catalyst',
-  description: 'Answers to common questions about AK Catalyst and our services.',
+  title: 'FAQ | AKCATALYST SOFTWARE PRIVATE LIMITED',
+  description: 'Answers to common questions about AKCATALYST SOFTWARE PRIVATE LIMITED and our services.',
 }
 
 export default function FaqPage() {

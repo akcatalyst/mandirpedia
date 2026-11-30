@@ -77,7 +77,7 @@ export default function InquiryForm() {
 
       <label className="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6 text-slate-700">
         <input type="checkbox" name="consent" value="true" required className="mt-1 size-4 accent-primary" />
-        <span>I agree to allow AK Catalyst to contact me regarding my inquiry.</span>
+        <span>I agree to allow AKCATALYST SOFTWARE PRIVATE LIMITED to contact me regarding my inquiry.</span>
       </label>
       {error && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-800">{error}</p>}
       <button type="submit" disabled={submitting} className="inline-flex h-12 items-center justify-center rounded-full bg-primary px-7 font-bold text-white hover:bg-deep-slate disabled:cursor-not-allowed disabled:opacity-60">

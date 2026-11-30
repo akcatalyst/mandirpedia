@@ -5,8 +5,8 @@ import ApplicationForm from '@/app/components/Careers/ApplicationForm'
 import { getCareersData } from '@/lib/careers'
 
 export const metadata: Metadata = {
-  title: 'General Application | AK Catalyst Careers',
-  description: 'Submit your profile for future opportunities at AK Catalyst.',
+  title: 'General Application | AKCATALYST SOFTWARE PRIVATE LIMITED Careers',
+  description: 'Submit your profile for future opportunities at AKCATALYST SOFTWARE PRIVATE LIMITED.',
   robots: { index: false, follow: true },
 }
 

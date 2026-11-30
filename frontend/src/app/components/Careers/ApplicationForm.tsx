@@ -86,7 +86,7 @@ export default function ApplicationForm({
 
       <FormSection title="Additional information">
         <TextArea label="Cover letter" name="cover_letter" />
-        <TextArea label="Why do you want to join AK Catalyst?" name="motivation" />
+        <TextArea label="Why do you want to join AKCATALYST SOFTWARE PRIVATE LIMITED?" name="motivation" />
         <Field label="Available joining date" name="available_from" type="date" />
       </FormSection>
 

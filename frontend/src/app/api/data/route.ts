@@ -284,8 +284,9 @@ const FooterLinksData: footerlinks[] = [
   {
     section: 'Contact',
     links: [
-      { label: 'officialcatalyst@gmail.com', href: 'mailto:officialcatalyst@gmail.com' },
-      { label: '+91 97818 62139', href: 'tel:+919781862139' },
+      { label: 'founders@akcatalyst.com', href: 'mailto:founders@akcatalyst.com' },
+      { label: '+91 97818 63239', href: 'tel:+919781863239' },
+      { label: '+91 82642 16929', href: 'tel:+918264216929' },
       { label: 'Book Advisory Session', href: '#services-section' },
       { label: 'LinkedIn Profile', href: 'https://www.linkedin.com/company/akcatalyst-software-private-limited/?viewAsMember=true' },
     ],

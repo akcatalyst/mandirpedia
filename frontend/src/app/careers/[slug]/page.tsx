@@ -10,11 +10,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const job = await getCareerJob(slug)
   return job
     ? {
-        title: `${job.title} | Careers at AK Catalyst`,
+        title: `${job.title} | Careers at AKCATALYST SOFTWARE PRIVATE LIMITED`,
         description: job.short_description,
         alternates: { canonical: `https://akcatalyst.com/careers/${job.slug}` },
       }
-    : { title: 'Position Not Found | AK Catalyst Careers' }
+    : { title: 'Position Not Found | AKCATALYST SOFTWARE PRIVATE LIMITED Careers' }
 }
 
 export default async function JobDetailPage({ params }: PageProps) {
@@ -32,7 +32,7 @@ export default async function JobDetailPage({ params }: PageProps) {
     employmentType: job.employment_type.toUpperCase(),
     hiringOrganization: {
       '@type': 'Organization',
-      name: 'AK Catalyst',
+      name: 'AKCATALYST SOFTWARE PRIVATE LIMITED',
       sameAs: 'https://akcatalyst.com',
     },
     jobLocationType: job.work_mode === 'remote' ? 'TELECOMMUTE' : undefined,

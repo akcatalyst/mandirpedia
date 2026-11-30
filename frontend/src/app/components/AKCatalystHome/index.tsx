@@ -34,7 +34,7 @@ export default function AKCatalystHome() {
           <div className={styles.eyebrow}><span /> Software studio · India</div>
           <h1>Software that moves<br />business <em>forward.</em></h1>
           <div className={styles.heroBottom}>
-            <p>AKCatalyst designs and builds web platforms, mobile apps and connected systems for teams with real work to get done.</p>
+            <p>AKCATALYST SOFTWARE PRIVATE LIMITED designs and builds web platforms, mobile apps and connected systems for teams with real work to get done.</p>
             <div className={styles.heroActions}>
               <Link href="/contact" className={styles.primaryCta}>Discuss your project <Arrow /></Link>
               <Link href="#selected-work" className={styles.textCta}>See selected work <span>↓</span></Link>

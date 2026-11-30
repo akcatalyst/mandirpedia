@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params
   const job = await getCareerJob(slug)
   return {
-    title: job ? `Apply for ${job.title} | AK Catalyst` : 'Apply | AK Catalyst Careers',
+    title: job ? `Apply for ${job.title} | AKCATALYST SOFTWARE PRIVATE LIMITED` : 'Apply | AKCATALYST SOFTWARE PRIVATE LIMITED Careers',
     robots: { index: false, follow: false },
   }
 }
