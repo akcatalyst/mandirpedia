@@ -16,6 +16,14 @@ Rails.application.routes.draw do
                    registration: 'signup'
                  }
 
+      # Shared OTP login for all apps (needs X-App-Key header)
+      scope :auth do
+        get  'options',     to: 'auth#options'
+        post 'otp/request', to: 'auth#request_otp'
+        post 'otp/verify',  to: 'auth#verify_otp'
+      end
+      get 'me', to: 'auth#me'
+
       # Panchang API proxy — GET /api/v1/panchang?city=Mumbai
       get 'panchang', to: 'panchang#index'
       # City list  — GET /api/v1/cities (cached 24h)
