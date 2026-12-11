@@ -16,6 +16,14 @@ Rails.application.routes.draw do
                    registration: 'signup'
                  }
 
+      # Mehndi designs, AI prompts. Guide: app/controllers/api/v1/app_content/README.md
+      scope 'app_content/:app_name', module: :app_content, as: :app_content do
+        resources :categories, only: [:index]
+        resources :items, only: [:index, :show] do
+          get :image, on: :member
+        end
+      end
+
       # Panchang API proxy — GET /api/v1/panchang?city=Mumbai
       get 'panchang', to: 'panchang#index'
       # City list  — GET /api/v1/cities (cached 24h)

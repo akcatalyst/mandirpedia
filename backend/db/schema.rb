@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_09_29_000002) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_11_000001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -54,6 +54,35 @@ ActiveRecord::Schema[8.0].define(version: 2026_09_29_000002) do
     t.bigint "blob_id", null: false
     t.string "variation_digest", null: false
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
+  end
+
+  create_table "app_content_categories", force: :cascade do |t|
+    t.integer "app_name", null: false
+    t.string "name", null: false
+    t.string "slug", null: false
+    t.boolean "active", default: true, null: false
+    t.integer "display_order", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["app_name", "slug"], name: "index_app_content_categories_on_app_name_and_slug", unique: true
+  end
+
+  create_table "app_content_items", force: :cascade do |t|
+    t.integer "app_name", null: false
+    t.bigint "category_id"
+    t.string "title", null: false
+    t.text "description"
+    t.text "prompt"
+    t.string "ai_tool"
+    t.string "image_url"
+    t.jsonb "tags", default: [], null: false
+    t.boolean "published", default: false, null: false
+    t.boolean "featured", default: false, null: false
+    t.integer "display_order", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["app_name", "published", "display_order"], name: "idx_on_app_name_published_display_order_69a4c3738f"
+    t.index ["category_id"], name: "index_app_content_items_on_category_id"
   end
 
   create_table "apps", force: :cascade do |t|
@@ -345,6 +374,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_09_29_000002) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "app_content_items", "app_content_categories", column: "category_id", on_delete: :nullify
   add_foreign_key "career_application_notes", "career_applications"
   add_foreign_key "career_application_notes", "users", column: "admin_user_id"
   add_foreign_key "career_application_status_histories", "career_applications"
