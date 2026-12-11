@@ -3,6 +3,13 @@ class Api::V1::SessionsController < Devise::SessionsController
   skip_before_action :verify_authenticity_token
   respond_to :json
 
+  include RequestLimits
+  include PublicUserJson
+  limit_requests to: 20, within: 5.minutes, only: :create, name: "sessions"
+
+  # Devise only looks for a session here, so read the token before logging out.
+  prepend_before_action -> { warden.authenticate(scope: :user) }, only: :destroy
+
   protected
 
   def resource_name
@@ -14,12 +21,12 @@ class Api::V1::SessionsController < Devise::SessionsController
   def respond_with(resource, _opts = {})
     render json: {
       status: { code: 200, message: 'Logged in successfully.' },
-      data: resource.as_json(except: [:jti, :password_digest])
+      data: public_user_json(resource)
     }
   end
 
-  def respond_to_on_destroy
-    if current_user
+  def respond_to_on_destroy(non_navigational_status: :no_content)
+    if non_navigational_status != :unauthorized
       render json: {
         status: 200,
         message: 'Logged out successfully.'

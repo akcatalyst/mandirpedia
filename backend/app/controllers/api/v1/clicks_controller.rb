@@ -3,13 +3,13 @@
 # record in our own database — never from a client-supplied URL — so this
 # endpoint cannot be turned into an open redirect.
 class Api::V1::ClicksController < Api::V1::BaseController
-  # GET /api/v1/share_pages/:token/apps/:app_id/click
+  # GET /api/v1/share_pages/:token/apps/:app_slug/click
   def redirect
     share_page = SharePage.active.find_by(token: params[:token])
     return render json: { error: "not_found" }, status: :not_found unless share_page
 
     share_page_app = share_page.share_page_apps.visible.joins(:app)
-                                .find_by(app: { id: params[:app_id], active: true })
+                                .find_by(app: { slug: params[:app_slug].to_s, active: true })
 
     return render json: { error: "not_found" }, status: :not_found unless share_page_app
 

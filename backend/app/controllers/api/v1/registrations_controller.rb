@@ -3,6 +3,10 @@ class Api::V1::RegistrationsController < Devise::RegistrationsController
   skip_before_action :verify_authenticity_token
   respond_to :json
 
+  include RequestLimits
+  include PublicUserJson
+  limit_requests to: 20, within: 5.minutes, only: :create, name: "registrations"
+
   protected
 
   def resource_name
@@ -15,7 +19,7 @@ class Api::V1::RegistrationsController < Devise::RegistrationsController
     if resource.persisted?
       render json: {
         status: { code: 200, message: 'Signed up successfully.' },
-        data: resource.as_json(except: [:jti, :password_digest])
+        data: public_user_json(resource)
       }
     else
       render json: {

@@ -1,0 +1,44 @@
+<% if @errors %>
+  <div class="panel" style="border-left: 4px solid #c00;">
+    <h3>Nothing was imported. Please fix <%= pluralize(@errors.size, "problem") %> and try again.</h3>
+    <div class="panel_contents">
+      <ul>
+        <% @errors.first(50).each do |error| %><li><%= error %></li><% end %>
+        <% if @errors.size > 50 %><li>...and <%= @errors.size - 50 %> more</li><% end %>
+      </ul>
+    </div>
+  </div>
+<% end %>
+
+<div class="panel">
+  <h3>Import</h3>
+  <div class="panel_contents">
+    <%= form_tag url_for(action: :import_excel), multipart: true do %>
+      <p>
+        1. <%= link_to "Download the blank template", url_for(action: :excel_template) %>
+        to add new items, or use <%= link_to "Export to Excel", url_for(action: :export_excel) %>
+        to edit existing ones.
+      </p>
+      <p>
+        <label for="file">2. Choose your Excel file (.xlsx or .csv, up to <%= ContentExcel::Import::MAX_ROWS %> rows)</label><br>
+        <%= file_field_tag :file, accept: ".xlsx,.csv", required: true %>
+      </p>
+      <p>
+        <label for="zip">3. Optional: a ZIP of your images (up to 50 MB). In the Excel "image" column, write each file's name, such as bridal1.jpg</label><br>
+        <%= file_field_tag :zip, accept: ".zip" %>
+      </p>
+      <%= submit_tag "Import", data: { disable_with: "Importing..." } %>
+    <% end %>
+  </div>
+</div>
+
+<div class="panel">
+  <h3>Columns</h3>
+  <div class="panel_contents">
+    <table class="index_table">
+      <% @columns.each do |column| %>
+        <tr><td><strong><%= column %></strong></td><td><%= ContentExcel::HELP[column] %></td></tr>
+      <% end %>
+    </table>
+  </div>
+</div>

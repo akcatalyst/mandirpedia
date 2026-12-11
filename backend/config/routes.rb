@@ -16,6 +16,18 @@ Rails.application.routes.draw do
                    registration: 'signup'
                  }
 
+      # Mehndi Design app. Guide: app/controllers/api/v1/mehndi/README.md
+      namespace :mehndi do
+        resources :categories, only: [:index]
+        resources :designs, only: [:index, :show]
+      end
+
+      # Prompt AI app. Guide: app/controllers/api/v1/prompt_ai/README.md
+      namespace :prompt_ai do
+        resources :categories, only: [:index]
+        resources :prompts, only: [:index, :show]
+      end
+
       # Panchang API proxy — GET /api/v1/panchang?city=Mumbai
       get 'panchang', to: 'panchang#index'
       # City list  — GET /api/v1/cities (cached 24h)
@@ -24,7 +36,7 @@ Rails.application.routes.draw do
       # Public Share Page tracking + rendering endpoints
       get  'share_pages/:token',                    to: 'share_pages#show'
       post 'share_pages/:token/visits',              to: 'visits#create'
-      get  'share_pages/:token/apps/:app_id/click',  to: 'clicks#redirect'
+      get  'share_pages/:token/apps/:app_slug/click',  to: 'clicks#redirect'
 
       namespace :careers do
         resources :jobs, only: [:index], param: :slug do

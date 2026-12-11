@@ -9,7 +9,7 @@ class Api::V1::VisitsController < Api::V1::BaseController
 
     tracking = RequestTracking.new(request)
 
-    visit = share_page.visits.create!(
+    share_page.visits.create!(
       visitor_id: params[:visitor_id].to_s.first(64),
       referrer: params[:referrer].presence || tracking.referrer,
       user_agent: request.user_agent.to_s.first(512),
@@ -26,6 +26,6 @@ class Api::V1::VisitsController < Api::V1::BaseController
       referral_code: params[:referral_code].presence || share_page.referral_code
     )
 
-    render json: { id: visit.id, status: "recorded" }, status: :created
+    render json: { status: "recorded" }, status: :created
   end
 end

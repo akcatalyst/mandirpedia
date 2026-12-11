@@ -28,9 +28,8 @@ class Api::V1::SharePagesController < Api::V1::BaseController
 
   def serialize_app(share_page, spa)
     app = spa.app
-    base_click_url = "/api/v1/share_pages/#{share_page.token}/apps/#{app.id}/click"
+    base_click_url = "/api/v1/share_pages/#{share_page.token}/apps/#{app.slug}/click"
     {
-      id: app.id, # used only to identify which app was clicked on THIS page; not a global secret
       slug: app.slug,
       name: spa.display_title,
       description: spa.display_description,

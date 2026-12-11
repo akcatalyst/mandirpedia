@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_09_29_000002) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_11_000004) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -263,6 +263,66 @@ ActiveRecord::Schema[8.0].define(version: 2026_09_29_000002) do
     t.index ["inquiry_id"], name: "index_inquiry_notes_on_inquiry_id"
   end
 
+  create_table "mehndi_categories", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "slug", null: false
+    t.boolean "active", default: true, null: false
+    t.integer "display_order", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["slug"], name: "index_mehndi_categories_on_slug", unique: true
+  end
+
+  create_table "mehndi_designs", force: :cascade do |t|
+    t.bigint "category_id"
+    t.string "title", null: false
+    t.text "description"
+    t.string "image_url"
+    t.jsonb "tags", default: [], null: false
+    t.boolean "published", default: false, null: false
+    t.boolean "featured", default: false, null: false
+    t.integer "display_order", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.uuid "uuid", default: -> { "gen_random_uuid()" }, null: false
+    t.string "image_provider"
+    t.string "image_file_id"
+    t.index ["category_id"], name: "index_mehndi_designs_on_category_id"
+    t.index ["published", "display_order"], name: "index_mehndi_designs_on_published_and_display_order"
+    t.index ["uuid"], name: "index_mehndi_designs_on_uuid", unique: true
+  end
+
+  create_table "prompt_ai_categories", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "slug", null: false
+    t.boolean "active", default: true, null: false
+    t.integer "display_order", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["slug"], name: "index_prompt_ai_categories_on_slug", unique: true
+  end
+
+  create_table "prompt_ai_prompts", force: :cascade do |t|
+    t.bigint "category_id"
+    t.string "title", null: false
+    t.text "description"
+    t.text "prompt", null: false
+    t.string "ai_tool"
+    t.string "image_url"
+    t.jsonb "tags", default: [], null: false
+    t.boolean "published", default: false, null: false
+    t.boolean "featured", default: false, null: false
+    t.integer "display_order", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.uuid "uuid", default: -> { "gen_random_uuid()" }, null: false
+    t.string "image_provider"
+    t.string "image_file_id"
+    t.index ["category_id"], name: "index_prompt_ai_prompts_on_category_id"
+    t.index ["published", "display_order"], name: "index_prompt_ai_prompts_on_published_and_display_order"
+    t.index ["uuid"], name: "index_prompt_ai_prompts_on_uuid", unique: true
+  end
+
   create_table "share_page_apps", force: :cascade do |t|
     t.bigint "share_page_id", null: false
     t.bigint "app_id", null: false
@@ -315,9 +375,11 @@ ActiveRecord::Schema[8.0].define(version: 2026_09_29_000002) do
     t.datetime "updated_at", null: false
     t.integer "role"
     t.string "jti"
+    t.uuid "uuid", default: -> { "gen_random_uuid()" }, null: false
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["jti"], name: "index_users_on_jti"
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
+    t.index ["uuid"], name: "index_users_on_uuid", unique: true
   end
 
   create_table "visits", force: :cascade do |t|
@@ -359,6 +421,8 @@ ActiveRecord::Schema[8.0].define(version: 2026_09_29_000002) do
   add_foreign_key "inquiries", "users", column: "assigned_to_id"
   add_foreign_key "inquiry_notes", "inquiries"
   add_foreign_key "inquiry_notes", "users", column: "admin_user_id"
+  add_foreign_key "mehndi_designs", "mehndi_categories", column: "category_id", on_delete: :nullify
+  add_foreign_key "prompt_ai_prompts", "prompt_ai_categories", column: "category_id", on_delete: :nullify
   add_foreign_key "share_page_apps", "apps", on_delete: :cascade
   add_foreign_key "share_page_apps", "share_pages", on_delete: :cascade
   add_foreign_key "share_pages", "campaigns"

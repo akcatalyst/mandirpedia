@@ -40,7 +40,6 @@ class Api::V1::Careers::JobsController < Api::V1::BaseController
 
   def serialize_job(job, detailed: false)
     data = {
-      id: job.id,
       title: job.title,
       slug: job.slug,
       department: job.department,

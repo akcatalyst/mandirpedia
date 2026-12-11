@@ -150,7 +150,7 @@ export default function CareersExplorer({ jobs }: { jobs: CareerJob[] }) {
         <div className="grid gap-5 lg:grid-cols-2">
           {visibleJobs.map((job) => (
             <article
-              key={job.id}
+              key={job.slug}
               className="flex min-h-72 flex-col border border-slate-200 bg-white p-6 shadow-sm transition hover:border-primary/40 hover:shadow-md"
             >
               <div className="mb-4 flex flex-wrap items-center gap-2 text-xs font-semibold">
