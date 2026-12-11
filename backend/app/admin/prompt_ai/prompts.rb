@@ -3,7 +3,7 @@ ActiveAdmin.register PromptAi::Prompt, as: "AI Prompt" do
   menu parent: "Prompt AI", label: "Prompts", priority: 1
   config.sort_order = "id_desc"
   extend ContentExcel::AdminPages
-  includes :category, image_attachment: :blob
+  includes :category
 
   permit_params :title, :category_id, :description, :image, :image_url, :tags_text,
                 :published, :featured, :display_order, :prompt, :ai_tool
@@ -20,16 +20,6 @@ ActiveAdmin.register PromptAi::Prompt, as: "AI Prompt" do
   filter :featured
   filter :created_at
 
-  member_action :image, method: :get do
-    if resource.image.attached?
-      send_data resource.image.download, type: resource.image.content_type, disposition: "inline"
-    else
-      head :not_found
-    end
-  rescue ActiveStorage::FileNotFoundError
-    head :not_found
-  end
-
   batch_action(:publish) do |ids|
     PromptAi::Prompt.where(id: ids).update_all(published: true, updated_at: Time.current)
     redirect_to collection_path, notice: "#{ids.size} published."
@@ -44,8 +34,7 @@ ActiveAdmin.register PromptAi::Prompt, as: "AI Prompt" do
     selectable_column
     id_column
     column("Image") do |item|
-      src = item.image.attached? ? "#{resource_path(item)}/image" : item.image_url
-      image_tag(src, height: 60, loading: "lazy", alt: "") if src.present?
+      image_tag(item.thumbnail_url, height: 60, loading: "lazy", alt: "") if item.image_url.present?
     end
     column :title
     column("Category") { |item| item.category&.name }
@@ -69,7 +58,7 @@ ActiveAdmin.register PromptAi::Prompt, as: "AI Prompt" do
     end
     f.inputs "Image" do
       f.input :image, as: :file, hint: "JPG, PNG or WebP, up to 5 MB. #{'Leave empty to keep the current image.' if f.object.persisted?}"
-      f.input :image_url, label: "Or image link", hint: "Used only when no image is uploaded"
+      f.input :image_url, label: "Or image link", hint: "Filled in for you when you upload an image"
     end
     f.inputs "Visibility" do
       f.input :published, hint: "Off = hidden from the app"
@@ -82,8 +71,7 @@ ActiveAdmin.register PromptAi::Prompt, as: "AI Prompt" do
   show title: :title do
     attributes_table do
       row("Image") do |item|
-        src = item.image.attached? ? "#{resource_path(item)}/image" : item.image_url
-        image_tag(src, style: "max-width: 320px;", alt: "") if src.present?
+        image_tag(item.image_url, style: "max-width: 320px;", alt: "") if item.image_url.present?
       end
       row :title
       row("Category") { |item| item.category&.name }

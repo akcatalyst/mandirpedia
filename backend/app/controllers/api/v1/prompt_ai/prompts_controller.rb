@@ -1,6 +1,5 @@
 # GET /api/v1/prompt_ai/prompts            ?category= &query= &featured= &page= &per_page=
 # GET /api/v1/prompt_ai/prompts/:uuid
-# GET /api/v1/prompt_ai/prompts/:uuid/image
 class Api::V1::PromptAi::PromptsController < Api::V1::BaseController
   include AppContentApi
 
@@ -10,10 +9,6 @@ class Api::V1::PromptAi::PromptsController < Api::V1::BaseController
 
   def show
     render json: { prompt: item_json(prompts.find_by!(uuid: params[:id].to_s)) }
-  end
-
-  def image
-    send_image(prompts.find_by!(uuid: params[:id].to_s))
   end
 
   private
@@ -29,7 +24,8 @@ class Api::V1::PromptAi::PromptsController < Api::V1::BaseController
       description: prompt.description,
       prompt: prompt.prompt,
       ai_tool: prompt.ai_tool,
-      image_url: image_url_for(prompt),
+      image_url: prompt.image_url,
+      thumbnail_url: prompt.thumbnail_url,
       category: category_json(prompt.category),
       tags: prompt.tags,
       featured: prompt.featured,

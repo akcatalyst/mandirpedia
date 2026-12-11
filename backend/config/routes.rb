@@ -19,17 +19,13 @@ Rails.application.routes.draw do
       # Mehndi Design app. Guide: app/controllers/api/v1/mehndi/README.md
       namespace :mehndi do
         resources :categories, only: [:index]
-        resources :designs, only: [:index, :show] do
-          get :image, on: :member
-        end
+        resources :designs, only: [:index, :show]
       end
 
       # Prompt AI app. Guide: app/controllers/api/v1/prompt_ai/README.md
       namespace :prompt_ai do
         resources :categories, only: [:index]
-        resources :prompts, only: [:index, :show] do
-          get :image, on: :member
-        end
+        resources :prompts, only: [:index, :show]
       end
 
       # Panchang API proxy — GET /api/v1/panchang?city=Mumbai

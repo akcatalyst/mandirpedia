@@ -30,7 +30,7 @@ class ContentExcel::Export
     case column
     when "id" then item.uuid
     when "category" then item.category&.name
-    when "image" then item.image.attached? ? nil : item.image_url
+    when "image" then item.image_url
     when "tags" then item.tags_text
     when "published", "featured" then item[column] ? "yes" : "no"
     else item[column].to_s

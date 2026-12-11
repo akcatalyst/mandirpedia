@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_11_000003) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_11_000004) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -285,6 +285,8 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_11_000003) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.uuid "uuid", default: -> { "gen_random_uuid()" }, null: false
+    t.string "image_provider"
+    t.string "image_file_id"
     t.index ["category_id"], name: "index_mehndi_designs_on_category_id"
     t.index ["published", "display_order"], name: "index_mehndi_designs_on_published_and_display_order"
     t.index ["uuid"], name: "index_mehndi_designs_on_uuid", unique: true
@@ -314,6 +316,8 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_11_000003) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.uuid "uuid", default: -> { "gen_random_uuid()" }, null: false
+    t.string "image_provider"
+    t.string "image_file_id"
     t.index ["category_id"], name: "index_prompt_ai_prompts_on_category_id"
     t.index ["published", "display_order"], name: "index_prompt_ai_prompts_on_published_and_display_order"
     t.index ["uuid"], name: "index_prompt_ai_prompts_on_uuid", unique: true

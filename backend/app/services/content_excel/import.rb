@@ -7,6 +7,7 @@ class ContentExcel::Import
   MAX_ROWS = 500
   MAX_FILE_SIZE = 5.megabytes
   MAX_ZIP_SIZE = 50.megabytes
+  UPLOAD_THREADS = 8
   YES = %w[yes y true 1].freeze
   NO = %w[no n false 0].freeze
 
@@ -24,6 +25,7 @@ class ContentExcel::Import
     @zip = zip
     @tempfiles = []
     @seen_ids = Set.new
+    @with_images = []
   end
 
   def call
@@ -43,12 +45,45 @@ class ContentExcel::Import
   def import(rows)
     @item_class.transaction do
       rows.each do |number, row|
-        import_row(row)
+        import_row(number, row)
       rescue RowError => e
         @result.errors << "Row #{number}: #{e.message}"
       end
+      upload_images if @result.success?
       raise ActiveRecord::Rollback unless @result.success?
     end
+  end
+
+  # Only runs once every row is fine. If one upload fails, the rollback also
+  # deletes the images already uploaded (see AppItem).
+  def upload_images
+    queue = Queue.new(@with_images)
+    queue.close
+    failed = false
+
+    uploads = Array.new(UPLOAD_THREADS) do
+      Thread.new do
+        results = []
+        until failed || (entry = queue.pop).nil?
+          begin
+            results << [*entry, entry.last.upload_image]
+          rescue ImageStorage::Error => e
+            failed = true
+            results << [*entry, e]
+          end
+        end
+        results
+      end
+    end.flat_map(&:value)
+
+    uploads.each do |number, item, outcome|
+      if outcome.is_a?(ImageStorage::Error)
+        @result.errors << "Row #{number}: the image couldn't be uploaded. #{outcome.message}"
+      else
+        item.use_stored_image(outcome)
+      end
+    end
+    uploads.each { |_, item, _| item.save! } if @result.success?
   end
 
   # --- Reading the file ---
@@ -124,7 +159,7 @@ class ContentExcel::Import
 
   # --- Saving one row ---
 
-  def import_row(row)
+  def import_row(number, row)
     item = find_or_build(row)
     adding = item.new_record?
 
@@ -137,7 +172,10 @@ class ContentExcel::Import
     reject_duplicate!(item) if adding
     set_image(item, row["image"]) if row["image"].present?
 
+    item.upload_image_later = true
     raise RowError, item.errors.full_messages.to_sentence unless item.save
+
+    @with_images << [number, item] if item.image
 
     adding ? @result.created += 1 : @result.updated += 1
   end
@@ -195,7 +233,6 @@ class ContentExcel::Import
       raise RowError, "Google Drive and Photos links don't work as images. Put the image in the ZIP instead."
     end
 
-    item.image = nil if item.image.attached? # an uploaded image would hide the link
     item.image_url = value
   end
 

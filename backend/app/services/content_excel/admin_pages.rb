@@ -29,7 +29,7 @@ module ContentExcel::AdminPages
       end
 
       collection_action :export_excel, method: :get do
-        items = resource_class.ordered.includes(:category).with_attached_image
+        items = resource_class.ordered.includes(:category)
         send_data ContentExcel::Export.new(resource_class, items).to_xlsx, type: XLSX,
                   filename: "#{resource_class.table_name}-#{Date.current}.xlsx"
       end

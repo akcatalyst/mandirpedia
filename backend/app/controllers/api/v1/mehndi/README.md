@@ -15,7 +15,6 @@ Android emulator:  http://10.0.2.2:3000/api/v1/mehndi
 | `GET /categories` | List categories |
 | `GET /designs` | List, search and filter designs |
 | `GET /designs/UUID` | One design |
-| `GET /designs/UUID/image` | The image file (use `image_url` instead of building this yourself) |
 
 ## 1. Categories
 
@@ -54,7 +53,8 @@ curl "$BASE/designs?category=bridal&page=1"
       "id": "3f2b8c1e-9d4a-4e6b-a1c7-5f0e8d2b9a64",
       "title": "Full hand bridal",
       "description": null,
-      "image_url": "https://mandirpedia.com/api/v1/mehndi/designs/3f2b8c1e-9d4a-4e6b-a1c7-5f0e8d2b9a64/image?v=a81f3c09de",
+      "image_url": "https://ik.imagekit.io/your_id/mehndi_designs/5c1e.jpg",
+      "thumbnail_url": "https://ik.imagekit.io/your_id/mehndi_designs/5c1e.jpg?tr=w-400",
       "category": { "name": "Bridal", "slug": "bridal" },
       "tags": ["bridal", "full hand"],
       "featured": true,
@@ -83,10 +83,10 @@ Returns `{ "design": { ... } }` with the same fields as above.
 
 ## 4. Show an image
 
-Put `image_url` straight into an image component. It changes whenever the image does, so the app can cache it.
+Use `thumbnail_url` (400 pixels wide) in lists and `image_url` when the image is opened. Thumbnails load faster and save your free ImageKit bandwidth.
 
 ```tsx
-<Image source={{ uri: design.image_url }} style={{ width: 160, height: 200 }} />
+<Image source={{ uri: design.thumbnail_url }} style={{ width: 160, height: 200 }} />
 ```
 
 ## 5. Errors
@@ -103,7 +103,7 @@ Too many requests gives status 429:
 { "error": { "code": "too_many_requests", "message": "Too many requests. Please try again in a few minutes." } }
 ```
 
-**Limits for each IP address, per minute:** 300 requests per type of list, and 1,500 images. Testing on your own computer through `localhost` isn't limited.
+**Limits for each IP address, per minute:** 300 requests per type of list. Testing on your own computer through `localhost` isn't limited.
 
 ## 6. Ready-made client
 
@@ -119,6 +119,7 @@ export type Design = {
   title: string;
   description: string | null;
   image_url: string;
+  thumbnail_url: string;
   category: { name: string; slug: string } | null;
   tags: string[];
   featured: boolean;
@@ -161,13 +162,13 @@ const { designs, has_more } = await getDesigns({ category: "bridal", page: 1 });
 
 **Adding many at once:** click **Import from Excel** on the list page. Download the template, fill it in, and upload it with a ZIP of your images. To edit many at once, use **Export to Excel**, change the file and import it again.
 
-Hiding a category also hides everything in it. Images are sent at the size you upload, so smaller files make the app faster.
+Hiding a category also hides everything in it.
 
 ## 8. Server setup
 
 - Run `bin/rails db:migrate` (the Docker start script does this for you).
-- Uploaded images are kept in the `mandirpedia_storage` volume, set in `config/deploy.yml`. **Back it up**, because the database backup doesn't include images.
-- If `image_url` shows the wrong domain, set `PUBLIC_API_URL`, for example `https://mandirpedia.com`.
+- **Images are stored on ImageKit, not on our server.** Set `IMAGEKIT_PRIVATE_KEY` to the private key from ImageKit (Developer options → API keys). It needs Media management "Read and write" permission. Without it, image links still work but uploads don't.
+- To use another provider later, follow the steps at the top of `app/services/image_storage.rb`.
 - Websites on other domains also need adding in `config/initializers/cors.rb`. Mobile apps don't.
 
 ## 9. Code map
@@ -178,4 +179,6 @@ Hiding a category also hides everything in it. Images are sent at the size you u
 | Models | `app/models/mehndi/` |
 | Admin pages | `app/admin/mehndi/` |
 | Tables | `mehndi_categories`, `mehndi_designs` |
+| Image storage | `app/services/image_storage.rb` |
+| Excel import | `app/services/content_excel/` |
 | Code shared with the other app | `app/models/concerns/app_item.rb`, `app/models/concerns/app_category.rb`, `app/controllers/concerns/app_content_api.rb` |

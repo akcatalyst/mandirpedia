@@ -51,6 +51,7 @@ env:
   secret:
     - SECRET_KEY_BASE
     - MANDIRPEDIA_DATABASE_PASSWORD
+    - IMAGEKIT_PRIVATE_KEY
 
 # Aliases are triggered with "bin/kamal <alias>". You can overwrite arguments on invocation:
 # "bin/kamal app logs -r job" will tail logs from the first server in the job section.
@@ -65,9 +66,8 @@ env:
 
 # Use a persistent storage volume.
 #
-# Uploaded images live here. Without it, every deploy would delete them.
-volumes:
-  - "mandirpedia_storage:/rails/storage"
+# volumes:
+#   - "app_storage:/app/storage"
 
 # Bridge fingerprinted assets, like JS and CSS, between versions to avoid
 # hitting 404 on in-flight requests. Combines all files from new and old
