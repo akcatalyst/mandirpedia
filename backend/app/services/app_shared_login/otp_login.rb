@@ -1,10 +1,10 @@
 # Passwordless login with a one-time code sent by email or WhatsApp.
 #
-#   OtpLogin.new(app_setting:, ip:).request_code(method: "email", identifier: "a@b.com")
-#   OtpLogin.new(app_setting:, ip:).verify(method: "email", identifier: "a@b.com", code: "123456")
+#   AppSharedLogin::OtpLogin.new(app_setting:, ip:).request_code(method: "email", identifier: "a@b.com")
+#   AppSharedLogin::OtpLogin.new(app_setting:, ip:).verify(method: "email", identifier: "a@b.com", code: "123456")
 #
-# Raises OtpLogin::Error with a machine-readable `code` and an HTTP `status`.
-class OtpLogin
+# Raises AppSharedLogin::OtpLogin::Error with a machine-readable `code` and an HTTP `status`.
+class AppSharedLogin::OtpLogin
   RESEND_COOLDOWN = 60.seconds
   MAX_PER_IDENTIFIER_PER_HOUR = 5
   MAX_PER_IP_PER_HOUR = 20
@@ -144,12 +144,12 @@ class OtpLogin
   end
 
   def deliver_whatsapp!(phone, code)
-    if Rails.env.development? && !AisensyClient.configured?
+    if Rails.env.development? && !AppSharedLogin::AisensyClient.configured?
       Rails.logger.info("[OtpLogin][dev] WhatsApp OTP for +#{phone} (#{@app.app_name}): #{code}")
       return
     end
     campaign = @app.aisensy_campaign_name.presence || ENV["AISENSY_CAMPAIGN_NAME"]
-    AisensyClient.new.send_otp(phone: phone, code: code, campaign_name: campaign)
+    AppSharedLogin::AisensyClient.new.send_otp(phone: phone, code: code, campaign_name: campaign)
   end
 
   def sign_in_user!(method, identifier)

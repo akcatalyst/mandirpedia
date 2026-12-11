@@ -16,13 +16,16 @@ Rails.application.routes.draw do
                    registration: 'signup'
                  }
 
-      # Shared OTP login for all apps (needs X-App-Key header)
-      scope :auth do
-        get  'options',     to: 'auth#options'
-        post 'otp/request', to: 'auth#request_otp'
-        post 'otp/verify',  to: 'auth#verify_otp'
+      # Login shared by all our apps. Guide: app/controllers/api/v1/app_shared_login/README.md
+      namespace :app_shared_login do
+        get    'options',     to: 'options#show'
+        post   'otp/request', to: 'otp#request_code'
+        post   'otp/verify',  to: 'otp#verify'
+        get    'me',          to: 'accounts#show'
+        patch  'me',          to: 'accounts#update'
+        delete 'me',          to: 'accounts#destroy'
+        delete 'logout',      to: 'accounts#logout'
       end
-      get 'me', to: 'auth#me'
 
       # Panchang API proxy — GET /api/v1/panchang?city=Mumbai
       get 'panchang', to: 'panchang#index'

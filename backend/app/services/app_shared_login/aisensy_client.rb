@@ -11,7 +11,7 @@ require "net/http"
 #
 # Open the campaign's "Test Campaign" script in AiSensy to check the payload
 # shape; set AISENSY_OTP_BUTTON=false if your template has no Copy Code button.
-class AisensyClient
+class AppSharedLogin::AisensyClient
   ENDPOINT = URI("https://backend.aisensy.com/campaign/t1/api/v2")
 
   class Error < StandardError; end
