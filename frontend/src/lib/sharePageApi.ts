@@ -16,7 +16,6 @@ function apiBase(): string {
 }
 
 export interface SharePageApp {
-  id: number;
   slug: string;
   name: string;
   description: string | null;

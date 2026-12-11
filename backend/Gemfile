@@ -78,3 +78,7 @@ gem "rqrcode", "~> 2.2"
 
 # Lightweight User-Agent parsing (device/browser/OS + basic bot detection)
 gem "browser", "~> 5.3"
+
+gem "roo", "~> 3.0"
+
+gem "caxlsx", "~> 4.4"

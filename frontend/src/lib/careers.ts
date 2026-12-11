@@ -1,5 +1,4 @@
 export interface CareerJob {
-  id: number
   title: string
   slug: string
   department: string

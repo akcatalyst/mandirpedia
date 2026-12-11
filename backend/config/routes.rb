@@ -16,10 +16,18 @@ Rails.application.routes.draw do
                    registration: 'signup'
                  }
 
-      # Mehndi designs, AI prompts. Guide: app/controllers/api/v1/app_content/README.md
-      scope 'app_content/:app_name', module: :app_content, as: :app_content do
+      # Mehndi Design app. Guide: app/controllers/api/v1/mehndi/README.md
+      namespace :mehndi do
         resources :categories, only: [:index]
-        resources :items, only: [:index, :show] do
+        resources :designs, only: [:index, :show] do
+          get :image, on: :member
+        end
+      end
+
+      # Prompt AI app. Guide: app/controllers/api/v1/prompt_ai/README.md
+      namespace :prompt_ai do
+        resources :categories, only: [:index]
+        resources :prompts, only: [:index, :show] do
           get :image, on: :member
         end
       end
@@ -32,7 +40,7 @@ Rails.application.routes.draw do
       # Public Share Page tracking + rendering endpoints
       get  'share_pages/:token',                    to: 'share_pages#show'
       post 'share_pages/:token/visits',              to: 'visits#create'
-      get  'share_pages/:token/apps/:app_id/click',  to: 'clicks#redirect'
+      get  'share_pages/:token/apps/:app_slug/click',  to: 'clicks#redirect'
 
       namespace :careers do
         resources :jobs, only: [:index], param: :slug do

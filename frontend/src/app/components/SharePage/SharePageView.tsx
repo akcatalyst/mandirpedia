@@ -106,7 +106,7 @@ export default function SharePageView({ page }: { page: SharePageData }) {
                * so they capture their own click independently.
                */
               <a
-                key={app.id}
+                key={app.slug}
                 href={primaryHref(app)}
                 aria-label={app.name}
                 className="group relative rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-slate-900 shadow-sm hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-shadow duration-300 flex flex-col overflow-hidden"

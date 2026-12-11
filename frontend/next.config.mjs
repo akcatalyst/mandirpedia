@@ -10,6 +10,11 @@ const nextConfig = {
     unoptimized: true,
   },
   output: "standalone",
+  experimental: {
+    // Admin Excel/ZIP imports pass through here. Larger bodies are cut off silently.
+    proxyClientMaxBodySize: '60mb',
+    proxyTimeout: 120_000,
+  },
   async rewrites() {
     return [
       {
