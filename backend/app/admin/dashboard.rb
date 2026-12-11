@@ -36,30 +36,6 @@ ActiveAdmin.register_page "Dashboard" do
 
     columns do
       column do
-        panel "Users by App" do
-          today = Time.current.beginning_of_day
-          users = AppUser.group(:app_name).count
-          new_this_week = AppUser.where("created_at > ?", 7.days.ago).group(:app_name).count
-          active_today = AppUser.where("last_sign_in_at > ?", today).group(:app_name).count
-          otps_today = LoginOtp.where("created_at > ?", today).group(:app_name, :channel).count
-
-          table_for AppAuthSetting.order(:app_name) do
-            column("App") { |s| link_to s.display_name, admin_app_users_path(q: { app_name_eq: AppSource::APPS[s.app_name.to_sym] }) }
-            column("Users") { |s| users[s.app_name] || 0 }
-            column("New (7 days)") { |s| new_this_week[s.app_name] || 0 }
-            column("Logged in today") { |s| active_today[s.app_name] || 0 }
-            column("Email OTPs today") { |s| otps_today[[s.app_name, "email"]] || 0 }
-            column("WhatsApp OTPs today") { |s| otps_today[[s.app_name, "whatsapp"]] || 0 }
-            column("Login options") { |s| s.login_methods.map(&:titleize).join(" + ").presence || "None" }
-          end
-          para "Brevo free plan: 300 emails/day across all apps. Sent today: #{LoginOtp.channel_email.where('created_at > ?', today).count}",
-               style: "font-size: 12px; color: #666;"
-        end
-      end
-    end
-
-    columns do
-      column do
         panel "Apps: Displayed vs Clicked" do
           shown_counts = SharePageApp.visible.group(:app_id).count
           click_counts = Click.human.group(:app_id).count
