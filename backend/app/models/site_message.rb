@@ -1,8 +1,11 @@
-# A message from a website contact form, e.g. "add my shop" on paraspur.com.
+# A message from a website contact form (e.g. "add my shop" on paraspur.com)
+# or from the feedback screen of one of our apps.
 # Saved here (admin → Site Messages) and emailed to SiteMessageMailer::INBOX.
 class SiteMessage < ApplicationRecord
-  CATEGORIES = ["Business Listing", "Directory Update", "News Tip", "Village Data", "General Inquiry"].freeze
-  SITES = %w[paraspur.com].freeze
+  CATEGORIES = ["Business Listing", "Directory Update", "News Tip", "Village Data", "General Inquiry",
+                "App Feedback", "Bug Report"].freeze
+  # The website, or the app a message came from (in-app "Contact us" / feedback).
+  SITES = %w[paraspur.com hanuman-chalisa mandirpedia trending-ai-prompts mehndi-design indian-space-hub].freeze
 
   enum :status, { unread: 0, replied: 1, done: 2, spam: 3 }
 

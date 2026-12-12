@@ -1,6 +1,7 @@
 require "digest"
 
-# POST /api/v1/site_messages — contact form of paraspur.com (no login).
+# POST /api/v1/site_messages — contact form of paraspur.com and feedback
+# screens of our apps (no login). Apps send site: "<app key>", see SiteMessage::SITES.
 # Saves the message, then emails it. If email fails, the message is still saved.
 class Api::V1::SiteMessagesController < Api::V1::BaseController
   include RequestLimits
