@@ -10,7 +10,8 @@ class Api::V1::PromosController < Api::V1::BaseController
   include RequestLimits
 
   MAX_EVENTS = 50
-  REFRESH_SECONDS = 3600
+  # How long apps keep the list. Short, so edits, switch-offs and deletes in Admin reach phones quickly.
+  REFRESH_SECONDS = 600
 
   limit_requests to: 120, within: 1.minute, name: "promos-list", only: :index
   limit_requests to: 60, within: 1.minute, name: "promos-events", only: :events
@@ -105,14 +106,23 @@ class Api::V1::PromosController < Api::V1::BaseController
     }
   end
 
-  # Backup for the phone's own rules: never hand out more than max_per_day / max_total.
+  # Backup for the phone's own rules, from what this device sent us: daily and total
+  # limits, minutes between showings, and the hide-after-close / hide-after-tap times.
   def drop_capped(banners)
     ids = banners.map(&:id)
-    views = PromoEvent.view.where(promo_banner_id: ids, device_hash: device_hash)
-    today = views.where(created_at: Time.current.beginning_of_day..).group(:promo_banner_id).count
-    ever = banners.any?(&:max_total) ? views.group(:promo_banner_id).count : {}
+    mine = PromoEvent.where(promo_banner_id: ids, device_hash: device_hash)
+    today = mine.view.where(created_at: Time.current.beginning_of_day..).group(:promo_banner_id).count
+    ever = banners.any?(&:max_total) ? mine.view.group(:promo_banner_id).count : {}
+    last = mine.where(kind: %i[view click close]).group(:promo_banner_id, :kind).maximum(:created_at)
+    now = Time.current
+    recent = ->(b, kind, seconds) { (at = last[[b.id, kind]]) && seconds.positive? && at > now - seconds }
+
     banners.reject do |b|
-      (b.max_per_day.positive? && today.fetch(b.id, 0) >= b.max_per_day) || (b.max_total && ever.fetch(b.id, 0) >= b.max_total)
+      (b.max_per_day.positive? && today.fetch(b.id, 0) >= b.max_per_day) ||
+        (b.max_total && ever.fetch(b.id, 0) >= b.max_total) ||
+        recent.(b, "view", b.min_gap_minutes.minutes) ||
+        recent.(b, "close", b.hide_after_close_hours.hours) ||
+        recent.(b, "click", b.hide_after_click_hours.hours)
     end
   end
 
@@ -123,7 +133,7 @@ class Api::V1::PromosController < Api::V1::BaseController
       placements: b.placements,
       priority: b.priority,
       ends_at: b.ends_at&.iso8601,
-      media: { type: b.media_type, url: b.media_url, poster_url: b.poster_url },
+      media: { type: b.media_type, url: b.versioned(b.media_url), poster_url: b.versioned(b.poster_url) },
       title: b.text(:title, lang),
       body: b.text(:body, lang),
       cta: b.text(:cta, lang) || (lang == "hi" ? "इंस्टॉल करें" : "Install"),

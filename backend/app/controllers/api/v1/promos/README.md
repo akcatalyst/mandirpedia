@@ -84,7 +84,7 @@ X-App-Key: <client key from Admin → App Login Settings>
       }
     }
   ],
-  "refresh_after_seconds": 3600
+  "refresh_after_seconds": 600
 }
 ```
 

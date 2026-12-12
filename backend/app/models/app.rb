@@ -1,7 +1,12 @@
 class App < ApplicationRecord
   has_many :share_page_apps, dependent: :destroy
   has_many :share_pages, through: :share_page_apps
-  has_many :clicks, dependent: :nullify
+  # clicks.app_id can't be empty (and the database already deletes them with
+  # the app), so they go with it; nullify made every app delete fail.
+  has_many :clicks, dependent: :delete_all
+  # A banner for an app that no longer exists can't send anyone anywhere.
+  # destroy (not delete_all) so their uploaded files are removed too.
+  has_many :promo_banners, dependent: :destroy
 
   before_validation :generate_slug, on: :create
 

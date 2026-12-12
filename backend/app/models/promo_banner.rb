@@ -127,6 +127,12 @@ class PromoBanner < ApplicationRecord
     end
   end
 
+  # The URL with ?v=<last edit>, so phones never show a cached old picture after
+  # the banner is changed in Admin (even when a new file has the same link).
+  def versioned(url)
+    url.present? ? add_query(url, "v" => updated_at.to_i.to_s) : url
+  end
+
   private
 
   def add_query(url, params)
