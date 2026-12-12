@@ -1,5 +1,7 @@
 # Using the backend in the Mehndi Design and Prompt AI apps
 
+> **Update (December 2026):** share links now point to each item's own web page, and there is a feedback API. See [APP_UPDATES_DEC_2026.md](APP_UPDATES_DEC_2026.md).
+
 A step-by-step guide to showing Mehndi designs and AI prompts in a mobile app (Expo / React Native with TypeScript), with optional login.
 
 Full details of each API:
@@ -399,6 +401,7 @@ export function DesignListScreen({ navigation }: any) {
 ```tsx
 import { useEffect, useState } from "react";
 import { ScrollView, Share, Text, Pressable } from "react-native";
+import { designUrl } from "@/lib/webLinks"; // see APP_UPDATES_DEC_2026.md
 import { Image } from "expo-image";
 import { getDesign, Design } from "../api/mehndi";
 
@@ -418,7 +421,7 @@ export function DesignScreen({ route }: any) {
         style={{ width: "100%", aspectRatio: 0.8 }} contentFit="contain" cachePolicy="memory-disk" />
       <Text style={{ fontSize: 22, fontWeight: "600", margin: 16 }}>{design.title}</Text>
       {design.description ? <Text style={{ marginHorizontal: 16 }}>{design.description}</Text> : null}
-      <Pressable style={{ margin: 16 }} onPress={() => Share.share({ message: `${design.title}\n${design.image_url}` })}>
+      <Pressable style={{ margin: 16 }} onPress={() => Share.share({ message: `${design.title}\n${designUrl(design)}` })}>
         <Text style={{ color: "#7a3014", fontWeight: "600" }}>Share</Text>
       </Pressable>
     </ScrollView>
