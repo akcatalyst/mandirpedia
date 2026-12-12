@@ -11,4 +11,14 @@ Rails.application.config.middleware.insert_before 0, Rack::Cors do
       expose: ["Authorization"],
       methods: [:get, :post, :put, :patch, :delete, :options, :head]
   end
+
+  # Websites that show Mehndi designs and AI prompts (e.g. paraspur.com/mehndi/design/).
+  # Read-only and only these public APIs. Mobile apps don't need CORS.
+  content_sites = %w[https://paraspur.com https://www.paraspur.com]
+  content_sites += %w[http://localhost:5173 http://localhost:4173] if Rails.env.development?
+  allow do
+    origins(*content_sites)
+    resource "/api/v1/mehndi/*", headers: :any, methods: [:get, :head, :options]
+    resource "/api/v1/prompt_ai/*", headers: :any, methods: [:get, :head, :options]
+  end
 end
