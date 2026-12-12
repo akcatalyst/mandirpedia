@@ -90,6 +90,30 @@ ActiveAdmin.register_page "Dashboard" do
       end
     end
 
+    # Top content in the Mehndi and Prompt AI apps, from what the apps send.
+    columns do
+      [[Mehndi::Design, "Mehndi Design", "Saves", :admin_mehndi_design_path],
+       [PromptAi::Prompt, "Prompt AI", "Copies", :admin_ai_prompt_path]].each do |klass, label, use, path|
+        column do
+          klass.refresh_trending_if_stale!
+          panel "#{label}: trending this week" do
+            top = klass.where("trending_score > 0").reorder(trending_score: :desc).limit(10)
+            if top.empty?
+              para "Nothing yet. Counts appear once the app sends them."
+            else
+              table_for top do
+                column("Title") { |item| link_to item.title.truncate(40), send(path, item) }
+                column("Views") { |item| number_with_delimiter(item.views_count) }
+                column(use) { |item| number_with_delimiter(item.uses_count) }
+                column("Shares") { |item| number_with_delimiter(item.shares_count) }
+                column("Likes") { |item| number_with_delimiter(item.likes_count) }
+              end
+            end
+          end
+        end
+      end
+    end
+
     columns do
       column do
         panel "Careers & Recruitment" do

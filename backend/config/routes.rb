@@ -18,14 +18,32 @@ Rails.application.routes.draw do
 
       # Mehndi Design app. Guide: app/controllers/api/v1/mehndi/README.md
       namespace :mehndi do
-        resources :categories, only: [:index]
-        resources :designs, only: [:index, :show]
+        resources :categories, only: [:index] do
+          member { post :events, action: :category_event }
+        end
+        resources :designs, only: [:index, :show] do
+          member do
+            post :like
+            delete :like, action: :unlike
+            post :events, action: :item_event
+          end
+        end
+        post "events", to: "designs#events"
       end
 
       # Prompt AI app. Guide: app/controllers/api/v1/prompt_ai/README.md
       namespace :prompt_ai do
-        resources :categories, only: [:index]
-        resources :prompts, only: [:index, :show]
+        resources :categories, only: [:index] do
+          member { post :events, action: :category_event }
+        end
+        resources :prompts, only: [:index, :show] do
+          member do
+            post :like
+            delete :like, action: :unlike
+            post :events, action: :item_event
+          end
+        end
+        post "events", to: "prompts#events"
       end
 
       # Login shared by all our apps. Guide: app/controllers/api/v1/app_shared_login/README.md

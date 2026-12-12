@@ -23,7 +23,9 @@ module AppContentApi
     total = scope.count
     page = params[:page].to_s.to_i.clamp(1, MAX_PAGE)
     per_page = params[:per_page].present? ? params[:per_page].to_s.to_i.clamp(1, MAX_PER_PAGE) : DEFAULT_PER_PAGE
-    records = scope.ordered.includes(:category).offset((page - 1) * per_page).limit(per_page)
+    scope = scope.ordered if scope.order_values.empty?
+    records = scope.includes(:category).offset((page - 1) * per_page).limit(per_page).to_a
+    load_likes(records) if respond_to?(:load_likes, true)
 
     render json: {
       key => records.map { |record| item_json(record) },

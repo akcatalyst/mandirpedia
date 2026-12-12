@@ -1,6 +1,8 @@
 # Using the backend in the Mehndi Design and Prompt AI apps
 
 > **Update (December 2026):** share links now point to each item's own web page, and there is a feedback API. See [APP_UPDATES_DEC_2026.md](APP_UPDATES_DEC_2026.md).
+>
+> **New: Popular, Trending, Latest, counts and likes** for both apps. See [POPULARITY_API.md](POPULARITY_API.md) and the ready-made clients in the two README guides below.
 
 A step-by-step guide to showing Mehndi designs and AI prompts in a mobile app (Expo / React Native with TypeScript), with optional login.
 
@@ -8,6 +10,7 @@ Full details of each API:
 
 - Mehndi Design: `backend/app/controllers/api/v1/mehndi/README.md`
 - Prompt AI: `backend/app/controllers/api/v1/prompt_ai/README.md`
+- Popular / Trending / Latest, counts, likes and events (both apps): `docs/apps/POPULARITY_API.md`
 - Login (email or WhatsApp code): `backend/app/controllers/api/v1/app_shared_login/README.md`
 
 ---
@@ -20,17 +23,25 @@ Base address: `https://mandirpedia.com/api/v1` (`https://akcatalyst.com/api/v1` 
 
 | API | What it returns | Login needed |
 |---|---|---|
-| `GET /mehndi/categories` | Categories with design counts | No |
+| `GET /mehndi/categories` | Categories with design counts, group, icon and trending badge; `?sort=popular` / `trending` | No |
 | `GET /mehndi/designs` | Designs, 20 at a time (filter, search, pages) | No |
 | `GET /mehndi/designs/{id}` | One design | No |
+| `POST /mehndi/events` | Views, saves, shares and category opens, several at once | `X-App-Key` |
+| `POST /mehndi/designs/{id}/events` | One view, save or share | `X-App-Key` |
+| `POST /mehndi/categories/{slug}/events` | One category open | `X-App-Key` |
+| `POST` / `DELETE /mehndi/designs/{id}/like` | Like / remove the like | `X-App-Key` |
 
 ### Prompt AI app
 
 | API | What it returns | Login needed |
 |---|---|---|
-| `GET /prompt_ai/categories` | Categories with prompt counts | No |
+| `GET /prompt_ai/categories` | Categories with prompt counts, group, icon and trending badge; `?sort=popular` / `trending` | No |
 | `GET /prompt_ai/prompts` | Prompts, 20 at a time (filter, search, pages) | No |
 | `GET /prompt_ai/prompts/{id}` | One prompt | No |
+| `POST /prompt_ai/events` | Views, copies, shares and category opens, several at once | `X-App-Key` |
+| `POST /prompt_ai/prompts/{id}/events` | One view, copy or share | `X-App-Key` |
+| `POST /prompt_ai/categories/{slug}/events` | One category open | `X-App-Key` |
+| `POST` / `DELETE /prompt_ai/prompts/{id}/like` | Like / remove the like | `X-App-Key` |
 
 ### Login (both apps, optional)
 
@@ -42,7 +53,7 @@ Base address: `https://mandirpedia.com/api/v1` (`https://akcatalyst.com/api/v1` 
 | `GET / PATCH / DELETE /app_shared_login/me` | Profile, change name, delete account |
 | `DELETE /app_shared_login/logout` | Log out on all devices |
 
-Every login API needs the header `X-App-Key`. Each app has its own key: **Admin → App Login Settings**. The key isn't secret; it only says which app is calling.
+Every login API, and the events and likes APIs, need the header `X-App-Key`. Each app has its own key: **Admin → App Login Settings**. The key isn't secret; it only says which app is calling.
 
 ### List filters
 
@@ -53,6 +64,9 @@ Every login API needs the header `X-App-Key`. Each app has its own key: **Admin 
 | `featured` | `?featured=true` | Featured items only |
 | `page` | `?page=2` | Page number, starts at 1 |
 | `per_page` | `?per_page=30` | Items per page, 1 to 50 (default 20) |
+| `sort` | `?sort=trending` | `default` (admin's order), `latest`, `popular` or `trending` |
+| `liked` | `?liked=true&device_id=…` | Only the items this phone liked |
+| `device_id` | `?device_id=8f0c…` | This phone's random id: fills in `liked` |
 
 They can be combined: `/mehndi/designs?category=bridal&featured=true&page=1`.
 
@@ -65,6 +79,8 @@ Limits count requests **per IP address**. Many phones on the same mobile network
 | API | Limit per IP address |
 |---|---|
 | Each Mehndi and Prompt AI API (categories, list, one item) | 300 a minute |
+| Mehndi / Prompt AI events | 60 requests a minute (up to 50 events each) |
+| Mehndi / Prompt AI likes | 60 a minute |
 | Each login API | 120 a minute |
 | `POST /app_shared_login/otp/verify` | 30 in 10 minutes |
 | `POST /app_shared_login/otp/request` | 5 an hour per email or phone, 20 an hour per IP, one resend per 60 seconds |
@@ -96,7 +112,9 @@ Over the limit, the API answers with status **429**, a `Retry-After` header (sec
   "category": { "name": "Bridal", "slug": "bridal" },
   "tags": ["bridal", "full hand", "wedding"],
   "featured": true,
-  "created_at": "2026-12-12T10:30:00.000Z"
+  "created_at": "2026-12-12T10:30:00.000Z",
+  "stats": { "views": 1520, "saves": 230, "shares": 41, "likes": 310 },
+  "liked": false
 }
 ```
 
@@ -111,6 +129,7 @@ A prompt has the same fields plus:
 
 - `id` is text (a UUID), not a number.
 - `description`, `category` and `ai_tool` can be `null`.
+- `stats` has `saves` in Mehndi and `copies` in Prompt AI. `liked` is filled in only when you send `device_id`. See [POPULARITY_API.md](POPULARITY_API.md).
 - A list response also has `page`, `per_page`, `total` and `has_more`.
 - Only **published** items in **active** categories appear. Everything else answers 404.
 

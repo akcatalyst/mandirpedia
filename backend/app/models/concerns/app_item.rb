@@ -7,6 +7,8 @@ module AppItem
   IMAGE_TYPES = %w[image/jpeg image/png image/webp].freeze
   MAX_IMAGE_SIZE = 5.megabytes
 
+  include AppItemPopularity
+
   included do
     normalizes :image_url, with: ->(url) { url.strip.presence }
 
@@ -40,7 +42,9 @@ module AppItem
       where(sql.join(" OR "), q: query)
     end
 
-    def ransackable_attributes(auth_object = nil) = %w[id title category_id published featured created_at]
+    def ransackable_attributes(auth_object = nil)
+      %w[id title category_id published featured created_at views_count uses_count shares_count likes_count trending_score]
+    end
 
     def ransackable_associations(auth_object = nil) = []
   end

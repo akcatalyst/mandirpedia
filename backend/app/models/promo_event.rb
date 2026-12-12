@@ -9,9 +9,7 @@ class PromoEvent < ApplicationRecord
   validates :device_hash, presence: true
 
   # The app's random install id, hashed so the table never holds the raw id.
-  def self.hash_device(device_id)
-    Digest::SHA256.hexdigest("#{device_id}|#{Rails.application.secret_key_base}")[0, 32]
-  end
+  def self.hash_device(device_id) = DeviceHash.call(device_id)
 
   # { banner_id => { "view" => n, "click" => n, ... } } for the admin list.
   def self.totals_by_banner(banner_ids, since:)

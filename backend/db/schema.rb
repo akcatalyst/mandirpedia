@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_12_000002) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_13_000002) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -251,6 +251,31 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_12_000002) do
     t.index ["visitor_id"], name: "index_clicks_on_visitor_id"
   end
 
+  create_table "content_events", force: :cascade do |t|
+    t.string "item_type", null: false
+    t.bigint "item_id", null: false
+    t.integer "kind", null: false
+    t.date "day", null: false
+    t.string "device_hash", null: false
+    t.integer "host_app"
+    t.integer "platform", default: 0, null: false
+    t.string "app_version"
+    t.datetime "created_at", null: false
+    t.index ["item_type", "created_at"], name: "index_content_events_on_item_type_and_created_at"
+    t.index ["item_type", "item_id", "kind", "device_hash", "day"], name: "index_content_events_once_a_day", unique: true
+  end
+
+  create_table "content_likes", force: :cascade do |t|
+    t.string "item_type", null: false
+    t.bigint "item_id", null: false
+    t.string "device_hash", null: false
+    t.integer "host_app"
+    t.datetime "created_at", null: false
+    t.index ["item_type", "created_at"], name: "index_content_likes_on_item_type_and_created_at"
+    t.index ["item_type", "device_hash"], name: "index_content_likes_on_item_type_and_device_hash"
+    t.index ["item_type", "item_id", "device_hash"], name: "index_content_likes_one_per_device", unique: true
+  end
+
   create_table "inquiries", force: :cascade do |t|
     t.string "reference_number", null: false
     t.string "full_name", null: false
@@ -315,6 +340,12 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_12_000002) do
     t.integer "display_order", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "group"
+    t.string "icon_url"
+    t.string "icon_file_id"
+    t.string "icon_provider"
+    t.integer "opens_count", default: 0, null: false
+    t.float "trending_score", default: 0.0, null: false
     t.index ["slug"], name: "index_mehndi_categories_on_slug", unique: true
   end
 
@@ -332,8 +363,14 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_12_000002) do
     t.uuid "uuid", default: -> { "gen_random_uuid()" }, null: false
     t.string "image_provider"
     t.string "image_file_id"
+    t.integer "views_count", default: 0, null: false
+    t.integer "uses_count", default: 0, null: false
+    t.integer "shares_count", default: 0, null: false
+    t.integer "likes_count", default: 0, null: false
+    t.float "trending_score", default: 0.0, null: false
     t.index ["category_id"], name: "index_mehndi_designs_on_category_id"
     t.index ["published", "display_order"], name: "index_mehndi_designs_on_published_and_display_order"
+    t.index ["trending_score"], name: "index_mehndi_designs_on_trending_score"
     t.index ["uuid"], name: "index_mehndi_designs_on_uuid", unique: true
   end
 
@@ -393,6 +430,12 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_12_000002) do
     t.integer "display_order", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "group"
+    t.string "icon_url"
+    t.string "icon_file_id"
+    t.string "icon_provider"
+    t.integer "opens_count", default: 0, null: false
+    t.float "trending_score", default: 0.0, null: false
     t.index ["slug"], name: "index_prompt_ai_categories_on_slug", unique: true
   end
 
@@ -412,8 +455,14 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_12_000002) do
     t.uuid "uuid", default: -> { "gen_random_uuid()" }, null: false
     t.string "image_provider"
     t.string "image_file_id"
+    t.integer "views_count", default: 0, null: false
+    t.integer "uses_count", default: 0, null: false
+    t.integer "shares_count", default: 0, null: false
+    t.integer "likes_count", default: 0, null: false
+    t.float "trending_score", default: 0.0, null: false
     t.index ["category_id"], name: "index_prompt_ai_prompts_on_category_id"
     t.index ["published", "display_order"], name: "index_prompt_ai_prompts_on_published_and_display_order"
+    t.index ["trending_score"], name: "index_prompt_ai_prompts_on_trending_score"
     t.index ["uuid"], name: "index_prompt_ai_prompts_on_uuid", unique: true
   end
 

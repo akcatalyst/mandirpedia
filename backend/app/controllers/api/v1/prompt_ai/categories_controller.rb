@@ -1,14 +1,17 @@
-# GET /api/v1/prompt_ai/categories
+# GET  /api/v1/prompt_ai/categories              ?sort=default|popular|trending
+# POST /api/v1/prompt_ai/categories/:slug/events  { type: "open" }   (X-App-Key)
+# Guide: docs/apps/POPULARITY_API.md
 class Api::V1::PromptAi::CategoriesController < Api::V1::BaseController
   include AppContentApi
+  include AppContentStats
 
   def index
-    counts = ::PromptAi::Prompt.visible.group(:category_id).count
-
-    render json: {
-      categories: ::PromptAi::Category.active.ordered.map do |c|
-        { name: c.name, slug: c.slug, prompts_count: counts[c.id] || 0 }
-      end
-    }
+    render_categories(:prompts_count)
   end
+
+  private
+
+  def item_class = ::PromptAi::Prompt
+
+  def use_name = "copy"
 end

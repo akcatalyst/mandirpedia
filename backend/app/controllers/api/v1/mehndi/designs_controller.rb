@@ -1,14 +1,20 @@
-# GET /api/v1/mehndi/designs            ?category= &query= &featured= &page= &per_page=
-# GET /api/v1/mehndi/designs/:uuid
+# GET    /api/v1/mehndi/designs             ?category= &query= &featured= &sort= &liked= &device_id= &page= &per_page=
+# GET    /api/v1/mehndi/designs/:uuid       ?device_id=
+# POST   /api/v1/mehndi/events              views, saves, shares   (X-App-Key)
+# POST   /api/v1/mehndi/designs/:uuid/like                         (X-App-Key)
+# DELETE /api/v1/mehndi/designs/:uuid/like                         (X-App-Key)
 class Api::V1::Mehndi::DesignsController < Api::V1::BaseController
   include AppContentApi
+  include AppContentStats
 
   def index
-    render_page(:designs, filter(designs))
+    render_page(:designs, with_stats_filters(filter(designs)))
   end
 
   def show
-    render json: { design: item_json(designs.find_by!(uuid: params[:id].to_s)) }
+    design = designs.find_by!(uuid: params[:id].to_s)
+    load_likes([design])
+    render json: { design: item_json(design) }
   end
 
   private
@@ -16,6 +22,10 @@ class Api::V1::Mehndi::DesignsController < Api::V1::BaseController
   def designs
     ::Mehndi::Design.visible
   end
+
+  def item_class = ::Mehndi::Design
+
+  def use_name = "save"
 
   def item_json(design)
     {
@@ -27,7 +37,8 @@ class Api::V1::Mehndi::DesignsController < Api::V1::BaseController
       category: category_json(design.category),
       tags: design.tags,
       featured: design.featured,
-      created_at: design.created_at
+      created_at: design.created_at,
+      **stats_json(design)
     }
   end
 end

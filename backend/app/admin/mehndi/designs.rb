@@ -40,6 +40,11 @@ ActiveAdmin.register Mehndi::Design, as: "Mehndi Design" do
     column :published
     column :featured
     column :display_order
+    column("Views", sortable: :views_count) { |item| number_with_delimiter(item.views_count) }
+    column("Saves", sortable: :uses_count) { |item| number_with_delimiter(item.uses_count) }
+    column("Shares", sortable: :shares_count) { |item| number_with_delimiter(item.shares_count) }
+    column("Likes", sortable: :likes_count) { |item| number_with_delimiter(item.likes_count) }
+    column("Trending", sortable: :trending_score) { |item| item.trending_score.round(1) }
     column :created_at
     actions
   end
@@ -78,6 +83,36 @@ ActiveAdmin.register Mehndi::Design, as: "Mehndi Design" do
       row :display_order
       row :created_at
       row :updated_at
+    end
+
+    # Counts sent by the app. Guide: README.md next to the API.
+    panel "Popularity" do
+      table_for [
+        ["Views", resource.views_count], ["Saves", resource.uses_count], ["Shares", resource.shares_count],
+        ["Likes", resource.likes_count], ["Popularity score", resource.popular_score],
+        ["Trending score (last 7 days)", resource.trending_score.round(1)]
+      ] do
+        column("") { |row| row[0] }
+        column("") { |row| row[1].is_a?(Integer) ? number_with_delimiter(row[1]) : row[1] }
+      end
+    end
+
+    panel "Last 30 days" do
+      since = 30.days.ago.to_date
+      daily = resource.content_events.where(day: since..).group(:day, :kind).count
+      likes = resource.content_likes.where(created_at: since.beginning_of_day..).group("DATE(created_at)").count
+      days = (daily.keys.map(&:first) + likes.keys).uniq.sort.reverse
+      if days.empty?
+        para "Nothing yet. Counts appear once the app sends them."
+      else
+        table_for days do
+          column("Day") { |d| d.strftime("%d %b %Y") }
+          column("Views") { |d| daily.fetch([d, "view"], 0) }
+          column("Saves") { |d| daily.fetch([d, "use"], 0) }
+          column("Shares") { |d| daily.fetch([d, "share"], 0) }
+          column("New likes") { |d| likes.fetch(d, 0) }
+        end
+      end
     end
   end
 end
