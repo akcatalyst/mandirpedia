@@ -10,6 +10,7 @@ Read this together with [MOBILE_APP_INTEGRATION.md](MOBILE_APP_INTEGRATION.md), 
 | 3 | Website links can open in the app (Android App Links) | Optional |
 | 4 | paraspur.com shows a "Get the app" bar on Android | No: just read the numbers in Play Console |
 | 5 | Email sending is off in production | **Do this before relying on email login** |
+| 6 | Promo banners: apps promoting each other | When ready: see [the promo banner guide](../../backend/app/controllers/api/v1/promos/README.md) |
 
 Base URL for everything below: `https://mandirpedia.com/api/v1`
 

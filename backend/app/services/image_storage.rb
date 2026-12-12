@@ -1,8 +1,8 @@
 # Where uploaded images are kept. Nothing else in the app knows which provider
 # is used, so switching is:
 #
-#   1. Add app/services/image_storage/<name>.rb with the same three methods as
-#      imagekit.rb: upload, delete and thumbnail_url.
+#   1. Add app/services/image_storage/<name>.rb with the same methods as
+#      imagekit.rb: upload, delete and thumbnail_url (video_poster_url is optional).
 #   2. Add it to PROVIDERS below.
 #   3. Set IMAGE_STORAGE=<name> on the server.
 #
@@ -33,6 +33,12 @@ module ImageStorage
   # A smaller copy for lists. Images from outside links are returned unchanged.
   def self.thumbnail_url(provider:, url:)
     PROVIDERS.key?(provider) ? provider(provider).thumbnail_url(url) : url
+  end
+
+  # A still picture for a video, shown while it loads. nil if the provider can't make one.
+  def self.video_poster_url(provider:, url:)
+    klass = PROVIDERS.key?(provider) ? provider(provider) : nil
+    klass.respond_to?(:video_poster_url) ? klass.video_poster_url(url) : nil
   end
 
   def self.provider(name)

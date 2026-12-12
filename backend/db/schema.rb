@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_12_000001) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_12_000002) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -337,6 +337,55 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_12_000001) do
     t.index ["uuid"], name: "index_mehndi_designs_on_uuid", unique: true
   end
 
+  create_table "promo_banners", force: :cascade do |t|
+    t.string "name", null: false
+    t.bigint "app_id", null: false
+    t.boolean "active", default: false, null: false
+    t.integer "priority", default: 0, null: false
+    t.datetime "starts_at"
+    t.datetime "ends_at"
+    t.string "placements", default: [], null: false, array: true
+    t.integer "host_apps", default: [], null: false, array: true
+    t.integer "platform", default: 0, null: false
+    t.integer "media_type", default: 0, null: false
+    t.string "media_url", null: false
+    t.string "media_file_id"
+    t.string "media_provider"
+    t.string "poster_url"
+    t.string "title_en"
+    t.string "title_hi"
+    t.string "body_en"
+    t.string "body_hi"
+    t.string "cta_en"
+    t.string "cta_hi"
+    t.integer "max_per_day", default: 2, null: false
+    t.integer "max_total"
+    t.integer "min_gap_minutes", default: 360, null: false
+    t.integer "min_app_opens", default: 0, null: false
+    t.integer "hide_after_close_hours", default: 72, null: false
+    t.integer "hide_after_click_hours", default: 168, null: false
+    t.boolean "hide_if_installed", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["active", "priority"], name: "index_promo_banners_on_active_and_priority"
+    t.index ["app_id"], name: "index_promo_banners_on_app_id"
+  end
+
+  create_table "promo_events", force: :cascade do |t|
+    t.bigint "promo_banner_id", null: false
+    t.integer "kind", null: false
+    t.integer "host_app"
+    t.integer "platform", default: 0, null: false
+    t.string "device_hash", null: false
+    t.string "app_version"
+    t.datetime "created_at", null: false
+    t.index ["created_at"], name: "index_promo_events_on_created_at"
+    t.index ["promo_banner_id", "device_hash", "created_at"], name: "idx_on_promo_banner_id_device_hash_created_at_d446b67fec"
+    t.index ["promo_banner_id", "device_hash"], name: "index_promo_events_one_install_per_device", unique: true, where: "(kind = 3)"
+    t.index ["promo_banner_id", "kind", "created_at"], name: "index_promo_events_on_promo_banner_id_and_kind_and_created_at"
+    t.index ["promo_banner_id"], name: "index_promo_events_on_promo_banner_id"
+  end
+
   create_table "prompt_ai_categories", force: :cascade do |t|
     t.string "name", null: false
     t.string "slug", null: false
@@ -492,6 +541,8 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_12_000001) do
   add_foreign_key "inquiry_notes", "inquiries"
   add_foreign_key "inquiry_notes", "users", column: "admin_user_id"
   add_foreign_key "mehndi_designs", "mehndi_categories", column: "category_id", on_delete: :nullify
+  add_foreign_key "promo_banners", "apps"
+  add_foreign_key "promo_events", "promo_banners", on_delete: :cascade
   add_foreign_key "prompt_ai_prompts", "prompt_ai_categories", column: "category_id", on_delete: :nullify
   add_foreign_key "share_page_apps", "apps", on_delete: :cascade
   add_foreign_key "share_page_apps", "share_pages", on_delete: :cascade

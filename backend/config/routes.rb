@@ -58,6 +58,15 @@ Rails.application.routes.draw do
 
       resources :inquiries, only: [:create]
       resources :site_messages, only: [:create]
+
+      # Promo banners: our apps promoting each other. Guide: app/controllers/api/v1/promos/README.md
+      resources :promos, only: [:index] do
+        collection do
+          post :events
+          post :installs
+        end
+        get :go, on: :member
+      end
     end
   end
 

@@ -4,7 +4,7 @@ require "net/http"
 class ImageStorage::Imagekit
   UPLOAD_URL = "https://upload.imagekit.io/api/v1/files/upload".freeze
   FILES_URL = "https://api.imagekit.io/v1/files".freeze
-  EXTENSIONS = { "image/jpeg" => "jpg", "image/png" => "png", "image/webp" => "webp" }.freeze
+  EXTENSIONS = { "image/jpeg" => "jpg", "image/png" => "png", "image/webp" => "webp", "image/gif" => "gif", "video/mp4" => "mp4" }.freeze
 
   def upload(path:, content_type:, folder:)
     File.open(path, "rb") do |file|
@@ -36,6 +36,11 @@ class ImageStorage::Imagekit
 
   def thumbnail_url(url)
     "#{url}#{url.include?('?') ? '&' : '?'}tr=w-400"
+  end
+
+  # A still frame of an uploaded video, made by ImageKit on request.
+  def video_poster_url(url)
+    "#{url.split('?').first}/ik-thumbnail.jpg"
   end
 
   private

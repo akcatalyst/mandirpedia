@@ -7,7 +7,8 @@ module AppSource
     hanuman_chalisa: 0,
     mandirpedia: 1,
     prompt_ai: 2,
-    mehndi_design: 3
+    mehndi_design: 3,
+    indian_space_hub: 4
   }.freeze
 
   # How a user proved who they are.
