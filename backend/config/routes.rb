@@ -28,6 +28,17 @@ Rails.application.routes.draw do
         resources :prompts, only: [:index, :show]
       end
 
+      # Login shared by all our apps. Guide: app/controllers/api/v1/app_shared_login/README.md
+      namespace :app_shared_login do
+        get    'options',     to: 'options#show'
+        post   'otp/request', to: 'otp#request_code'
+        post   'otp/verify',  to: 'otp#verify'
+        get    'me',          to: 'accounts#show'
+        patch  'me',          to: 'accounts#update'
+        delete 'me',          to: 'accounts#destroy'
+        delete 'logout',      to: 'accounts#logout'
+      end
+
       # Panchang API proxy — GET /api/v1/panchang?city=Mumbai
       get 'panchang', to: 'panchang#index'
       # City list  — GET /api/v1/cities (cached 24h)

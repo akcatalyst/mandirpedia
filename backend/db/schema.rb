@@ -56,6 +56,35 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_11_000004) do
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
   end
 
+  create_table "app_auth_settings", force: :cascade do |t|
+    t.integer "app_name", null: false
+    t.string "display_name", null: false
+    t.string "client_key", null: false
+    t.boolean "email_otp_enabled", default: false, null: false
+    t.boolean "whatsapp_otp_enabled", default: false, null: false
+    t.boolean "active", default: true, null: false
+    t.string "logo_url"
+    t.string "aisensy_campaign_name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["app_name"], name: "index_app_auth_settings_on_app_name", unique: true
+    t.index ["client_key"], name: "index_app_auth_settings_on_client_key", unique: true
+  end
+
+  create_table "app_users", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.integer "app_name", null: false
+    t.integer "status", default: 0, null: false
+    t.integer "sign_in_count", default: 0, null: false
+    t.datetime "last_sign_in_at"
+    t.integer "last_sign_in_method"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["app_name", "status"], name: "index_app_users_on_app_name_and_status"
+    t.index ["user_id", "app_name"], name: "index_app_users_on_user_id_and_app_name", unique: true
+    t.index ["user_id"], name: "index_app_users_on_user_id"
+  end
+
   create_table "apps", force: :cascade do |t|
     t.string "name", null: false
     t.string "slug", null: false
@@ -263,6 +292,22 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_11_000004) do
     t.index ["inquiry_id"], name: "index_inquiry_notes_on_inquiry_id"
   end
 
+  create_table "login_otps", force: :cascade do |t|
+    t.integer "app_name", null: false
+    t.integer "channel", null: false
+    t.string "identifier", null: false
+    t.string "code_digest", null: false
+    t.datetime "expires_at", null: false
+    t.integer "attempts", default: 0, null: false
+    t.datetime "consumed_at"
+    t.string "ip"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["created_at"], name: "index_login_otps_on_created_at"
+    t.index ["identifier", "channel", "created_at"], name: "index_login_otps_on_identifier_and_channel_and_created_at"
+    t.index ["ip", "created_at"], name: "index_login_otps_on_ip_and_created_at"
+  end
+
   create_table "mehndi_categories", force: :cascade do |t|
     t.string "name", null: false
     t.string "slug", null: false
@@ -366,7 +411,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_11_000004) do
   end
 
   create_table "users", force: :cascade do |t|
-    t.string "email", default: "", null: false
+    t.string "email"
     t.string "encrypted_password", default: "", null: false
     t.string "reset_password_token"
     t.datetime "reset_password_sent_at"
@@ -375,10 +420,15 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_11_000004) do
     t.datetime "updated_at", null: false
     t.integer "role"
     t.string "jti"
+    t.string "phone"
+    t.string "name"
+    t.integer "signup_app"
     t.uuid "uuid", default: -> { "gen_random_uuid()" }, null: false
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["jti"], name: "index_users_on_jti"
+    t.index ["phone"], name: "index_users_on_phone", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
+    t.index ["signup_app"], name: "index_users_on_signup_app"
     t.index ["uuid"], name: "index_users_on_uuid", unique: true
   end
 
@@ -407,6 +457,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_11_000004) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "app_users", "users"
   add_foreign_key "career_application_notes", "career_applications"
   add_foreign_key "career_application_notes", "users", column: "admin_user_id"
   add_foreign_key "career_application_status_histories", "career_applications"
