@@ -20,5 +20,7 @@ Rails.application.config.middleware.insert_before 0, Rack::Cors do
     origins(*content_sites)
     resource "/api/v1/mehndi/*", headers: :any, methods: [:get, :head, :options]
     resource "/api/v1/prompt_ai/*", headers: :any, methods: [:get, :head, :options]
+    # Contact form (POST only, rate limited in SiteMessagesController)
+    resource "/api/v1/site_messages", headers: %w[Content-Type Accept], methods: [:post, :options]
   end
 end

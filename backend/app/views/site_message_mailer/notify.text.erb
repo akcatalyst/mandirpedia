@@ -1,0 +1,14 @@
+New message from the <%= @message.site %> contact form.
+
+Name:     <%= @message.full_name %>
+Email:    <%= @message.email %>
+Phone:    <%= @message.phone.presence || "Not given" %>
+Topic:    <%= @message.category %>
+Page:     <%= @message.page_url.presence || "-" %>
+Received: <%= (@message.created_at || Time.current).in_time_zone("Asia/Kolkata").strftime("%d %b %Y, %I:%M %p IST") %>
+
+<%= @message.message %>
+
+--
+Reply to this email to answer <%= @message.full_name %> directly.
+Also saved in the admin panel under Site Messages (#<%= @message.id %>).

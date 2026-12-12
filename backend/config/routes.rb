@@ -57,6 +57,7 @@ Rails.application.routes.draw do
       end
 
       resources :inquiries, only: [:create]
+      resources :site_messages, only: [:create]
     end
   end
 

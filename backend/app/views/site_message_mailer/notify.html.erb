@@ -1,0 +1,11 @@
+<p>New message from the <strong><%= @message.site %></strong> contact form.</p>
+<table cellpadding="4" style="border-collapse:collapse;font-size:14px">
+  <tr><td><strong>Name</strong></td><td><%= @message.full_name %></td></tr>
+  <tr><td><strong>Email</strong></td><td><%= mail_to @message.email %></td></tr>
+  <tr><td><strong>Phone</strong></td><td><%= @message.phone.presence || "Not given" %></td></tr>
+  <tr><td><strong>Topic</strong></td><td><%= @message.category %></td></tr>
+  <tr><td><strong>Page</strong></td><td><%= @message.page_url.presence || "-" %></td></tr>
+  <tr><td><strong>Received</strong></td><td><%= (@message.created_at || Time.current).in_time_zone("Asia/Kolkata").strftime("%d %b %Y, %I:%M %p IST") %></td></tr>
+</table>
+<p style="white-space:pre-wrap;font-size:14px;border-left:3px solid #235730;padding-left:12px"><%= @message.message %></p>
+<p style="color:#64748b;font-size:12px">Reply to this email to answer <%= @message.full_name %> directly. Also saved in the admin panel under Site Messages (#<%= @message.id %>).</p>

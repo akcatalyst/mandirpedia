@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_11_000004) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_12_000001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -408,6 +408,25 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_11_000004) do
     t.index ["platform"], name: "index_share_pages_on_platform"
     t.index ["referral_code"], name: "index_share_pages_on_referral_code"
     t.index ["token"], name: "index_share_pages_on_token", unique: true
+  end
+
+  create_table "site_messages", force: :cascade do |t|
+    t.string "site", default: "paraspur.com", null: false
+    t.string "full_name", null: false
+    t.string "email", null: false
+    t.string "phone"
+    t.string "category", null: false
+    t.text "message", null: false
+    t.string "page_url"
+    t.string "ip_hash"
+    t.string "user_agent"
+    t.integer "status", default: 0, null: false
+    t.datetime "emailed_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["created_at"], name: "index_site_messages_on_created_at"
+    t.index ["email", "created_at"], name: "index_site_messages_on_email_and_created_at"
+    t.index ["status"], name: "index_site_messages_on_status"
   end
 
   create_table "users", force: :cascade do |t|
