@@ -1,5 +1,7 @@
 # Mehndi Design: API guide
 
+> **Building the app?** Read the step-by-step guide in `docs/apps/MOBILE_APP_INTEGRATION.md` (repo root). Sample import files are in `docs/apps/import_samples/`.
+
 APIs for the **Mehndi Design** app. You add designs in the admin panel, and the app reads them.
 
 They are **public**: no login, key or token is needed.
@@ -160,7 +162,7 @@ const { designs, has_more } = await getDesigns({ category: "bridal", page: 1 });
 2. **Admin → Mehndi Design → Designs:** fill in the details and upload a JPG, PNG or WebP image up to 5 MB, or paste an image link.
 3. Tick **Published**. It stays hidden from the app until you do.
 
-**Adding many at once:** click **Import from Excel** on the list page. Download the template, fill it in, and upload it with a ZIP of your images. To edit many at once, use **Export to Excel**, change the file and import it again.
+**Adding many at once:** click **Import from Excel** on the list page. A ready-made example is in `docs/apps/import_samples/` (repo root). Download the template, fill it in, and upload it with a ZIP of your images. To edit many at once, use **Export to Excel**, change the file and import it again.
 
 Hiding a category also hides everything in it.
 

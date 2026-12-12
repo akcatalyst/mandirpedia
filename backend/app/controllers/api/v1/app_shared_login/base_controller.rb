@@ -3,6 +3,11 @@
 # Every request must send X-App-Key. The key is not a secret (it ships inside
 # the app); it only tells us which app is calling.
 class Api::V1::AppSharedLogin::BaseController < Api::V1::BaseController
+  include RequestLimits
+
+  # Per IP address. Each endpoint is counted separately.
+  limit_requests to: 120, within: 1.minute, name: "login-api"
+
   before_action :require_app!
 
   private

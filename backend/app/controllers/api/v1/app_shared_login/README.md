@@ -219,9 +219,12 @@ Show `message` to the user and use `code` in your logic. `retry_after` (seconds)
 | 422 | `otp_too_many_attempts` | 5 wrong tries | Ask for a new code |
 | 429 | `otp_cooldown` | Resend requested within 60 seconds | Wait `retry_after` seconds |
 | 429 | `otp_rate_limited` | Hourly limit reached | Try later |
+| 429 | `too_many_requests` | Too many requests from this IP address (see limits below) | Wait for the `Retry-After` header's seconds |
 | 502 | `delivery_failed` | The code couldn't be sent | Let the user retry |
 
 **Limits:** 5 codes per hour for each email or phone, and 20 per hour for each IP address. Only the newest code works.
+
+**Limits per IP address:** 120 requests a minute for each endpoint, and 30 code checks (`/otp/verify`) in 10 minutes. Testing on your own computer through `localhost` isn't limited.
 
 ---
 

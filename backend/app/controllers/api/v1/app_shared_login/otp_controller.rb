@@ -3,6 +3,9 @@
 class Api::V1::AppSharedLogin::OtpController < Api::V1::AppSharedLogin::BaseController
   rescue_from ::AppSharedLogin::OtpLogin::Error, with: :render_otp_error
 
+  # Guessing codes for many accounts from one IP address.
+  limit_requests to: 30, within: 10.minutes, only: :verify, name: "otp-verify"
+
   # Not named `request`: that would override the controller's own `request`.
   def request_code
     result = otp_login.request_code(method: params[:method], identifier: params[:identifier])
