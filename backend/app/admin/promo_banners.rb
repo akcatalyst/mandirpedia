@@ -80,7 +80,7 @@ ActiveAdmin.register PromoBanner do
                                        [safe_join([image_tag(WHATSAPP_ICON, size: "16x16", alt: "", style: "vertical-align:middle;margin:0 6px 0 2px;"),
                                                    "The app's WhatsApp Channel"]), "whatsapp_channel"]],
                           hint: "WhatsApp Channel: set the channel link on the app in Admin → Apps first. " \
-                                "These banners show on Android and iOS, also to people who already have the app."
+                                "Pick \"Android and iOS\" below to reach everyone. These banners also show to people who already have the app."
       f.input :active, label: "Switched on"
       f.input :priority, hint: "Higher shows first when several banners fit"
       f.input :starts_at, as: :datetime_picker, hint: "Empty = from now"

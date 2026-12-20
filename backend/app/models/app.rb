@@ -46,9 +46,9 @@ class App < ApplicationRecord
   def destination_for(device_type)
     case device_type.to_s
     when "mobile", "tablet"
-      android_url.presence || ios_url.presence || website_url.presence || other_url.presence
+      android_url.presence || ios_url.presence || website_url.presence || other_url.presence || whatsapp_channel_url.presence
     else
-      website_url.presence || android_url.presence || ios_url.presence || other_url.presence
+      website_url.presence || android_url.presence || ios_url.presence || other_url.presence || whatsapp_channel_url.presence
     end
   end
 
