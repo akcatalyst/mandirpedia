@@ -12,6 +12,14 @@ class App < ApplicationRecord
 
   validates :name, presence: true
   validates :slug, presence: true, uniqueness: true, format: { with: /\A[a-z0-9-]+\z/ }
+  # Only real WhatsApp Channel links, so the Join button can't send people
+  # somewhere else. e.g. https://whatsapp.com/channel/0029Va...
+  validates :whatsapp_channel_url,
+            format: { with: %r{\Ahttps://(www\.)?whatsapp\.com/channel/[A-Za-z0-9_-]+/?\z},
+                      message: "must be a WhatsApp Channel link, like https://whatsapp.com/channel/0029Va..." },
+            allow_blank: true
+
+  before_validation { self.whatsapp_channel_url = whatsapp_channel_url.to_s.strip.presence }
 
   scope :active, -> { where(active: true) }
   scope :featured, -> { where(featured: true) }
@@ -50,6 +58,7 @@ class App < ApplicationRecord
     case platform.to_s
     when "android" then android_url.presence
     when "ios" then ios_url.presence
+    when "whatsapp" then whatsapp_channel_url.presence
     end
   end
 

@@ -29,6 +29,8 @@ export interface SharePageApp {
   has_ios: boolean;
   android_click_url: string;
   ios_click_url: string;
+  has_whatsapp_channel?: boolean;
+  whatsapp_click_url?: string;
 }
 
 export interface SharePageData {

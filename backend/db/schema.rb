@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_13_000002) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_20_000002) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -102,6 +102,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_13_000002) do
     t.integer "display_order", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "whatsapp_channel_url"
     t.index ["active"], name: "index_apps_on_active"
     t.index ["display_order"], name: "index_apps_on_display_order"
     t.index ["slug"], name: "index_apps_on_slug", unique: true
@@ -404,6 +405,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_13_000002) do
     t.boolean "hide_if_installed", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "link_type", default: 0, null: false
     t.index ["active", "priority"], name: "index_promo_banners_on_active_and_priority"
     t.index ["app_id"], name: "index_promo_banners_on_app_id"
   end

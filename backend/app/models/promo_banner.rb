@@ -22,6 +22,8 @@ class PromoBanner < ApplicationRecord
 
   enum :platform, { both: 0, android: 1, ios: 2 }, prefix: true
   enum :media_type, { image: 0, gif: 1, video: 2 }, prefix: :media
+  # What a tap opens: the app's store page, or its WhatsApp Channel (Admin → Apps).
+  enum :link_type, { store: 0, whatsapp_channel: 1 }, prefix: :opens
 
   normalizes :media_url, :poster_url, with: ->(url) { url.strip.presence }
   normalizes :name, :title_en, :title_hi, :body_en, :body_hi, :cta_en, :cta_hi, with: ->(text) { text.squish.presence }
@@ -61,7 +63,7 @@ class PromoBanner < ApplicationRecord
   }
 
   def self.ransackable_attributes(auth_object = nil)
-    %w[id name app_id active platform media_type priority starts_at ends_at created_at]
+    %w[id name app_id active platform media_type link_type priority starts_at ends_at created_at]
   end
 
   def self.ransackable_associations(auth_object = nil) = %w[app]
@@ -96,8 +98,11 @@ class PromoBanner < ApplicationRecord
     active? && (starts_at.nil? || starts_at <= now) && (ends_at.nil? || ends_at > now)
   end
 
-  # Can be shown on this platform: the promoted app has a store link there.
+  # Can be shown on this platform: the promoted app has a store link there
+  # (or, for a WhatsApp Channel banner, the app has a channel link).
   def available_on?(platform)
+    return app.whatsapp_channel_url.present? if opens_whatsapp_channel?
+
     case platform.to_s
     when "android" then app.android_url.present?
     when "ios" then app.ios_url.present?
@@ -105,12 +110,25 @@ class PromoBanner < ApplicationRecord
     end
   end
 
+  DEFAULT_CTA = {
+    "store" => { "en" => "Install", "hi" => "इंस्टॉल करें" },
+    "whatsapp_channel" => { "en" => "Join WhatsApp Channel", "hi" => "व्हाट्सऐप चैनल से जुड़ें" }
+  }.freeze
+
+  def cta(lang)
+    text(:cta, lang) || DEFAULT_CTA.fetch(link_type).fetch(lang.to_s == "hi" ? "hi" : "en")
+  end
+
   def text(field, lang)
     (lang.to_s == "hi" && self["#{field}_hi"].presence) || self["#{field}_en"].presence || self["#{field}_hi"]
   end
 
-  # "com.mandirpedia" from the promoted app's Play Store link.
+  # "com.mandirpedia" from the promoted app's Play Store link. None for a
+  # WhatsApp Channel banner: it's for people who already have the app too,
+  # so it isn't hidden from them (or from inside the app itself).
   def android_package
+    return if opens_whatsapp_channel?
+
     URI.decode_www_form(URI(app.android_url.to_s).query.to_s).to_h["id"].presence
   rescue URI::InvalidURIError
     nil
@@ -118,7 +136,10 @@ class PromoBanner < ApplicationRecord
 
   # Store page for the tap, tagged so the install can be traced back to this banner.
   # Android: Play install referrer. iOS: App Store campaign token (totals only, in App Store Connect).
+  # For a WhatsApp Channel banner, the channel link as it is.
   def store_url(platform, host_app_name)
+    return app.whatsapp_channel_url.presence if opens_whatsapp_channel?
+
     if platform.to_s == "ios"
       add_query(app.ios_url, "ct" => "promo#{id}-#{host_app_name}".first(40))
     else
@@ -163,7 +184,9 @@ class PromoBanner < ApplicationRecord
   def store_link_present
     return unless app
 
-    if platform_android? && app.android_url.blank?
+    if opens_whatsapp_channel?
+      errors.add(:app, "has no WhatsApp Channel link (Admin → Apps)") if app.whatsapp_channel_url.blank?
+    elsif platform_android? && app.android_url.blank?
       errors.add(:app, "has no Play Store link (Admin → Apps)")
     elsif platform_ios? && app.ios_url.blank?
       errors.add(:app, "has no App Store link (Admin → Apps)")

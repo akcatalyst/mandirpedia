@@ -1,11 +1,13 @@
 # Admin → Promo Banners: banners inside our apps that promote our other apps,
 # with views, taps and installs. Guide: app/controllers/api/v1/promos/README.md
+WHATSAPP_ICON = "https://api.iconify.design/logos/whatsapp-icon.svg" unless defined?(WHATSAPP_ICON)
+
 ActiveAdmin.register PromoBanner do
   menu label: "Promo Banners", priority: 5
   config.sort_order = "priority_desc"
   includes :app
 
-  permit_params :name, :app_id, :active, :priority, :starts_at, :ends_at, :platform,
+  permit_params :name, :app_id, :active, :link_type, :priority, :starts_at, :ends_at, :platform,
                 :media, :media_url, :poster_url,
                 :title_en, :title_hi, :body_en, :body_hi, :cta_en, :cta_hi,
                 :max_per_day, :max_total, :min_gap_minutes, :min_app_opens,
@@ -19,6 +21,7 @@ ActiveAdmin.register PromoBanner do
   filter :name
   filter :app, collection: -> { App.ordered.pluck(:name, :id) }
   filter :active
+  filter :link_type, label: "Tap opens", as: :select, collection: -> { [["Store page", 0], ["WhatsApp Channel", 1]] }
   filter :platform, as: :select, collection: -> { PromoBanner.platforms.map { |k, v| [k.titleize, v] } }
   filter :created_at
 
@@ -49,7 +52,12 @@ ActiveAdmin.register PromoBanner do
       image_tag(src, height: 48, loading: "lazy", alt: "") if src.present?
     end
     column(:name) { |b| link_to b.name, admin_promo_banner_path(b) }
-    column("Promotes") { |b| b.app.name }
+    column("Promotes") do |b|
+      next b.app.name unless b.opens_whatsapp_channel?
+
+      safe_join([image_tag(WHATSAPP_ICON, size: "16x16", alt: "WhatsApp Channel", title: "Opens the WhatsApp Channel",
+                                          style: "vertical-align:middle;margin-right:6px;"), b.app.name])
+    end
     column("Shown in") { |b| b.host_apps.empty? ? "All apps" : b.host_app_names.map { |n| AppSource.label(n) }.join(", ") }
     column("Where") { |b| b.placements.map(&:humanize).join(", ") }
     column("Live") { |b| status_tag(b.live? ? "live" : (b.active? ? "scheduled / ended" : "off"), class: b.live? ? "yes" : "no") }
@@ -66,7 +74,13 @@ ActiveAdmin.register PromoBanner do
     f.inputs "Banner" do
       f.input :name, hint: "Only you see this"
       f.input :app, label: "App to promote", collection: App.ordered.pluck(:name, :id),
-                    hint: "Store links and logo come from Admin → Apps"
+                    hint: "Store links, WhatsApp Channel link and logo come from Admin → Apps"
+      f.input :link_type, as: :radio, label: "When tapped, open",
+                          collection: [["The app's Play Store / App Store page", "store"],
+                                       [safe_join([image_tag(WHATSAPP_ICON, size: "16x16", alt: "", style: "vertical-align:middle;margin:0 6px 0 2px;"),
+                                                   "The app's WhatsApp Channel"]), "whatsapp_channel"]],
+                          hint: "WhatsApp Channel: set the channel link on the app in Admin → Apps first. " \
+                                "These banners show on Android and iOS, also to people who already have the app."
       f.input :active, label: "Switched on"
       f.input :priority, hint: "Higher shows first when several banners fit"
       f.input :starts_at, as: :datetime_picker, hint: "Empty = from now"
@@ -92,8 +106,8 @@ ActiveAdmin.register PromoBanner do
       f.input :title_hi, label: "Title (Hindi)"
       f.input :body_en, label: "Text (English)", input_html: { rows: 2 }
       f.input :body_hi, label: "Text (Hindi)", input_html: { rows: 2 }
-      f.input :cta_en, label: "Button (English)", hint: "Empty = Install"
-      f.input :cta_hi, label: "Button (Hindi)", hint: "Empty = इंस्टॉल करें"
+      f.input :cta_en, label: "Button (English)", hint: "Empty = Install (or Join WhatsApp Channel)"
+      f.input :cta_hi, label: "Button (Hindi)", hint: "Empty = इंस्टॉल करें (or व्हाट्सऐप चैनल से जुड़ें)"
     end
     f.inputs "How often" do
       f.input :max_per_day, label: "Most times a day, per person", hint: "0 = no daily limit"
@@ -122,6 +136,15 @@ ActiveAdmin.register PromoBanner do
             end
           end
           row("Promotes") { |b| link_to b.app.name, admin_app_path(b.app) }
+          row("Tap opens") do |b|
+            if b.opens_whatsapp_channel?
+              safe_join([image_tag(WHATSAPP_ICON, size: "16x16", alt: "", style: "vertical-align:middle;margin-right:6px;"),
+                         "WhatsApp Channel: ",
+                         (link_to(b.app.whatsapp_channel_url, b.app.whatsapp_channel_url, target: "_blank", rel: "noopener") if b.app.whatsapp_channel_url.present?) || "no link set in Admin → Apps"])
+            else
+              "Store page"
+            end
+          end
           row("Live") { |b| b.live? ? "Yes" : "No" }
           row("Shown in") { |b| b.host_apps.empty? ? "All apps" : b.host_app_names.map { |n| AppSource.label(n) }.join(", ") }
           row("Where") { |b| b.placements.map { |p| PromoBanner::PLACEMENTS[p] }.join(", ") }
@@ -131,7 +154,7 @@ ActiveAdmin.register PromoBanner do
           row :priority
           row("Title") { |b| [b.title_en, b.title_hi].compact.join(" / ") }
           row("Text") { |b| [b.body_en, b.body_hi].compact.join(" / ") }
-          row("Button") { |b| [b.cta_en || "Install", b.cta_hi || "इंस्टॉल करें"].join(" / ") }
+          row("Button") { |b| [b.cta("en"), b.cta("hi")].join(" / ") }
           row("How often") do |b|
             ["#{b.max_per_day.zero? ? 'no daily limit' : "#{b.max_per_day}× a day"}",
              ("#{b.max_total}× ever" if b.max_total),
@@ -140,7 +163,7 @@ ActiveAdmin.register PromoBanner do
              "hidden #{b.hide_after_close_hours} h after close, #{b.hide_after_click_hours} h after tap",
              ("not shown if installed" if b.hide_if_installed?)].compact.join(" · ")
           end
-          row("Play link with tracking") { |b| b.store_url("android", "hanuman_chalisa") if b.app.android_url.present? }
+          row("Play link with tracking") { |b| b.store_url("android", "hanuman_chalisa") if b.opens_store? && b.app.android_url.present? }
         end
       end
       column do

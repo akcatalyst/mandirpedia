@@ -136,7 +136,9 @@ class Api::V1::PromosController < Api::V1::BaseController
       media: { type: b.media_type, url: b.versioned(b.media_url), poster_url: b.versioned(b.poster_url) },
       title: b.text(:title, lang),
       body: b.text(:body, lang),
-      cta: b.text(:cta, lang) || (lang == "hi" ? "इंस्टॉल करें" : "Install"),
+      cta: b.cta(lang),
+      # "store" or "whatsapp_channel": what go_url / store_url open.
+      link_type: b.link_type,
       app: {
         name: b.app.name,
         logo_url: b.app.logo_url,

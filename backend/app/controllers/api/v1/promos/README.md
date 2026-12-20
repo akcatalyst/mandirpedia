@@ -35,6 +35,15 @@ Sizes for each placement:
 
 The promoted app never shows its own banner, and an app only gets banners for apps that have a store link on its platform.
 
+### WhatsApp Channel banners
+
+A banner can open the promoted app's **WhatsApp Channel** instead of its store page:
+
+1. **Admin → Apps:** add the app's **WhatsApp Channel URL** (`https://whatsapp.com/channel/…`; in WhatsApp: Updates → your channel → Channel link).
+2. **Admin → Promo Banners:** set **When tapped, open** to **The app's WhatsApp Channel**.
+
+These banners show on Android and iOS, also inside the app itself and to people who already have it (the "own app" and "already installed" rules don't apply). The default button is "Join WhatsApp Channel" / "व्हाट्सऐप चैनल से जुड़ें". Taps are counted the same way; there are no installs to count. If the channel link is removed from the app, its banners stop being sent.
+
 **Numbers:** the banner list shows views, taps, tap rate and installs for the last 30 days. Open a banner for all-time totals, people reached, a split by the app it was shown in, and a day-by-day table.
 
 ---
@@ -71,6 +80,7 @@ X-App-Key: <client key from Admin → App Login Settings>
       "title": "आज का पंचांग",
       "body": "आरती, चालीसा और ऑनलाइन पूजा – एक ऐप में",
       "cta": "इंस्टॉल करें",
+      "link_type": "store",
       "app": {
         "name": "Mandirpedia",
         "logo_url": "https://…/logo.png",
@@ -89,6 +99,8 @@ X-App-Key: <client key from Admin → App Login Settings>
 ```
 
 Banners come sorted, best first. `media.type` is `image`, `gif` or `video`.
+
+`link_type` is `store` or `whatsapp_channel`. For `whatsapp_channel`, `go_url` and `app.store_url` lead to the WhatsApp Channel (`https://whatsapp.com/channel/…`), and `android_package` is `null`. Apps that don't know `link_type` still work: `go_url` redirects to the channel.
 
 ### `GET /promos/:id/go`: when the user taps
 
@@ -167,6 +179,7 @@ export type Promo = {
   title: string | null;
   body: string | null;
   cta: string;
+  link_type?: "store" | "whatsapp_channel";
   app: { name: string; logo_url: string | null; android_package: string | null; store_url: string };
   go_url: string;
   frequency: {
@@ -244,7 +257,7 @@ async function remember(id: number, change: (s: Seen) => void) {
   await write(KEYS.state, seen);
 }
 
-async function queue(banner_id: number, type: "view" | "close") {
+async function queue(banner_id: number, type: "view" | "close" | "click") {
   const list = await read<object[]>(KEYS.queue, []);
   list.push({ banner_id, type, at: new Date().toISOString() });
   await write(KEYS.queue, list.slice(-200));
@@ -266,9 +279,17 @@ export async function markClosed(b: Promo) {
   await queue(b.id, "close");
 }
 
-/** The tap: the server counts it and sends the user to the store. */
+/** The tap: the server counts it and sends the user to the store (or WhatsApp Channel). */
 export async function openPromo(b: Promo) {
   await remember(b.id, (s) => { s.clickedAt = Date.now(); });
+  if (b.link_type === "whatsapp_channel") {
+    // Open the channel link itself so the phone goes straight into WhatsApp
+    // (a redirect through our server may stop in the browser), and count the tap.
+    await queue(b.id, "click");
+    flushPromoEvents();
+    Linking.openURL(b.app.store_url).catch(() => {});
+    return;
+  }
   const id = await deviceId();
   Linking.openURL(`${b.go_url}&device_id=${encodeURIComponent(id)}&app_version=${encodeURIComponent(VERSION)}`)
     .catch(() => Linking.openURL(b.app.store_url));

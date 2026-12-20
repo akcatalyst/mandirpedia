@@ -42,7 +42,9 @@ class Api::V1::SharePagesController < Api::V1::BaseController
       has_android: app.android_url.present?,
       has_ios: app.ios_url.present?,
       android_click_url: "#{base_click_url}?platform=android",
-      ios_click_url: "#{base_click_url}?platform=ios"
+      ios_click_url: "#{base_click_url}?platform=ios",
+      has_whatsapp_channel: app.whatsapp_channel_url.present?,
+      whatsapp_click_url: "#{base_click_url}?platform=whatsapp"
     }
   end
 end

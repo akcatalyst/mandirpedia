@@ -1,6 +1,6 @@
 ActiveAdmin.register App do
   permit_params :name, :slug, :category, :short_description, :full_description,
-                :logo_url, :website_url, :android_url, :ios_url, :other_url,
+                :logo_url, :website_url, :android_url, :ios_url, :other_url, :whatsapp_channel_url,
                 :active, :featured, :display_order, :images_text
 
   index do
@@ -13,6 +13,10 @@ ActiveAdmin.register App do
     column :category
     column :active
     column :featured
+    column("WhatsApp") do |app|
+      next unless app.whatsapp_channel_url.present?
+      link_to(image_tag("https://api.iconify.design/logos/whatsapp-icon.svg", alt: "WhatsApp", size: "20x20", style: "vertical-align:middle;"), app.whatsapp_channel_url, target: "_blank", rel: "noopener", title: "WhatsApp Channel")
+    end
     column :display_order
     column :share_pages do |app|
       app.share_pages.count
@@ -43,6 +47,10 @@ ActiveAdmin.register App do
       f.input :android_url, label: "Google Play URL"
       f.input :ios_url, label: "App Store URL"
       f.input :other_url, label: "Other destination URL"
+      f.input :whatsapp_channel_url,
+              label: raw(image_tag("https://api.iconify.design/logos/whatsapp-icon.svg", alt: "WhatsApp", size: "16x16", style: "vertical-align:middle;margin-right:6px;") + "WhatsApp Channel URL"),
+              placeholder: "https://whatsapp.com/channel/0029Va...",
+              hint: "Optional. Adds a \"Join WhatsApp Channel\" button to this app on Share Pages. In WhatsApp: Updates > your channel > Channel link."
     end
 
     f.inputs "Visibility" do
@@ -76,6 +84,10 @@ ActiveAdmin.register App do
         raw(image_tag("https://api.iconify.design/logos/apple-app-store.svg", size: "16x16", style: "vertical-align:middle;margin-right:6px;") + link_to(app.ios_url, app.ios_url, target: "_blank"))
       end
       row :other_url
+      row("WhatsApp Channel") do |app|
+        next unless app.whatsapp_channel_url.present?
+        raw(image_tag("https://api.iconify.design/logos/whatsapp-icon.svg", alt: "WhatsApp", size: "16x16", style: "vertical-align:middle;margin-right:6px;") + link_to(app.whatsapp_channel_url, app.whatsapp_channel_url, target: "_blank", rel: "noopener"))
+      end
       row :active
       row :featured
       row :display_order
