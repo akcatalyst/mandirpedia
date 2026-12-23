@@ -171,6 +171,8 @@ class ContentExcel::Import
     item.display_order = whole_number(row["display_order"]) unless row["display_order"].blank?
     reject_duplicate!(item) if adding
     set_image(item, row["image"]) if row["image"].present?
+    item.placement = row["placement"].presence&.downcase&.tr(" -", "__") if row.key?("placement") && row["placement"].present?
+    set_overlay(item, row["try_on_image"]) if row["try_on_image"].present?
 
     item.upload_image_later = true
     raise RowError, item.errors.full_messages.to_sentence unless item.save
@@ -234,6 +236,17 @@ class ContentExcel::Import
     end
 
     item.image_url = value
+  end
+
+  # Mehndi try-on image: uploaded when the row is saved (see MehndiTryOn).
+  def set_overlay(item, value)
+    return item.overlay = image_from_zip(value) unless value.match?(%r{\Ahttps?://}i)
+
+    if value.match?(%r{://(drive|docs|photos)\.google\.com}i)
+      raise RowError, "Google Drive and Photos links don't work as try-on images. Put the image in the ZIP instead."
+    end
+
+    item.overlay_url = value
   end
 
   def image_from_zip(name)

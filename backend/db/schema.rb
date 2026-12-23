@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_20_000002) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_23_000001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -369,6 +369,11 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_20_000002) do
     t.integer "shares_count", default: 0, null: false
     t.integer "likes_count", default: 0, null: false
     t.float "trending_score", default: 0.0, null: false
+    t.string "overlay_url"
+    t.string "overlay_provider"
+    t.string "overlay_file_id"
+    t.string "placement"
+    t.jsonb "overlay_meta", default: {}, null: false
     t.index ["category_id"], name: "index_mehndi_designs_on_category_id"
     t.index ["published", "display_order"], name: "index_mehndi_designs_on_published_and_display_order"
     t.index ["trending_score"], name: "index_mehndi_designs_on_trending_score"

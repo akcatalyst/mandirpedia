@@ -6,17 +6,25 @@ ActiveAdmin.register Mehndi::Design, as: "Mehndi Design" do
   includes :category
 
   permit_params :title, :category_id, :description, :image, :image_url, :tags_text,
-                :published, :featured, :display_order
+                :published, :featured, :display_order,
+                :overlay, :overlay_url, :placement, :remove_overlay,
+                :overlay_scale, :overlay_offset_x, :overlay_offset_y, :overlay_rotation
+
+  # The try-on image is shown on a checkerboard so a white background stands out.
+  checkerboard = "background: repeating-conic-gradient(#ddd 0% 25%, #fff 0% 50%) 50% / 16px 16px;"
+
 
   scope :all, default: true
   scope :published
   scope :hidden
   scope :featured
+  scope("Try-on ready", &:try_on_ready)
 
   filter :title
   filter :category_id, as: :select, label: "Category", collection: -> { Mehndi::Category.ordered.pluck(:name, :id) }
   filter :published
   filter :featured
+  filter :placement, as: :select, collection: -> { Mehndi::Design.placement_options }
   filter :created_at
 
   batch_action(:publish) do |ids|
@@ -37,6 +45,11 @@ ActiveAdmin.register Mehndi::Design, as: "Mehndi Design" do
     end
     column :title
     column("Category") { |item| item.category&.name }
+    column("Try-on") do |item|
+      if item.try_on_ready?
+        image_tag(item.overlay_url, height: 60, loading: "lazy", alt: "", style: checkerboard, title: Mehndi::Design::PLACEMENTS[item.placement])
+      end
+    end
     column :published
     column :featured
     column :display_order
@@ -61,6 +74,24 @@ ActiveAdmin.register Mehndi::Design, as: "Mehndi Design" do
       f.input :image, as: :file, hint: "JPG, PNG or WebP, up to 5 MB. #{'Leave empty to keep the current image.' if f.object.persisted?}"
       f.input :image_url, label: "Or image link", hint: "Filled in for you when you upload an image"
     end
+    f.inputs "AR try-on (optional)" do
+      if f.object.overlay_url.present?
+        li do
+          image_tag(f.object.overlay_url, style: "max-width: 240px; #{checkerboard}", alt: "Current try-on image")
+        end
+      end
+      f.input :overlay, as: :file, label: "Try-on image",
+                        hint: "Only the design, on a transparent background: PNG or WebP, up to 5 MB. " \
+                              "Shown over the user's hand or foot in the camera. #{'Leave empty to keep the current one.' if f.object.persisted?}"
+      f.input :overlay_url, label: "Or try-on image link", hint: "Filled in for you when you upload one"
+      f.input :placement, as: :select, collection: Mehndi::Design.placement_options, include_blank: "Choose where it goes",
+                          hint: "Needed for try-on. Foot placements use foot tracking, the rest use hand tracking."
+      f.input :overlay_scale, label: "Size", hint: "Optional. 1 = fits the hand or foot. 0.2 to 3"
+      f.input :overlay_offset_x, label: "Move right", hint: "Optional. -1 to 1, a share of the hand width (0.1 = a little right)"
+      f.input :overlay_offset_y, label: "Move down", hint: "Optional. -1 to 1, a share of the hand length (0.1 = a little lower)"
+      f.input :overlay_rotation, label: "Turn", hint: "Optional. Degrees, -180 to 180"
+      f.input :remove_overlay, as: :boolean, label: "Remove the try-on image" if f.object.overlay_url.present?
+    end
     f.inputs "Visibility" do
       f.input :published, hint: "Off = hidden from the app"
       f.input :featured
@@ -78,6 +109,11 @@ ActiveAdmin.register Mehndi::Design, as: "Mehndi Design" do
       row("Category") { |item| item.category&.name }
       row :description
       row("Tags") { |item| item.tags_text }
+      row("Try-on image") do |item|
+        image_tag(item.overlay_url, style: "max-width: 320px; #{checkerboard}", alt: "") if item.overlay_url.present?
+      end
+      row("Placement") { |item| Mehndi::Design::PLACEMENTS[item.placement] }
+      row("Try-on fine-tuning") { |item| item.overlay_meta.presence&.map { |k, v| "#{k}: #{v}" }&.join(", ") }
       row :published
       row :featured
       row :display_order

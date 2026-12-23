@@ -1,4 +1,5 @@
 # GET    /api/v1/mehndi/designs             ?category= &query= &featured= &sort= &liked= &device_id= &page= &per_page=
+#                                            &try_on=true &body_part=hand|foot &placement=   (AR try-on)
 # GET    /api/v1/mehndi/designs/:uuid       ?device_id=
 # POST   /api/v1/mehndi/events              views, saves, shares   (X-App-Key)
 # POST   /api/v1/mehndi/designs/:uuid/like                         (X-App-Key)
@@ -8,7 +9,7 @@ class Api::V1::Mehndi::DesignsController < Api::V1::BaseController
   include AppContentStats
 
   def index
-    render_page(:designs, with_stats_filters(filter(designs)))
+    render_page(:designs, with_stats_filters(try_on_filter(filter(designs))))
   end
 
   def show
@@ -27,6 +28,20 @@ class Api::V1::Mehndi::DesignsController < Api::V1::BaseController
 
   def use_name = "save"
 
+  # ?try_on=true: only designs with a try-on image. ?body_part=hand|foot and
+  # ?placement=full_palm narrow it further (both imply try_on).
+  def try_on_filter(scope)
+    placement = params[:placement].to_s.presence_in(::MehndiTryOn::PLACEMENTS.keys)
+    body_part = params[:body_part].to_s.presence_in(%w[hand foot])
+    return scope unless params[:try_on].to_s == "true" || placement || body_part
+
+    scope = scope.try_on_ready
+    scope = scope.where(placement: placement) if placement
+    feet = ::MehndiTryOn::FOOT_PLACEMENTS
+    scope = body_part == "foot" ? scope.where(placement: feet) : scope.where.not(placement: feet) if body_part
+    scope
+  end
+
   def item_json(design)
     {
       id: design.uuid,
@@ -38,6 +53,7 @@ class Api::V1::Mehndi::DesignsController < Api::V1::BaseController
       tags: design.tags,
       featured: design.featured,
       created_at: design.created_at,
+      try_on: design.try_on_json,
       **stats_json(design)
     }
   end

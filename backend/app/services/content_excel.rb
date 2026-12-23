@@ -11,10 +11,15 @@ module ContentExcel
     "tags" => "Separate with commas, e.g. bridal, full hand.",
     "published" => "yes or no. Only yes shows in the app.",
     "featured" => "yes or no.",
-    "display_order" => "Whole number. Lower shows first."
+    "display_order" => "Whole number. Lower shows first.",
+    "try_on_image" => "Mehndi only, optional. Transparent PNG/WebP of just the design: a file name from your ZIP or a direct link. Blank keeps the current one.",
+    "placement" => "Mehndi only, needed with try_on_image: #{MehndiTryOn::PLACEMENTS.keys.join(', ')}."
   }.freeze
 
   def self.columns(item_class)
-    HELP.keys.select { |c| %w[id category image tags].include?(c) || item_class.column_names.include?(c) }
+    HELP.keys.select do |c|
+      %w[id category image tags].include?(c) || item_class.column_names.include?(c) ||
+        (c == "try_on_image" && item_class.column_names.include?("overlay_url"))
+    end
   end
 end

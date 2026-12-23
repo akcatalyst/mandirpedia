@@ -135,6 +135,25 @@ curl "$BASE/designs/3f2b8c1e-9d4a-4e6b-a1c7-5f0e8d2b9a64?device_id=8f0c…"
 
 Returns `{ "design": { ... } }` with the same fields as above.
 
+## 3b. AR try-on
+
+Every design also has `try_on`: `null` when it can't be tried on, otherwise:
+
+```json
+"try_on": {
+  "overlay_url": "https://ik.imagekit.io/your_id/mehndi_overlays/7d1f.png",
+  "placement": "full_palm",
+  "body_part": "hand",
+  "meta": { "scale": 1.1, "offset_x": 0, "offset_y": -0.05, "rotation": 0 }
+}
+```
+
+- `overlay_url` is a **transparent** PNG or WebP of just the design (the admin refuses images without transparency). Lay it over the camera picture. Keep using `image_url` / `thumbnail_url` everywhere else.
+- `placement`: `full_palm`, `half_palm`, `back_hand`, `wrist`, `finger`, `bridal_full` (hand tracking) or `foot_top`, `ankle`, `toe` (foot tracking). `body_part` says which.
+- `meta` is optional admin fine-tuning; any key can be missing. `scale` 1 = fits the hand or foot; offsets are a share of its size; `rotation` is in degrees.
+- Filters on `GET /designs`: `try_on=true` (only designs with try-on), `body_part=hand|foot`, `placement=full_palm`. Unknown values are ignored.
+- Older apps ignore `try_on`; nothing else changed.
+
 ## 4. Views, saves, shares and category opens
 
 Send what people did, in batches (the ready-made client below does this for you). It works offline: keep a queue and send it when the app goes to the background, or when 10 are waiting.
@@ -261,6 +280,14 @@ export type Design = {
   created_at: string;
   stats: { views: number; saves: number; shares: number; likes: number };
   liked: boolean;
+  try_on: TryOn | null; // see "AR try-on"
+};
+
+export type TryOn = {
+  overlay_url: string;
+  placement: "full_palm" | "half_palm" | "back_hand" | "wrist" | "finger" | "bridal_full" | "foot_top" | "ankle" | "toe";
+  body_part: "hand" | "foot";
+  meta: { scale?: number; offset_x?: number; offset_y?: number; rotation?: number };
 };
 
 export type DesignPage = { designs: Design[]; page: number; per_page: number; total: number; has_more: boolean };
