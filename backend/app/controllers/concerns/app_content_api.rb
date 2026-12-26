@@ -1,4 +1,4 @@
-# Shared by the public Mehndi and Prompt AI APIs: errors, paging, filters, limits.
+# Shared by the Mehndi, Prompt AI and Wallpapers APIs: errors, paging, filters, limits.
 module AppContentApi
   extend ActiveSupport::Concern
 

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_23_000001) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_26_000001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -579,6 +579,52 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_23_000001) do
     t.index ["visitor_id"], name: "index_visits_on_visitor_id"
   end
 
+  create_table "wallpaper_categories", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "slug", null: false
+    t.boolean "active", default: true, null: false
+    t.integer "display_order", default: 0, null: false
+    t.string "group"
+    t.string "icon_url"
+    t.string "icon_file_id"
+    t.string "icon_provider"
+    t.integer "opens_count", default: 0, null: false
+    t.float "trending_score", default: 0.0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["slug"], name: "index_wallpaper_categories_on_slug", unique: true
+  end
+
+  create_table "wallpaper_items", force: :cascade do |t|
+    t.uuid "uuid", default: -> { "gen_random_uuid()" }, null: false
+    t.bigint "category_id"
+    t.string "title", null: false
+    t.text "description"
+    t.jsonb "tags", default: [], null: false
+    t.integer "host_apps", default: [], null: false, array: true
+    t.integer "media_type", default: 0, null: false
+    t.string "image_url"
+    t.string "image_file_id"
+    t.string "image_provider"
+    t.string "video_url"
+    t.string "video_file_id"
+    t.string "video_provider"
+    t.boolean "published", default: false, null: false
+    t.boolean "featured", default: false, null: false
+    t.integer "display_order", default: 0, null: false
+    t.integer "views_count", default: 0, null: false
+    t.integer "uses_count", default: 0, null: false
+    t.integer "shares_count", default: 0, null: false
+    t.integer "likes_count", default: 0, null: false
+    t.float "trending_score", default: 0.0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["category_id"], name: "index_wallpaper_items_on_category_id"
+    t.index ["published", "display_order"], name: "index_wallpaper_items_on_published_and_display_order"
+    t.index ["trending_score"], name: "index_wallpaper_items_on_trending_score"
+    t.index ["uuid"], name: "index_wallpaper_items_on_uuid", unique: true
+  end
+
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "app_users", "users"
@@ -604,4 +650,5 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_23_000001) do
   add_foreign_key "share_page_apps", "share_pages", on_delete: :cascade
   add_foreign_key "share_pages", "campaigns"
   add_foreign_key "visits", "share_pages", on_delete: :cascade
+  add_foreign_key "wallpaper_items", "wallpaper_categories", column: "category_id", on_delete: :nullify
 end

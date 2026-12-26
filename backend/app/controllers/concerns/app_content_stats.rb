@@ -1,4 +1,4 @@
-# Popularity for the Mehndi and Prompt AI APIs: views, saves / copies, shares,
+# Popularity for the Mehndi, Prompt AI and Wallpapers APIs: views, saves / copies, shares,
 # likes and category opens sent by the apps, the counts in every item, ?sort=
 # and favourites. Guide: docs/apps/POPULARITY_API.md
 #
@@ -7,7 +7,8 @@
 #
 # The including controller defines:
 #   item_class   e.g. ::Mehndi::Design
-#   use_name     what "use" is called in that app: "save" or "copy"
+#   use_name     what "use" is called in that app: "save", "copy" or "use"
+# and may narrow visible_items / visible_categories (see WallpaperApi).
 module AppContentStats
   extend ActiveSupport::Concern
 
@@ -26,8 +27,8 @@ module AppContentStats
     return device_id_missing if device_hash.nil?
 
     list = params[:events].is_a?(Array) ? params[:events].first(MAX_EVENTS) : []
-    item_ids = item_class.visible.where(uuid: list.filter_map { |e| uuid(e[:id]) }).pluck(:uuid, :id).to_h
-    category_ids = item_class.category_class.active.where(slug: list.filter_map { |e| e[:category].presence&.to_s }).pluck(:slug, :id).to_h
+    item_ids = visible_items.where(uuid: list.filter_map { |e| uuid(e[:id]) }).pluck(:uuid, :id).to_h
+    category_ids = visible_categories.where(slug: list.filter_map { |e| e[:category].presence&.to_s }).pluck(:slug, :id).to_h
 
     rows = list.filter_map do |e|
       if e[:category].present?
@@ -47,7 +48,7 @@ module AppContentStats
   def item_event
     return device_id_missing if device_hash.nil?
 
-    item = item_class.visible.find_by!(uuid: params[:id].to_s)
+    item = visible_items.find_by!(uuid: params[:id].to_s)
     kind = item_kinds[params[:type].to_s] or return invalid_type(item_kinds.keys)
     ContentEvent.record([event_row(item_class, item.id, kind, nil)])
     head :no_content
@@ -57,7 +58,7 @@ module AppContentStats
   def category_event
     return device_id_missing if device_hash.nil?
 
-    category = item_class.category_class.active.find_by!(slug: params[:id].to_s)
+    category = visible_categories.find_by!(slug: params[:id].to_s)
     return invalid_type(%w[open]) unless params[:type].to_s == "open"
 
     ContentEvent.record([event_row(item_class.category_class, category.id, "open", nil)])
@@ -68,7 +69,7 @@ module AppContentStats
   def like
     return device_id_missing if device_hash.nil?
 
-    item = item_class.visible.find_by!(uuid: params[:id].to_s)
+    item = visible_items.find_by!(uuid: params[:id].to_s)
     ContentLike.like(item, device_hash, host_app: host_app_value)
     render json: { liked: true, likes: item.reload.likes_count }
   end
@@ -77,12 +78,17 @@ module AppContentStats
   def unlike
     return device_id_missing if device_hash.nil?
 
-    item = item_class.visible.find_by!(uuid: params[:id].to_s)
+    item = visible_items.find_by!(uuid: params[:id].to_s)
     ContentLike.unlike(item, device_hash)
     render json: { liked: false, likes: item.reload.likes_count }
   end
 
   private
+
+  # What the calling app may list, count and like.
+  def visible_items = item_class.visible
+
+  def visible_categories = item_class.category_class.active
 
   # ?sort=popular|trending|newest   ?liked=true&device_id=… (this phone's favourites)
   def with_stats_filters(scope)
@@ -115,11 +121,11 @@ module AppContentStats
   # get "trending": true, whatever the sort.
   def render_categories(count_key)
     item_class.refresh_trending_if_stale!
-    items = item_class.visible
+    items = visible_items
     counts = items.group(:category_id).count
     popular = items.group(:category_id).sum(Arel.sql(item_class.popular_score_sql))
     trending = items.group(:category_id).sum(:trending_score)
-    categories = item_class.category_class.active.ordered.to_a
+    categories = visible_categories.ordered.to_a
 
     score = {
       "popular" => ->(c) { c.opens_count * AppItemPopularity::WEIGHTS["open"] + popular.fetch(c.id, 0) },

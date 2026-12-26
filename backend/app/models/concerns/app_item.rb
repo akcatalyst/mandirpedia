@@ -1,4 +1,4 @@
-# Shared by Mehndi designs and AI prompts: image, category, publishing, search.
+# Shared by Mehndi designs, AI prompts and wallpapers: image, category, publishing, search.
 # Every app keeps its own table. image_url is an uploaded image (kept by
 # ImageStorage) or an outside link.
 module AppItem
@@ -33,6 +33,8 @@ module AppItem
   end
 
   class_methods do
+    def max_image_size = MAX_IMAGE_SIZE
+
     # Text columns that `search` looks in, besides tags.
     def search_columns = %w[title description]
 
@@ -89,7 +91,7 @@ module AppItem
   def image_present_and_valid
     if image
       errors.add(:image, "must be a JPG, PNG or WebP") unless IMAGE_TYPES.include?(image_type)
-      errors.add(:image, "must be smaller than 5 MB") if File.size(image.path) > MAX_IMAGE_SIZE
+      errors.add(:image, "must be smaller than #{self.class.max_image_size / 1.megabyte} MB") if File.size(image.path) > self.class.max_image_size
     elsif image_url.blank?
       errors.add(:image, "is needed: upload one or add an image link")
     end

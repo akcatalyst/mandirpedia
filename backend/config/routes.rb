@@ -46,6 +46,21 @@ Rails.application.routes.draw do
         post "events", to: "prompts#events"
       end
 
+      # Wallpapers for several apps. Guide: app/controllers/api/v1/wallpapers/WALLPAPER.md
+      namespace :wallpapers do
+        resources :categories, only: [:index] do
+          member { post :events, action: :category_event }
+        end
+        resources :items, only: [:index, :show] do
+          member do
+            post :like
+            delete :like, action: :unlike
+            post :events, action: :item_event
+          end
+        end
+        post "events", to: "items#events"
+      end
+
       # Login shared by all our apps. Guide: app/controllers/api/v1/app_shared_login/README.md
       namespace :app_shared_login do
         get    'options',     to: 'options#show'

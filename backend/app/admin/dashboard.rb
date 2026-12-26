@@ -90,10 +90,11 @@ ActiveAdmin.register_page "Dashboard" do
       end
     end
 
-    # Top content in the Mehndi and Prompt AI apps, from what the apps send.
+    # Top content in Mehndi, Prompt AI and Wallpapers, from what the apps send.
     columns do
       [[Mehndi::Design, "Mehndi Design", "Saves", :admin_mehndi_design_path],
-       [PromptAi::Prompt, "Prompt AI", "Copies", :admin_ai_prompt_path]].each do |klass, label, use, path|
+       [PromptAi::Prompt, "Prompt AI", "Copies", :admin_ai_prompt_path],
+       [Wallpaper::Item, "Wallpapers", "Uses", :admin_wallpaper_path]].each do |klass, label, use, path|
         column do
           klass.refresh_trending_if_stale!
           panel "#{label}: trending this week" do

@@ -43,6 +43,10 @@ Base address: `https://mandirpedia.com/api/v1` (`https://akcatalyst.com/api/v1` 
 | `POST /prompt_ai/categories/{slug}/events` | One category open | `X-App-Key` |
 | `POST` / `DELETE /prompt_ai/prompts/{id}/like` | Like / remove the like | `X-App-Key` |
 
+### Wallpapers (any app)
+
+Still and live wallpapers, chosen per app in the admin panel. Unlike the two above, **every** call needs `X-App-Key`. Guide: `backend/app/controllers/api/v1/wallpapers/WALLPAPER.md`.
+
 ### Login (both apps, optional)
 
 | API | What it does |
@@ -81,6 +85,7 @@ Limits count requests **per IP address**. Many phones on the same mobile network
 | Each Mehndi and Prompt AI API (categories, list, one item) | 300 a minute |
 | Mehndi / Prompt AI events | 60 requests a minute (up to 50 events each) |
 | Mehndi / Prompt AI likes | 60 a minute |
+| Wallpapers | The same three limits as Mehndi and Prompt AI |
 | Each login API | 120 a minute |
 | `POST /app_shared_login/otp/verify` | 30 in 10 minutes |
 | `POST /app_shared_login/otp/request` | 5 an hour per email or phone, 20 an hour per IP, one resend per 60 seconds |
