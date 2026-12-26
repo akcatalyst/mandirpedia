@@ -48,7 +48,7 @@ curl -H "X-App-Key: $KEY" "$BASE/items?type=live&category=shiva&sort=popular&pag
     {
       "id": "0c0f3f0e-5a43-4a8e-9a39-2f6f0c1f7b11",
       "title": "Shiva on Kailash",
-      "description": null,
+      "description": "Shiva on Mount Kailash. Image: Wellcome Collection, public domain.",
       "type": "live",
       "image_url": "https://ik.imagekit.io/your_id/still.jpg",
       "thumbnail_url": "https://ik.imagekit.io/your_id/still.jpg?tr=w-400",
@@ -66,6 +66,7 @@ curl -H "X-App-Key: $KEY" "$BASE/items?type=live&category=shiva&sort=popular&pag
 ```
 
 - Show `thumbnail_url` in lists. Load `image_url` or `video_url` only when a wallpaper is opened or used: they are large.
+- **Show `description` on the full-screen page.** It can hold the picture's credit, and some sources require it to be seen (ISRO photos: "Image: Indian Space Research Organisation (ISRO)."). It is `null` when empty.
 - `video_url` is `null` for still wallpapers. For live ones `image_url` is a still picture to show while the video loads.
 - `stats`, `popular` and `trending` add up all apps. The split by app is in the admin panel.
 
@@ -114,6 +115,10 @@ Per IP address: 300 a minute for each group of calls (items, categories), 60 a m
 | 422 | `device_id_missing` | Events and likes need `device_id` |
 | 422 | `invalid_type` | Unknown event type (single events only; batches skip them) |
 | 429 | `too_many_requests` | Slow down |
+
+## Adding wallpapers
+
+In **Admin → Wallpapers**, tick the apps and **Published**. Only use pictures we may publish: our own, public domain, CC0, or with the owner's permission. Pictures from Pinterest or Google Images usually belong to someone else. If a source asks for a credit, put it at the end of the description.
 
 ## Adding a new app
 
